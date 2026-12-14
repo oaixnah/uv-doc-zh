@@ -1,5 +1,5 @@
 site_name: uv 中文文档
-copyright: <span class="version">v0.11.23</span> <a href="https://github.com/oaixnah" target="_blank">译者 oaixnah</a>
+copyright: <span class="version">v0.13.15</span> <a href="https://github.com/oaixnah" target="_blank">译者 oaixnah</a>
 theme:
   name: material
   logo: assets/logo-letter.svg

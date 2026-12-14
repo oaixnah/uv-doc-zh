@@ -15,9 +15,12 @@ graph.
     the `pyproject.toml` at the workspace root, and will ignore any declarations in other
     workspace members or `uv.toml` files.
 
+Hashes can be included to verify downloaded build dependency archives. To provide hashes,
+use a table with `requirement` and `hashes`. uv records these hashes in `uv.lock`.
+
 **Default value**: `[]`
 
-**Type**: `list[str]`
+**Type**: `list[str | dict]`
 
 **Example usage**:
 
@@ -214,6 +217,12 @@ Including a package as an exclusion will prevent it from being installed, even i
 it's requested by transitive dependencies. This can be useful for removing optional
 dependencies or working around packages with broken dependencies.
 
+Exclusions can be limited to the dependencies declared by a specific package version by
+using a table with `package` and `dependencies`. The `package` table identifies the package
+whose dependencies will be excluded by `name` and, optionally, `version`. If `version` is
+omitted, the exclusions apply to all versions of that package. A version-specific entry
+takes precedence over an all-versions entry.
+
 !!! note
     In `uv lock`, `uv sync`, and `uv run`, uv will only read `exclude-dependencies` from
     the `pyproject.toml` at the workspace root, and will ignore any declarations in other
@@ -221,14 +230,17 @@ dependencies or working around packages with broken dependencies.
 
 **Default value**: `[]`
 
-**Type**: `list[str]`
+**Type**: `list[str | dict]`
 
 **Example usage**:
 
 ```toml title="pyproject.toml"
 [tool.uv]
 # Exclude Werkzeug from being installed, even if transitive dependencies request it.
-exclude-dependencies = ["werkzeug"]
+exclude-dependencies = [
+    "werkzeug",
+    { package = { name = "flask", version = "3.0.0" }, dependencies = ["itsdangerous"] },
+]
 ```
 
 ---
@@ -296,6 +308,44 @@ managed = false
 
 ---
 
+### [`minimum-libc-version`](#minimum-libc-version) {: #minimum-libc-version }
+
+The minimum libc versions to support when resolving for Linux.
+
+During universal resolution, wheels must support the configured libc versions to satisfy
+`required-environments`. For example, `{ glibc = "2.31" }` accepts `manylinux_2_17` wheels
+as coverage, but not `manylinux_2_34` wheels. Both are retained in the lockfile so installation
+can select the best wheel for the current machine. An omitted libc is not required.
+
+Use `required-environments` to specify the Linux architectures to support. Each configured
+libc version needs compatible wheels for those environments. Generic Linux wheels do not
+constrain libc and can satisfy either implementation. Packages with a usable source
+distribution can still be selected.
+
+This setting is respected by `uv lock` and `uv pip compile --universal`.
+
+This option is in preview and may change in any future release. Use
+`--preview-features minimum-libc-version` or configure
+`preview-features = ["minimum-libc-version"]` to disable the warning.
+
+**Default value**: `None`
+
+**Type**: `dict[str, str]`
+
+**Example usage**:
+
+```toml title="pyproject.toml"
+[tool.uv]
+preview-features = ["minimum-libc-version"]
+required-environments = [
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "sys_platform == 'linux' and platform_machine == 'aarch64'",
+]
+minimum-libc-version = { glibc = "2.31" }
+```
+
+---
+
 ### [`override-dependencies`](#override-dependencies) {: #override-dependencies }
 
 Overrides to apply when resolving the project's dependencies.
@@ -312,6 +362,16 @@ Including a package as an override will _not_ trigger installation of the packag
 own; instead, the package must be requested elsewhere in the project's first-party or
 transitive dependencies.
 
+Overrides can be limited to the dependencies declared by a specific package version by
+using a table with `package` and `dependencies`. The `package` table identifies the package
+whose dependencies will be overridden by `name` and, optionally, `version`. If `version` is
+omitted, the overrides apply to all versions of that package. Requirements in `dependencies`
+replace dependencies with the same name and add dependencies that are not declared by the
+package. Dependencies not listed in `dependencies` are left unchanged.
+
+Scoped overrides currently support registry version specifiers only. Direct URL and path
+sources, including Git sources, and explicit indexes are not supported.
+
 !!! note
     In `uv lock`, `uv sync`, and `uv run`, uv will only read `override-dependencies` from
     the `pyproject.toml` at the workspace root, and will ignore any declarations in other
@@ -319,15 +379,18 @@ transitive dependencies.
 
 **Default value**: `[]`
 
-**Type**: `list[str]`
+**Type**: `list[str | dict]`
 
 **Example usage**:
 
 ```toml title="pyproject.toml"
 [tool.uv]
-# Always install Werkzeug 2.3.0, regardless of whether transitive dependencies request
-# a different version.
-override-dependencies = ["werkzeug==2.3.0"]
+override-dependencies = [
+    # Always install Werkzeug 2.3.0.
+    "werkzeug==2.3.0",
+    # Use itsdangerous 2.1.2 when requested by Flask 3.0.0.
+    { package = { name = "flask", version = "3.0.0" }, dependencies = ["itsdangerous==2.1.2"] },
+]
 ```
 
 ---
@@ -358,11 +421,43 @@ package = false
 
 ---
 
+### [`proxy-index`](#proxy-index) {: #proxy-index }
+
+The proxy indexes to use when resolving and downloading packages.
+
+`proxy-for` selects the upstream index by name or Simple API URL. uv looks up packages
+at the proxy's `url` and downloads files under the proxy's `artifact-base-url`.
+
+In lockfiles, uv records the upstream index URL. For package file URLs, uv replaces
+the proxy's `artifact-base-url` with the upstream index's `artifact-base-url`.
+
+**Default value**: `[]`
+
+**Type**: `dict`
+
+**Example usage**:
+
+```toml title="pyproject.toml"
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple/"
+default = true
+
+[[tool.uv.proxy-index]]
+name = "socket"
+url = "https://proxy.example.com/simple/"
+artifact-base-url = "https://proxy.example.com/files/"
+proxy-for = "pypi"
+```
+
+---
+
 ### [`required-environments`](#required-environments) {: #required-environments }
 
 A list of required platforms, for packages that lack source distributions.
 
-When a package does not have a source distribution, it's availability will be limited to
+When a package does not have a source distribution, its availability will be limited to
 the platforms supported by its built distributions (wheels). For example, if a package only
 publishes wheels for Linux, then it won't be installable on macOS or Windows.
 
@@ -787,6 +882,37 @@ bypasses SSL verification and could expose you to MITM attacks.
 
 ---
 
+### [`attestations`](#attestations) {: #attestations }
+
+Control when to generate PEP 740 publish attestations.
+
+With the `pypi-attestations` preview feature enabled, uv signs distributions by default
+when using trusted publishing on PyPI or TestPyPI. Use `always` to require signing, even
+on other indexes, or `never` to upload only attestations that already exist.
+
+Signing sends the filename and digest to Sigstore's public instance and records the
+signing identity and signature in its public transparency log.
+
+**Default value**: `never`
+
+**Type**: `str`
+
+**Example usage**:
+
+=== "pyproject.toml"
+
+    ```toml
+    [tool.uv]
+    attestations = "always"
+    ```
+=== "uv.toml"
+
+    ```toml
+    attestations = "always"
+    ```
+
+---
+
 ### [`cache-dir`](#cache-dir) {: #cache-dir }
 
 Path to the cache directory.
@@ -832,7 +958,7 @@ Note that the use of globs can be expensive, as uv may need to walk the filesyst
 determine whether any files have changed.
 
 Cache keys can also include version control information. For example, if a project uses
-`setuptools_scm` to read its version from a Git commit, you can specify `cache-keys = [{ git = { commit = true }, { file = "pyproject.toml" }]`
+`setuptools_scm` to read its version from a Git commit, you can specify `cache-keys = [{ git = { commit = true } }, { file = "pyproject.toml" }]`
 to include the current Git commit hash in the cache key (in addition to the
 `pyproject.toml`). Git tags are also supported via `cache-keys = [{ git = { commit = true, tags = true } }]`.
 
@@ -1119,9 +1245,11 @@ Durations do not respect semantics of the local time zone and are always resolve
 number of seconds assuming that a day is 24 hours (e.g., DST transitions are ignored).
 Calendar units such as months and years are not allowed.
 
+Set to `false` to disable `exclude-newer`.
+
 **Default value**: `None`
 
-**Type**: `str`
+**Type**: `str | false`
 
 **Example usage**:
 
@@ -1333,6 +1461,29 @@ versions or platforms.
 
 ---
 
+### [`graalpy-install-mirror`](#graalpy-install-mirror) {: #graalpy-install-mirror }
+
+Mirror URL to use for downloading managed GraalPy installations.
+
+By default, managed GraalPy installations are downloaded from [GitHub](https://github.com/oracle/graalpython/releases).
+This variable can be set to a mirror URL to use a different source for GraalPy installations.
+The provided URL will replace `https://github.com/oracle/graalpython/releases/download` in, e.g., `https://github.com/oracle/graalpython/releases/download/graal-24.2.2/graalpy-24.2.2-macos-aarch64.tar.gz`.
+
+Distributions can be read from a local directory by using the `file://` URL scheme.
+
+**Default value**: `None`
+
+**Type**: `str`
+
+**Example usage**:
+
+```toml title="uv.toml"
+
+graalpy-install-mirror = "https://github.com/oracle/graalpython/releases/download"
+```
+
+---
+
 ### [`http-proxy`](#http-proxy) {: #http-proxy }
 
 The URL of the HTTP proxy to use.
@@ -1413,7 +1564,7 @@ PyPI default index.
 === "uv.toml"
 
     ```toml
-    [[tool.uv.index]]
+    [[index]]
     name = "pytorch"
     url = "https://download.pytorch.org/whl/cu130"
     ```
@@ -1629,9 +1780,10 @@ Don't install pre-built wheels for a specific package.
 
 Don't build source distributions.
 
-When enabled, resolving will not run arbitrary Python code. The cached wheels of
-already-built source distributions will be reused, but operations that require building
-distributions will exit with an error.
+When enabled, uv will reuse cached wheels from previously built source distributions, but
+operations that require building a source distribution will exit with an error. First-party
+packages, such as projects in the workspace, will still be built. uv will also still build
+editable requirements, and their build backends may run arbitrary Python code.
 
 **Default value**: `false`
 
@@ -1710,6 +1862,8 @@ are already installed.
 ### [`no-build-package`](#no-build-package) {: #no-build-package }
 
 Don't build source distributions for a specific package.
+
+First-party packages, such as projects in the workspace, will still be built.
 
 **Default value**: `[]`
 
@@ -1876,19 +2030,19 @@ Disable network access, relying only on locally cached data and locally availabl
 
 The strategy to use when considering pre-release versions.
 
-By default, uv will accept pre-releases for packages that _only_ publish pre-releases,
-along with first-party requirements that contain an explicit pre-release marker in the
-declared specifiers (`if-necessary-or-explicit`).
+By default, uv will prefer stable candidates, falling back to pre-releases only after every
+stable candidate that satisfies the active constraints is rejected
+(`if-necessary`).
 
-**Default value**: `"if-necessary-or-explicit"`
+**Default value**: `"if-necessary"`
 
 **Possible values**:
 
 - `"disallow"`: Disallow all pre-release versions
 - `"allow"`: Allow all pre-release versions
-- `"if-necessary"`: Allow pre-release versions if all versions of a package are pre-release
-- `"explicit"`: Allow pre-release versions for first-party packages with explicit pre-release markers in their version requirements
-- `"if-necessary-or-explicit"`: Allow pre-release versions if all versions of a package are pre-release, or if the package has an explicit pre-release marker in its version requirements
+- `"if-necessary"`: Prefer stable versions, falling back to pre-release versions when necessary
+- `"explicit"`: Prefer stable versions for first-party packages with explicit pre-release specifiers, falling back to pre-release versions when necessary. Disallow pre-release versions for all other packages
+- `"if-necessary-or-explicit"`: Deprecated alias for `if-necessary`
 
 **Example usage**:
 
@@ -1902,6 +2056,33 @@ declared specifiers (`if-necessary-or-explicit`).
 
     ```toml
     prerelease = "allow"
+    ```
+
+---
+
+### [`prerelease-package`](#prerelease-package) {: #prerelease-package }
+
+The strategy to use when considering pre-release versions for specific packages.
+
+Package-specific modes take precedence over the global [`prerelease`](#prerelease) mode.
+Accepts a dictionary mapping package names to any supported pre-release mode.
+
+**Default value**: `{}`
+
+**Type**: `dict`
+
+**Example usage**:
+
+=== "pyproject.toml"
+
+    ```toml
+    [tool.uv]
+    prerelease-package = { numpy = "allow", scipy = "disallow" }
+    ```
+=== "uv.toml"
+
+    ```toml
+    prerelease-package = { numpy = "allow", scipy = "disallow" }
     ```
 
 ---
@@ -1924,14 +2105,61 @@ Unknown feature names are ignored with a warning.
     [tool.uv]
     preview-features = true
     # or
-    preview-features = ["python-upgrade"]
+    preview-features = ["json-output"]
     ```
 === "uv.toml"
 
     ```toml
     preview-features = true
     # or
-    preview-features = ["python-upgrade"]
+    preview-features = ["json-output"]
+    ```
+
+---
+
+### [`proxy-index`](#proxy-index) {: #proxy-index }
+
+The proxy indexes to use when resolving and downloading packages.
+
+`proxy-for` selects the upstream index by name or Simple API URL. uv looks up packages
+at the proxy's `url` and downloads files under the proxy's `artifact-base-url`.
+
+In lockfiles, uv records the upstream index URL. For package file URLs, uv replaces
+the proxy's `artifact-base-url` with the upstream index's `artifact-base-url`.
+
+**Default value**: `"[]"`
+
+**Type**: `dict`
+
+**Example usage**:
+
+=== "pyproject.toml"
+
+    ```toml
+    [[tool.uv.index]]
+    name = "pypi"
+    url = "https://pypi.org/simple/"
+    default = true
+
+    [[tool.uv.proxy-index]]
+    name = "socket"
+    url = "https://proxy.example.com/simple/"
+    artifact-base-url = "https://proxy.example.com/files/"
+    proxy-for = "pypi"
+    ```
+=== "uv.toml"
+
+    ```toml
+    [[index]]
+    name = "pypi"
+    url = "https://pypi.org/simple/"
+    default = true
+
+    [[proxy-index]]
+    name = "socket"
+    url = "https://proxy.example.com/simple/"
+    artifact-base-url = "https://proxy.example.com/files/"
+    proxy-for = "pypi"
     ```
 
 ---
@@ -1958,6 +2186,29 @@ The URL for publishing packages to the Python package index (by default:
     ```toml
     publish-url = "https://test.pypi.org/legacy/"
     ```
+
+---
+
+### [`pyodide-install-mirror`](#pyodide-install-mirror) {: #pyodide-install-mirror }
+
+Mirror URL to use for downloading managed Pyodide installations.
+
+By default, managed Pyodide installations are downloaded from [GitHub](https://github.com/pyodide/pyodide/releases).
+This variable can be set to a mirror URL to use a different source for Pyodide installations.
+The provided URL will replace `https://github.com/pyodide/pyodide/releases/download` in, e.g., `https://github.com/pyodide/pyodide/releases/download/0.29.5/xbuildenv-0.29.5.tar.gz`.
+
+Distributions can be read from a local directory by using the `file://` URL scheme.
+
+**Default value**: `None`
+
+**Type**: `str`
+
+**Example usage**:
+
+```toml title="uv.toml"
+
+pyodide-install-mirror = "https://github.com/pyodide/pyodide/releases/download"
+```
 
 ---
 
@@ -2128,6 +2379,41 @@ Reinstall a specific package, regardless of whether it's already installed. Impl
 
     ```toml
     reinstall-package = ["ruff"]
+    ```
+
+---
+
+### [`require-build-hashes`](#require-build-hashes) {: #require-build-hashes }
+
+Require hashes for all build dependencies.
+
+uv checks hashes provided in `build-constraint-dependencies` when downloading build
+dependencies. Enable this setting to require a hash for every build dependency, including
+transitive dependencies. You can also provide hashes as URL fragments in
+`build-system.requires`. Hashes returned by a build backend do not count.
+
+Hashes are not required for the `uv_build` backend bundled in uv. When build isolation is
+disabled, build dependencies must already be installed and their hashes are not checked.
+Already-installed packages and previously built wheels are not checked.
+
+This setting also applies to `uv pip` commands, where it can be overridden in `[tool.uv.pip]`.
+
+**Default value**: `false`
+
+**Type**: `bool`
+
+**Example usage**:
+
+=== "pyproject.toml"
+
+    ```toml
+    [tool.uv]
+    require-build-hashes = true
+    ```
+=== "uv.toml"
+
+    ```toml
+    require-build-hashes = true
     ```
 
 ---
@@ -2386,6 +2672,58 @@ available, the vulnerability will be reported again.
     ```toml
     [audit]
     ignore-until-fixed = ["PYSEC-2022-43017"]
+    ```
+
+---
+
+#### [`malware-check`](#audit_malware-check) {: #audit_malware-check }
+<span id="malware-check"></span>
+
+Whether to run the automatic malware check during sync operations.
+
+**Default value**: `false`
+
+**Type**: `bool`
+
+**Example usage**:
+
+=== "pyproject.toml"
+
+    ```toml
+    [tool.uv.audit]
+    malware-check = true
+    ```
+=== "uv.toml"
+
+    ```toml
+    [audit]
+    malware-check = true
+    ```
+
+---
+
+#### [`malware-check-url`](#audit_malware-check-url) {: #audit_malware-check-url }
+<span id="malware-check-url"></span>
+
+The vulnerability service URL to use for automatic malware checks.
+
+**Default value**: `"https://api.osv.dev/"`
+
+**Type**: `str`
+
+**Example usage**:
+
+=== "pyproject.toml"
+
+    ```toml
+    [tool.uv.audit]
+    malware-check-url = "https://example.com"
+    ```
+=== "uv.toml"
+
+    ```toml
+    [audit]
+    malware-check-url = "https://example.com"
     ```
 
 ---
@@ -2824,9 +3162,11 @@ Durations do not respect semantics of the local time zone and are always resolve
 number of seconds assuming that a day is 24 hours (e.g., DST transitions are ignored).
 Calendar units such as months and years are not allowed.
 
+Set to `false` to disable `exclude-newer`.
+
 **Default value**: `None`
 
-**Type**: `str`
+**Type**: `str | false`
 
 **Example usage**:
 
@@ -3326,9 +3666,9 @@ Clear previously specified packages with `:none:`.
 
 Don't build source distributions.
 
-When enabled, resolving will not run arbitrary Python code. The cached wheels of
-already-built source distributions will be reused, but operations that require building
-distributions will exit with an error.
+When enabled, uv will reuse cached wheels from previously built source distributions, but
+operations that require building a source distribution will exit with an error. uv may
+still build editable requirements, and their build backends may run arbitrary Python code.
 
 Alias for `--only-binary :all:`.
 
@@ -3664,9 +4004,10 @@ only guaranteed to be correct for the target environment.
 
 Only use pre-built wheels; don't build source distributions.
 
-When enabled, resolving will not run code from the given packages. The cached wheels of already-built
-source distributions will be reused, but operations that require building distributions will
-exit with an error.
+When enabled, uv will reuse cached wheels from previously built source distributions, but
+operations that require building a source distribution for the given packages will exit
+with an error. uv may still build editable requirements, and their build backends may run
+arbitrary Python code.
 
 Multiple packages may be provided. Disable binaries for all packages with `:all:`.
 Clear previously specified packages with `:none:`.
@@ -3758,19 +4099,19 @@ non-portable.
 
 The strategy to use when considering pre-release versions.
 
-By default, uv will accept pre-releases for packages that _only_ publish pre-releases,
-along with first-party requirements that contain an explicit pre-release marker in the
-declared specifiers (`if-necessary-or-explicit`).
+By default, uv will prefer stable candidates, falling back to pre-releases only after every
+stable candidate that satisfies the active constraints is rejected
+(`if-necessary`).
 
-**Default value**: `"if-necessary-or-explicit"`
+**Default value**: `"if-necessary"`
 
 **Possible values**:
 
 - `"disallow"`: Disallow all pre-release versions
 - `"allow"`: Allow all pre-release versions
-- `"if-necessary"`: Allow pre-release versions if all versions of a package are pre-release
-- `"explicit"`: Allow pre-release versions for first-party packages with explicit pre-release markers in their version requirements
-- `"if-necessary-or-explicit"`: Allow pre-release versions if all versions of a package are pre-release, or if the package has an explicit pre-release marker in its version requirements
+- `"if-necessary"`: Prefer stable versions, falling back to pre-release versions when necessary
+- `"explicit"`: Prefer stable versions for first-party packages with explicit pre-release specifiers, falling back to pre-release versions when necessary. Disallow pre-release versions for all other packages
+- `"if-necessary-or-explicit"`: Deprecated alias for `if-necessary`
 
 **Example usage**:
 
@@ -3935,6 +4276,35 @@ Reinstall a specific package, regardless of whether it's already installed. Impl
     ```toml
     [pip]
     reinstall-package = ["ruff"]
+    ```
+
+---
+
+#### [`require-build-hashes`](#pip_require-build-hashes) {: #pip_require-build-hashes }
+<span id="require-build-hashes"></span>
+
+Require hashes for all build dependencies in `uv pip` commands.
+
+Overrides `require-build-hashes` in `[tool.uv]`. This does not require hashes for runtime
+dependencies; use `require-hashes` for those.
+
+**Default value**: `false`
+
+**Type**: `bool`
+
+**Example usage**:
+
+=== "pyproject.toml"
+
+    ```toml
+    [tool.uv.pip]
+    require-build-hashes = true
+    ```
+=== "uv.toml"
+
+    ```toml
+    [pip]
+    require-build-hashes = true
     ```
 
 ---
