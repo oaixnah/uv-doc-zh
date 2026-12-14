@@ -28,6 +28,9 @@ SETTINGS_SHORT_LINK_RE = re.compile(
 CONTRIBUTING_LINK_RE = re.compile(
     r"(?<![\w/])(?P<prefix>(?:\.\./|\./)*)reference/contributing\.md"
 )
+CONTRIBUTING_SHORT_LINK_RE = re.compile(
+    r"(?<![\w/])(?P<prefix>(?:\.\./|\./)*)contributing\.md"
+)
 INLINE_ANCHOR_HREF_RE = re.compile(r'href="#(uv(?:-[A-Za-z0-9_.:\-]+)?)"')
 INLINE_ANCHOR_MD_RE = re.compile(r"\]\(#(uv(?:-[A-Za-z0-9_.:\-]+)?)\)")
 INLINE_CODE_SPAN_RE = re.compile(r"(`+)(.+?)\1")
@@ -414,6 +417,7 @@ def rewrite_links(text: str, target_rel: str, context: LinkContext) -> str:
         segment = SETTINGS_LINK_RE.sub(settings_repl, segment)
         segment = SETTINGS_SHORT_LINK_RE.sub(settings_repl, segment)
         segment = CONTRIBUTING_LINK_RE.sub(context.contributing_to, segment)
+        segment = CONTRIBUTING_SHORT_LINK_RE.sub(context.contributing_to, segment)
 
         # CLI index 页内断链：仅在该页上把 #uv-* 指向拆分页
         if target_rel == "reference/cli/index.md":

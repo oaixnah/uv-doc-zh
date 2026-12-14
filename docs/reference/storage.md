@@ -32,7 +32,7 @@ uv 使用以下顶层目录进行存储。
 
 ### 缓存目录 {#cache-directory}
 
-缓存目录用于存放可丢弃但长期保留有价值的数据。
+缓存目录用于存放可丢弃、但在多次调用之间保留仍有价值的数据。
 
 === "Unix"
 
@@ -185,6 +185,8 @@ uv 的行为可以通过 TOML 文件进行配置。
 
 使用 `UV_PROJECT_ENVIRONMENT` 环境变量覆盖此位置。更多详情请参阅
 [项目环境文档](../concepts/projects/config.md#project-environment-path)。
+
+启用 [`centralized-project-envs` 预览功能](../concepts/preview.md)后，uv 会将默认项目环境存储在[缓存目录](#cache-directory)中。这些环境可通过 `uv cache clean` 或 `uv cache prune` 删除，并在下次需要时重新创建。详情请参阅[集中式项目环境](../concepts/projects/layout.md#centralized-project-environments)文档。
 
 ### 脚本虚拟环境 {#script-virtual-environments}
 
