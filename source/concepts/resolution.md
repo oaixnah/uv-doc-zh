@@ -23,7 +23,6 @@ project are called _indirect_ or _transitive dependencies_.
 
 To help demonstrate the resolution process, consider the following dependencies:
 
-<!-- prettier-ignore -->
 - The project depends on `foo` and `bar`.
 - `foo` has one version, 1.0.0:
     - `foo 1.0.0` depends on `lib>=1.0.0`.
@@ -39,7 +38,6 @@ resolution must also include the transitive dependencies, so a version of `lib` 
 
 In some resolutions, there may be more than one valid solution. Consider the following dependencies:
 
-<!-- prettier-ignore -->
 - The project depends on `foo` and `bar`.
 - `foo` has two versions, 1.0.0 and 2.0.0:
     - `foo 1.0.0` has no dependencies.
@@ -67,8 +65,8 @@ Python version, Python implementation, and more.
 
 !!! note
 
-    See the [environment
-    markers](https://packaging.python.org/en/latest/specifications/dependency-specifiers/#environment-markers)
+    See the
+    [environment markers](https://packaging.python.org/en/latest/specifications/dependency-specifiers/#environment-markers)
     section in the Python Packaging documentation for more details about markers.
 
 Markers are important for resolution because their values change the required dependencies.
@@ -85,7 +83,7 @@ uv supports both [platform-specific](#platform-specific-resolution) and
 
 By default, uv's pip interface, i.e., [`uv pip compile`](../pip/compile.md), produces a resolution
 that is platform-specific, like `pip-tools`. There is no way to use platform-specific resolution in
-the uv's project interface.
+uv's project interface.
 
 uv also supports resolving for specific, alternate platforms and Python versions with the
 `--python-platform` and `--python-version` options. For example, if using Python 3.12 on macOS,
@@ -96,12 +94,13 @@ not a lower bound.
 
 !!! note
 
-    Python's environment markers expose far more information about the current machine
-    than can be expressed by a simple `--python-platform` argument. For example, the `platform_version` marker
+    Python's environment markers expose far more information about the current machine than can be
+    expressed by a simple `--python-platform` argument. For example, the `platform_version` marker
     on macOS includes the time at which the kernel was built, which can (in theory) be encoded in
     package requirements. uv's resolver makes a best-effort attempt to generate a resolution that is
-    compatible with any machine running on the target `--python-platform`, which should be sufficient for
-    most use cases, but may lose fidelity for complex package and platform combinations.
+    compatible with any machine running on the target `--python-platform`, which should be
+    sufficient for most use cases, but may lose fidelity for complex package and platform
+    combinations.
 
 ## Universal resolution
 
@@ -129,8 +128,8 @@ supported range. In other words, the project's `requires-python` must be a subse
 When selecting the compatible version for a given dependency, uv will
 ([by default](#multi-version-resolution)) attempt to choose the latest compatible version for each
 supported Python version. For example, if a project's `requires-python` is `>=3.8`, and the latest
-version of a dependency requires Python 3.9 or later, while all prior versions supporting Python
-3.8, the resolver will select the latest version for users running Python 3.9 or later, and previous
+version of a dependency requires Python 3.9 or later, while all prior versions support Python 3.8,
+the resolver will select the latest version for users running Python 3.9 or later, and previous
 versions for users running Python 3.8.
 
 When evaluating `requires-python` ranges for dependencies, uv only considers lower bounds and
@@ -216,6 +215,60 @@ required-environments = [
 ]
 ```
 
+To require a macOS release, use its
+[Darwin kernel version](<https://en.wikipedia.org/wiki/Darwin_(operating_system)#Darwin_20_onwards>)
+in `platform_release`. For example, macOS 15 uses Darwin 24:
+
+```toml title="pyproject.toml"
+[tool.uv]
+required-environments = [
+    "sys_platform == 'darwin' and platform_machine == 'arm64' and platform_release == '24.0.0'"
+]
+```
+
+Use `==` to require coverage at the baseline. A range like `>= '24.0.0'` can be satisfied by a wheel
+that only supports a newer release. Wheels targeting newer releases are still retained in the
+lockfile.
+
+### Minimum libc version
+
+!!! note
+
+    `minimum-libc-version` is in preview. Use `--preview-features minimum-libc-version` or
+    `preview-features = ["minimum-libc-version"]` to disable the warning.
+
+Environment markers do not include the libc implementation or version. The `minimum-libc-version`
+setting specifies the oldest libc versions that must be supported in `required-environments`.
+
+For example, to require support for glibc 2.31 on x86-64 and ARM64 Linux:
+
+```toml title="pyproject.toml"
+[tool.uv]
+preview-features = ["minimum-libc-version"]
+required-environments = [
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "sys_platform == 'linux' and platform_machine == 'aarch64'",
+]
+minimum-libc-version = { glibc = "2.31" }
+```
+
+With this configuration, a `manylinux_2_17` wheel satisfies the glibc requirement, but a
+`manylinux_2_34` wheel does not. Both are retained in the lockfile and exported hashes, so machines
+with newer glibc versions can install the newer wheel. Musl wheels are also retained, but do not
+satisfy the glibc requirement. Omitting a libc implementation means it is not required, not
+excluded.
+
+To require both glibc and musl support, set a version for each:
+
+```toml
+minimum-libc-version = { glibc = "2.31", musl = "1.2" }
+```
+
+Each configured libc version needs coverage in `required-environments`. If a required environment
+has no compatible wheel or usable source distribution, uv will try another version of the package.
+Generic Linux wheels, such as `linux_x86_64`, do not constrain libc and can satisfy either
+implementation.
+
 ## Common marker values
 
 The `environments` and `required-environments` settings accept
@@ -257,7 +310,7 @@ is requested or an upgrade is explicitly requested with `--upgrade`.
 ## Resolution strategy
 
 By default, uv tries to use the latest version of each package. For example,
-`uv pip install flask>=2.0.0` will install the latest version of Flask, e.g., 3.0.0. If
+`uv pip install "flask>=2.0.0"` will install the latest version of Flask, e.g., 3.0.0. If
 `flask>=2.0.0` is a dependency of the project, only `flask` 3.0.0 will be used. This is important,
 for example, because running tests will not check that the project is actually compatible with its
 stated lower bound of `flask` 2.0.0.
@@ -269,14 +322,14 @@ other dependencies. uv will always use the latest versions for build dependencie
 
 For example, given the following `requirements.in` file:
 
-```python title="requirements.in"
+```requirements title="requirements.in"
 flask>=2.0.0
 ```
 
 Running `uv pip compile requirements.in -o requirements.txt` would produce the following
 `requirements.txt` file:
 
-```python title="requirements.txt"
+```requirements title="requirements.txt"
 # This file was autogenerated by uv via the following command:
 #    uv pip compile requirements.in -o requirements.txt
 blinker==1.7.0
@@ -299,7 +352,7 @@ werkzeug==3.0.1
 However, `uv pip compile --resolution lowest requirements.in -o requirements.txt` would instead
 produce:
 
-```python title="requirements.txt"
+```requirements title="requirements.txt"
 # This file was autogenerated by uv via the following command:
 #    uv pip compile --resolution lowest requirements.in -o requirements.txt
 click==7.1.2
@@ -321,23 +374,25 @@ lower bounds.
 
 ## Pre-release handling
 
-By default, uv will accept pre-release versions during dependency resolution in two cases:
+By default (`if-necessary`), uv prefers stable versions over pre-releases, falling back to
+pre-releases only if every stable candidate that satisfies the active constraints is rejected during
+resolution.
 
-1. If the package is a direct dependency, and its version specifiers include a pre-release specifier
-   (e.g., `flask>=2.0.0rc1`).
-1. If _all_ published versions of a package are pre-releases.
+Use `--prerelease allow` to consider pre-releases for every package without preferring stable
+candidates first, or `--prerelease disallow` to exclude them entirely.
 
-If dependency resolution fails due to a transitive pre-release, uv will prompt use of
-`--prerelease allow` to allow pre-releases for all dependencies.
+Use `--prerelease-package foo=allow` to override the global pre-release strategy for a specific
+package. Package-specific strategies can also be configured in `[tool.uv]`:
 
-Alternatively, the transitive dependency can be added as a [constraint](#dependency-constraints) or
-direct dependency (i.e. in `requirements.in` or `pyproject.toml`) with a pre-release version
-specifier (e.g., `flask>=2.0.0rc1`) to opt in to pre-release support for that specific dependency.
+```toml
+[tool.uv]
+prerelease = "disallow"
+prerelease-package = { foo = "allow", bar = "if-necessary" }
+```
 
-Pre-releases are
-[notoriously difficult](https://pubgrub-rs-guide.netlify.app/limitations/prerelease_versions) to
-model, and are a frequent source of bugs in other packaging tools. uv's pre-release handling is
-_intentionally_ limited and requires user opt-in for pre-releases to ensure correctness.
+The `explicit` mode considers pre-releases only for first-party requirements that contain a
+pre-release identifier (preferring stable versions and falling back to pre-releases only if
+necessary), while disallowing pre-releases for all other packages.
 
 For more details, see
 [Pre-release compatibility](../pip/compatibility.md#pre-release-compatibility).
@@ -380,7 +435,7 @@ rather than upgrading to `numpy==2.0.2` for Python 3.9 and `numpy==2.2.0` for Py
 
 Like pip, uv supports constraint files (`--constraint constraints.txt`) which narrow the set of
 acceptable versions for the given packages. Constraint files are similar to requirements files, but
-being listed as a constraint alone will not cause a package to be included to the resolution.
+being listed as a constraint alone will not cause a package to be included in the resolution.
 Instead, constraints only take effect if a requested package is already pulled in as a direct or
 transitive dependency. Constraints are useful for reducing the range of available versions for a
 transitive dependency. They can also be used to keep a resolution in sync with some other set of
@@ -405,16 +460,82 @@ requirements on `pydantic`, replacing them with the override. In the above examp
 
 While constraints can only _reduce_ the set of acceptable versions for a package, overrides can
 _expand_ the set of acceptable versions, providing an escape hatch for erroneous upper version
-bounds. As with constraints, overrides do not add a dependency on the package and only take effect
-if the package is requested in a direct or transitive dependency.
+bounds. As with constraints, global overrides do not add a dependency on the package and only take
+effect if the package is requested in a direct or transitive dependency.
 
 In a `pyproject.toml`, use `tool.uv.override-dependencies` to define a list of overrides. In the
 pip-compatible interface, the `--override` option can be used to pass files with the same format as
 constraints files.
 
+By default, an override applies to every requirement for the named dependency, including direct
+requirements. An override can instead be scoped to the dependencies of a particular package version
+by using an inline table:
+
+```toml
+[tool.uv]
+override-dependencies = [
+    "foo>1",
+    { package = { name = "bar", version = "0.0.5" }, dependencies = ["foo>2"] },
+]
+```
+
+In this example, `foo>1` is the global override, while `foo>2` replaces requirements for `foo`
+declared by `bar==0.0.5`. If `bar` does not declare a dependency on `foo`, the scoped override adds
+it. Other dependencies declared by `bar` are unchanged. The `version` field in `package` can be
+omitted to apply the scoped overrides to all versions of `bar`. A version-specific entry takes
+precedence over an all-versions entry, and a scoped override takes precedence over a global override
+for the same dependency.
+
+Scoped overrides currently support registry version specifiers only. Direct URL and path sources,
+including Git sources, and explicit indexes are not supported.
+
+Under the `explicit` pre-release mode, an explicit pre-release specifier in any scoped override
+permits stable-first pre-release fallback for that package for the entire resolution. Similarly, an
+exact yanked-version pin in any scoped override opts that package into yanked-version candidate
+selection for the entire resolution, even if the scope is not selected.
+
 If multiple overrides are provided for the same package, they must be differentiated with
 [markers](#platform-markers). If a package has a dependency with a marker, it is replaced
 unconditionally when using overrides — it does not matter if the marker evaluates to true or false.
+
+## Dependency exclusions
+
+Dependency exclusions remove packages from the dependency graph. By default, an exclusion applies to
+every requirement for the named dependency, including direct requirements:
+
+```toml
+[tool.uv]
+exclude-dependencies = ["foo"]
+```
+
+An exclusion can instead be scoped to the dependencies of a particular package version:
+
+```toml
+[tool.uv]
+exclude-dependencies = [
+    { package = { name = "bar", version = "0.0.5" }, dependencies = ["foo"] },
+]
+```
+
+In this example, requirements for `foo` declared by `bar==0.0.5` are removed, while requirements for
+`foo` from other packages are unchanged. The `version` field in `package` can be omitted to apply
+the scoped exclusions to all versions of `bar`. A version-specific entry takes precedence over an
+all-versions entry.
+
+Scoped exclusions can be combined with scoped overrides to replace one dependency with another:
+
+```toml
+[tool.uv]
+override-dependencies = [
+    { package = { name = "bar", version = "0.0.5" }, dependencies = ["pytorch-lightning"] },
+]
+exclude-dependencies = [
+    { package = { name = "bar", version = "0.0.5" }, dependencies = ["lightning"] },
+]
+```
+
+If the same dependency is both overridden and excluded in a matching scope, the exclusion takes
+precedence.
 
 ## Dependency metadata
 
@@ -446,8 +567,8 @@ requires-dist = ["numpy>=1.8.1", "scipy>=0.13.0", "six>=1.11.0"]
 
 These declarations are intended for cases in which a package does _not_ declare static metadata
 upfront, though they are also useful for packages that require
-[disabling build isolation](./projects/config.md#build-isolation) In such cases, it may be easier to
-declare the package metadata upfront, rather than creating a custom build environment prior to
+[disabling build isolation](./projects/config.md#build-isolation). In such cases, it may be easier
+to declare the package metadata upfront, rather than creating a custom build environment prior to
 resolving the package.
 
 For example, past versions of `flash-attn` did not declare static metadata. By declaring metadata
@@ -474,6 +595,10 @@ Like dependency overrides, `tool.uv.dependency-metadata` can also be used for ca
 package's metadata is incorrect or incomplete, or when a package is not available in the package
 index. While dependency overrides allow overriding the allowed versions of a package globally,
 metadata overrides allow overriding the declared metadata of a _specific package_.
+
+For a variant wheel at a direct URL, the wheel's `METADATA` must still be parseable even when
+`tool.uv.dependency-metadata` supplies its dependencies. For example, an override can replace an
+incorrect version constraint, but the original `Requires-Dist` entry must use valid syntax.
 
 !!! note
 
@@ -710,17 +835,21 @@ as if they do not exist.
 
 This option is also supported in the `pyproject.toml`, e.g.:
 
-```pyproject.toml
+```toml title="pyproject.toml"
 [tool.uv]
 exclude-newer = "2006-12-02T02:07:43Z"
 ```
+
+To disable a global cutoff from a lower-priority configuration source, pass `--exclude-newer false`,
+set `UV_EXCLUDE_NEWER=false`, or set `exclude-newer = false` in a higher-priority configuration
+file.
 
 When specified in persistent configuration, local date times are not allowed.
 
 Values may also be specified for specific packages, e.g.,
 `--exclude-newer-package setuptools=2006-12-02`, or:
 
-```pyproject.toml
+```toml title="pyproject.toml"
 [tool.uv]
 exclude-newer-package = { setuptools = "2006-12-02T02:07:43Z" }
 ```
@@ -728,19 +857,19 @@ exclude-newer-package = { setuptools = "2006-12-02T02:07:43Z" }
 The package option also accepts `<package>=false` to opt a package out of the restriction, e.g.,
 `--exclude-newer-package setuptools=false`, or:
 
-```pyproject.toml
+```toml title="pyproject.toml"
 [tool.uv]
 exclude-newer-package = { setuptools = false }
 ```
 
-This is useful to temporarily use a newer version of package or to allow resolving a package from an
-index that does not publish upload times.
+This is useful to temporarily use a newer version of a package or to allow resolving a package from
+an index that does not publish upload times.
 
 Package-specific values will take precedence over both global and index-specific values.
 
 Likewise, an individual index can override the global cutoff:
 
-```pyproject.toml
+```toml title="pyproject.toml"
 [tool.uv]
 exclude-newer = "2006-12-02T02:07:43Z"
 
@@ -752,7 +881,7 @@ exclude-newer = "7 days"
 
 Or disable it entirely for that index:
 
-```pyproject.toml
+```toml title="pyproject.toml"
 [[tool.uv.index]]
 name = "internal"
 url = "https://internal.example.com/simple"
@@ -788,7 +917,7 @@ performed, e.g., when `--upgrade` or `--refresh` is used.
 
 This option is also supported in the `pyproject.toml`, e.g.:
 
-```pyproject.toml
+```toml title="pyproject.toml"
 [tool.uv]
 exclude-newer = "1 week"
 ```
@@ -796,7 +925,7 @@ exclude-newer = "1 week"
 Values may also be specified for specific packages, e.g.,
 `--exclude-newer-package "setuptools=30 days"`, or:
 
-```pyproject.toml
+```toml title="pyproject.toml"
 [tool.uv]
 exclude-newer = "1 week"
 exclude-newer-package = { setuptools = "30 days" }
@@ -806,27 +935,13 @@ exclude-newer-package = { setuptools = "30 days" }
 
 [PEP 625](https://peps.python.org/pep-0625/) specifies that packages must distribute source
 distributions as gzip tarball (`.tar.gz`) archives. Prior to this specification, other archive
-formats, which need to be supported for backward compatibility, were also allowed. uv supports
-reading and extracting archives in the following formats:
-
-- gzip tarball (`.tar.gz`, `.tgz`)
-- bzip2 tarball (`.tar.bz2`, `.tbz`)
-- xz tarball (`.tar.xz`, `.txz`)
-- zstd tarball (`.tar.zst`)
-- lzip tarball (`.tar.lz`)
-- lzma tarball (`.tar.lzma`)
-- zip (`.zip`)
+formats, which need to be supported for backward compatibility, were also allowed.
 
 !!! important
 
-    Using source distribution extensions other than `.tar.gz` is strongly
-    discouraged, as these extensions are not widely or consistently
-    supported across the Python packaging ecosystem.
-
-!!! warning "Deprecated"
-
-    Support for source distribution extensions other than `.tar.gz` is
-    deprecated and will be removed in a future release of uv.
+    As of 0.12, uv rejects source distributions that do not conform to
+    [PEP 625]'s extension requirements with the exception of `.zip` archives,
+    which are still accepted for backward compatibility.
 
 ## Lockfile versioning
 

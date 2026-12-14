@@ -23,6 +23,7 @@ source_only:
   - reference/internals/index.md
   - reference/policies/index.md
   - reference/troubleshooting/index.md
+  - reference/.preview-features.md
 
 # 上游存在但直接排除（snippet include，不在站点 nav）
 exclude:

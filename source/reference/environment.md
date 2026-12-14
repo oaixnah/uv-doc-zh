@@ -69,6 +69,11 @@ Timeout (in seconds) for bytecode compilation.
 Sets the maximum number of source distributions that uv will build
 concurrently at any given time.
 
+### `UV_CONCURRENT_CACHE_READS`
+<small class="added-in">added in `0.11.29`</small>
+
+Controls the number of threads used to read cached HTTP responses.
+
 ### `UV_CONCURRENT_DOWNLOADS`
 <small class="added-in">added in `0.1.43`</small>
 
@@ -111,7 +116,14 @@ script, to include the name of the wrapper script in the output file.
 <small class="added-in">added in `0.4.23`</small>
 
 Equivalent to the `--default-index` command-line argument. If set, uv will use
-this URL as the default index when searching for packages.
+this index as the default index when searching for packages.
+
+### `UV_DEFAULT_INDEX_IS_PROXY`
+<small class="added-in">added in `0.13.13`</small>
+
+If the default index is just the URL of a configured proxy, use its upstream at the
+same priority. This lets older clients keep using the proxy URL as their default index
+while uv records upstream URLs in lockfiles.
 
 ### `UV_DEV`
 <small class="added-in">added in `0.8.7`</small>
@@ -141,7 +153,8 @@ as the excludes file. Uses space-separated list of files.
 <small class="added-in">added in `0.2.12`</small>
 
 Equivalent to the `--exclude-newer` command-line argument. If set, uv will
-exclude distributions published after the specified date.
+exclude distributions published after the specified date. Set to `false` to disable
+`exclude-newer`.
 
 ### `UV_EXTRA_INDEX_URL`
 <small class="added-in">added in `0.1.3`</small>
@@ -185,6 +198,16 @@ Equivalent to the `--token` argument for self update. A GitHub token for authent
 
 Enables fetching files stored in Git LFS when installing a package from a Git repository.
 
+### `UV_GRAALPY_INSTALL_MIRROR`
+<small class="added-in">added in `0.12.24`</small>
+
+Managed GraalPy installations are downloaded from [GitHub](https://github.com/oracle/graalpython/releases).
+
+This variable can be set to a mirror URL to use a different source for GraalPy installations.
+The provided URL will replace `https://github.com/oracle/graalpython/releases/download` in, e.g.,
+`https://github.com/oracle/graalpython/releases/download/graal-24.2.2/graalpy-24.2.2-macos-aarch64.tar.gz`.
+Distributions can be read from a local directory by using the `file://` URL scheme.
+
 ### `UV_HIDE_BUILD_OUTPUT`
 <small class="added-in">added in `0.9.15`</small>
 
@@ -212,7 +235,7 @@ Timeout (in seconds) for HTTP reads. (default: 30 s)
 <small class="added-in">added in `0.4.23`</small>
 
 Equivalent to the `--index` command-line argument. If set, uv will use this
-space-separated list of URLs as additional indexes when searching for packages.
+space-separated list of additional indexes when searching for packages.
 
 ### `UV_INDEX_STRATEGY`
 <small class="added-in">added in `0.1.29`</small>
@@ -229,6 +252,12 @@ that contains the package.
 Equivalent to the `--index-url` command-line argument. If set, uv will use this
 URL as the default index when searching for packages.
 (Deprecated: use `UV_DEFAULT_INDEX` instead.)
+
+### `UV_INDEX_{name}_ARTIFACT_BASE_URL`
+<small class="added-in">added in `0.13.13`</small>
+
+Sets or overrides `artifact-base-url` for a named index.
+For an index named `my-index`, set `UV_INDEX_MY_INDEX_ARTIFACT_BASE_URL`.
 
 ### `UV_INDEX_{name}_PASSWORD`
 <small class="added-in">added in `0.4.23`</small>
@@ -309,6 +338,12 @@ a `pyproject.toml` or `uv.toml` file.
 Equivalent to the `--keyring-provider` command-line argument. If set, uv
 will use this value as the keyring provider.
 
+### `UV_LEGACY_TAR_BACKEND`
+<small class="added-in">added in `0.13.0`</small>
+
+Use the legacy backend to read and write tar archives.
+Set to a true value (e.g., `1`) to enable this compatibility fallback.
+
 ### `UV_LIBC`
 <small class="added-in">added in `0.7.22`</small>
 
@@ -386,8 +421,9 @@ not use pre-built wheels for the given space-delimited list of packages.
 ### `UV_NO_BUILD`
 <small class="added-in">added in `0.1.40`</small>
 
-Equivalent to the `--no-build` command-line argument. If set, uv will not build
-source distributions.
+Equivalent to the `--no-build` command-line argument. If set, uv will not build source
+distributions. First-party packages, such as projects in the workspace, will still be
+built.
 
 ### `UV_NO_BUILD_ISOLATION`
 <small class="added-in">added in `0.1.40`</small>
@@ -398,8 +434,9 @@ skip isolation when building source distributions.
 ### `UV_NO_BUILD_PACKAGE`
 <small class="added-in">added in `0.6.5`</small>
 
-Equivalent to the `--no-build-package` command line argument. If set, uv will
-not build source distributions for the given space-delimited list of packages.
+Equivalent to the `--no-build-package` command line argument. If set, uv will not build
+source distributions for the given space-delimited list of packages. First-party packages,
+such as projects in the workspace, will still be built.
 
 ### `UV_NO_CACHE`
 <small class="added-in">added in `0.1.2`</small>
@@ -576,6 +613,31 @@ Specifies the path to the directory to use for a project virtual environment.
 See the [project documentation](../concepts/projects/config.md#project-environment-path)
 for more details.
 
+### `UV_PROXY_INDEX`
+<small class="added-in">added in `0.13.13`</small>
+
+A whitespace-separated list of named [proxy indexes](../concepts/indexes.md#proxy-indexes)
+in the form `name=URL`. For each proxy, set `UV_PROXY_INDEX_{name}_PROXY_FOR` and
+`UV_PROXY_INDEX_{name}_ARTIFACT_BASE_URL`.
+
+### `UV_PROXY_INDEX_{name}_ARTIFACT_BASE_URL`
+<small class="added-in">added in `0.13.13`</small>
+
+The URL prefix for package downloads from a proxy declared in `UV_PROXY_INDEX`.
+For a proxy named `my-mirror`, set `UV_PROXY_INDEX_MY_MIRROR_ARTIFACT_BASE_URL`.
+
+### `UV_PROXY_INDEX_{name}_PROXY_FOR`
+<small class="added-in">added in `0.13.13`</small>
+
+The upstream index name or Simple API URL for a proxy declared in `UV_PROXY_INDEX`.
+For a proxy named `my-mirror`, set `UV_PROXY_INDEX_MY_MIRROR_PROXY_FOR`.
+
+### `UV_PUBLISH_ATTESTATIONS`
+<small class="added-in">added in `0.13.14`</small>
+
+Equivalent to the `--attestations` command-line argument in `uv publish`.
+Controls when uv generates PEP 740 publish attestations.
+
 ### `UV_PUBLISH_CHECK_URL`
 <small class="added-in">added in `0.4.30`</small>
 
@@ -592,7 +654,7 @@ set, uv will use the index with this name in the configuration for publishing.
 <small class="added-in">added in `0.9.12`</small>
 
 Equivalent to the `--no-attestations` command-line argument in `uv publish`. If set,
-uv will skip uploading any collected attestations for the published distributions.
+uv will skip generating and uploading attestations.
 
 ### `UV_PUBLISH_PASSWORD`
 <small class="added-in">added in `0.4.16`</small>
@@ -618,6 +680,16 @@ endpoint of the index to use with `uv publish`.
 Equivalent to the `--username` command-line argument in `uv publish`. If
 set, uv will use this username for publishing.
 
+### `UV_PYODIDE_INSTALL_MIRROR`
+<small class="added-in">added in `0.12.24`</small>
+
+Managed Pyodide installations are downloaded from [GitHub](https://github.com/pyodide/pyodide/releases).
+
+This variable can be set to a mirror URL to use a different source for Pyodide installations.
+The provided URL will replace `https://github.com/pyodide/pyodide/releases/download` in, e.g.,
+`https://github.com/pyodide/pyodide/releases/download/0.29.5/xbuildenv-0.29.5.tar.gz`.
+Distributions can be read from a local directory by using the `file://` URL scheme.
+
 ### `UV_PYPY_INSTALL_MIRROR`
 <small class="added-in">added in `0.2.35`</small>
 
@@ -634,6 +706,12 @@ Distributions can be read from a local directory by using the `file://` URL sche
 
 Equivalent to the `--python` command-line argument. If set to a path, uv will use
 this Python interpreter for all operations.
+
+### `UV_PYTHON_ARCH`
+<small class="added-in">added in `0.12.22`</small>
+
+Selects the architecture for Python requests that do not specify one, e.g., `x86_64`
+or `aarch64`. Requests that name an interpreter executable take precedence.
 
 ### `UV_PYTHON_BIN_DIR`
 <small class="added-in">added in `0.4.29`</small>
@@ -748,6 +826,11 @@ variable instead of `PATH`.
 
 Timeout (in seconds) for HTTP requests. Equivalent to `UV_HTTP_TIMEOUT`.
 
+### `UV_REQUIRE_BUILD_HASHES`
+<small class="added-in">added in `0.13.0`</small>
+
+Require hashes for build dependencies across project, build, tool, and pip commands.
+
 ### `UV_REQUIRE_HASHES`
 <small class="added-in">added in `0.1.34`</small>
 
@@ -759,6 +842,15 @@ uv will require that all dependencies have a hash specified in the requirements 
 
 Equivalent to the `--resolution` command-line argument. For example, if set to
 `lowest-direct`, uv will install the lowest compatible versions of all direct dependencies.
+
+### `UV_RUN_RLIMIT_NOFILE`
+<small class="added-in">added in `0.12.3`</small>
+
+Sets the soft open-file descriptor limit for commands executed by `uv run`.
+
+The limit is applied after uv prepares the environment and immediately before the command
+is spawned. The hard open-file descriptor limit remains unchanged. If the limit cannot be
+applied, uv exits with an error without running the command. Only supported on Unix.
 
 ### `UV_S3_ENDPOINT_URL`
 <small class="added-in">added in `0.8.21`</small>
@@ -804,11 +896,6 @@ use the first Python interpreter found in the system `PATH`.
 WARNING: `UV_SYSTEM_PYTHON=true` is intended for use in continuous integration (CI)
 or containerized environments and should be used with caution, as modifying the system
 Python can lead to unexpected behavior.
-
-### `UV_TEST_NO_HTTP_RETRY_DELAY`
-<small class="added-in">added in `0.7.21`</small>
-
-Used to disable delay for HTTP retries in tests.
 
 ### `UV_TOOL_BIN_DIR`
 <small class="added-in">added in `0.3.0`</small>
@@ -1107,25 +1194,10 @@ Adds directories to Python module search path (e.g., `PYTHONPATH=/path/to/module
 
 The pyx API key (e.g., `sk-pyx-...`).
 
-### `PYX_API_URL`
-<small class="added-in">added in `0.8.15`</small>
-
-The URL of the pyx Simple API server.
-
 ### `PYX_AUTH_TOKEN`
 <small class="added-in">added in `0.8.15`</small>
 
 The pyx authentication token (e.g., `eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...`), as output by `uv auth token`.
-
-### `PYX_CDN_DOMAIN`
-<small class="added-in">added in `0.8.15`</small>
-
-The domain of the pyx CDN.
-
-### `PYX_CREDENTIALS_DIR`
-<small class="added-in">added in `0.8.15`</small>
-
-Specifies the directory where uv stores pyx credentials.
 
 ### `RUFF`
 <small class="added-in">added in `0.11.22`</small>
