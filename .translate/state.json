@@ -2,7 +2,7 @@
   "schema_version": 1,
   "prompt_version": 1,
   "glossary_version": 1,
-  "updated_at": "2026-12-14T13:31:00.483925+00:00",
+  "updated_at": "2026-12-14T14:41:07.245322+00:00",
   "pages": {
     "concepts/authentication/certificates.md": {
       "source": "concepts/authentication/certificates.md",
@@ -17999,7 +17999,7 @@
     },
     "reference/cli/run.md": {
       "source": "reference/cli.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "cli",
       "sections": [
         {
@@ -18007,8 +18007,8 @@
           "source_level": 2,
           "target_level": 1,
           "target_key": "uv-run",
-          "source_semantic_hash": "4b676c147fd4e9f092a70a51cc9e30423ebe358d7e833c5e2c7d96a4e5d79513",
-          "target_raw_hash": "c7c372c0226589faa15c9a414e3e9e1e48fb9f74e65ea0fc18c5a6e3231bf940",
+          "source_semantic_hash": "6b215cdd88e1a2b9a4eae704de5336dc9b91059e9116e5a97b9fae2fd2f8d749",
+          "target_raw_hash": "25536839afd739f23a83a85085338ac018783156ba905601887040294a68a989",
           "status": "translated",
           "blocks": [
             [
@@ -18056,13 +18056,14 @@
               10
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
     "reference/cli/init.md": {
       "source": "reference/cli.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "cli",
       "sections": [
         {
@@ -18070,8 +18071,8 @@
           "source_level": 2,
           "target_level": 1,
           "target_key": "uv-init",
-          "source_semantic_hash": "fe501ced3c6940a70dd6960d79c0b3d91d53d81a89311c382953fc5f7f27bdf8",
-          "target_raw_hash": "4a87be0ba25bb15d4c4361fe31fc0fdc24220ee7a9e7bf40a5b6498ea3f252ba",
+          "source_semantic_hash": "80f0633e82328ee2893d8af8d9c518e5e7f112ebdaebece2d58182e71b16d919",
+          "target_raw_hash": "cca0b38668f86ce12751c86049a152c26fcd2a3e544e0175bf09ba8164f7802a",
           "status": "translated",
           "blocks": [
             [
@@ -18119,13 +18120,14 @@
               10
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
     "reference/cli/add.md": {
       "source": "reference/cli.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "cli",
       "sections": [
         {
@@ -18133,8 +18135,8 @@
           "source_level": 2,
           "target_level": 1,
           "target_key": "uv-add",
-          "source_semantic_hash": "2682e4ee27c70091f27371ea35e923568d54ea925ae566a522e0691c61cc85ee",
-          "target_raw_hash": "060e8c0b8086920303d5fa20b39df42b7f95e746e767a24854e4ccbd9301a7a2",
+          "source_semantic_hash": "d64217b1242c929d9d879e6bd100f6ec4045fffcda557db645c9857ca6ee6ab4",
+          "target_raw_hash": "7dbdb19f43dfc29466f2b583f3028f9f41854ad61d3e8601e8e94e686a791682",
           "status": "translated",
           "blocks": [
             [
@@ -18186,13 +18188,14 @@
               11
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
     "reference/cli/remove.md": {
       "source": "reference/cli.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "cli",
       "sections": [
         {
@@ -18200,8 +18203,8 @@
           "source_level": 2,
           "target_level": 1,
           "target_key": "uv-remove",
-          "source_semantic_hash": "733258870155f615e2b379401001b0a9c322603d36f79800de92724f9a4149f4",
-          "target_raw_hash": "459b3e60c218fb405572ed124a43457102f036b85788acf2390c3e28583237fa",
+          "source_semantic_hash": "f4519230696115f3321f2b05480e042a4e1c2c816aeb1ac108683d0f32aad344",
+          "target_raw_hash": "a04dd4c8dcbbdab50a88f6b1deec884f03bb01f0162aeae8c8ace854e3984103",
           "status": "translated",
           "blocks": [
             [
@@ -18257,13 +18260,14 @@
               12
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
     "reference/cli/version.md": {
       "source": "reference/cli.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "cli",
       "sections": [
         {
@@ -18271,8 +18275,8 @@
           "source_level": 2,
           "target_level": 1,
           "target_key": "uv-version",
-          "source_semantic_hash": "07ff8eb30f74945484f9a6825878931f0b4bf6f68a0befcd9dda93e6a2153be9",
-          "target_raw_hash": "d370571ccf91c6eba99c27e2ce23859337865474c15ba253d0e3b54738b75d1e",
+          "source_semantic_hash": "1ec400b938891283f509007a0faf19fb6a7dcb55bba4fdcab8603529ffc1cb37",
+          "target_raw_hash": "908bfd21ccf8053d13cd48c3eeb7da230c41744f77b540a062fbdbfdaec70630",
           "status": "translated",
           "blocks": [
             [
@@ -18304,13 +18308,14 @@
               6
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
     "reference/cli/sync.md": {
       "source": "reference/cli.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "cli",
       "sections": [
         {
@@ -18318,8 +18323,8 @@
           "source_level": 2,
           "target_level": 1,
           "target_key": "uv-sync",
-          "source_semantic_hash": "fa2a9033f38245a446edf1c7ba21396bc3689e0646bd0b5a136ae06a4ea2fe00",
-          "target_raw_hash": "12a4bcfc500dae62703452117d66404011878917bac391bc645dcc043286ce48",
+          "source_semantic_hash": "f236acf40c69e3b80f85a57ef9a773f1ffeff29d71e62d51eb343b4601c7c75c",
+          "target_raw_hash": "dca13a45bb1e8d4085e1d6a9a842a3b25f1f2d51be6398a01768f0f6f69c4d62",
           "status": "translated",
           "blocks": [
             [
@@ -18367,13 +18372,14 @@
               10
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
     "reference/cli/lock.md": {
       "source": "reference/cli.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "cli",
       "sections": [
         {
@@ -18381,8 +18387,8 @@
           "source_level": 2,
           "target_level": 1,
           "target_key": "uv-lock",
-          "source_semantic_hash": "590bac20a259618c701efc1a359c83142fd0d0c8cd8c16210b961e047b82d0b4",
-          "target_raw_hash": "6e879916848463deec0020d9c482abda807ef6e031da09c22fa5c497a56e29df",
+          "source_semantic_hash": "4523a04dec652944d1880ebe42aebbaea7f905c1db40ddd74edeb5495f4b608c",
+          "target_raw_hash": "75fb4b728a70d8ece617c3ac4d8ff3b0a3d19c3f88caeb162aaad2a4d79767c5",
           "status": "translated",
           "blocks": [
             [
@@ -18414,13 +18420,14 @@
               6
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
     "reference/cli/export.md": {
       "source": "reference/cli.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "cli",
       "sections": [
         {
@@ -18428,8 +18435,8 @@
           "source_level": 2,
           "target_level": 1,
           "target_key": "uv-export",
-          "source_semantic_hash": "d8be72a2d609eed3d97861f2d7163e78790531ea0eeba11223254c73097994c4",
-          "target_raw_hash": "c22bfd9434f5b93633a194ed5c7778f4516e4af1f04ac0b9fdf42974e72f369c",
+          "source_semantic_hash": "35048a743b32f69d6cfe636e4805a100a9b33f527f8d1efe7e672073667808d5",
+          "target_raw_hash": "c5e88c87007503b6e2e58d13b06cbb8299546553ee7d703d80f2fcce1a281133",
           "status": "translated",
           "blocks": [
             [
@@ -18469,13 +18476,14 @@
               8
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
     "reference/cli/tree.md": {
       "source": "reference/cli.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "cli",
       "sections": [
         {
@@ -18483,8 +18491,8 @@
           "source_level": 2,
           "target_level": 1,
           "target_key": "uv-tree",
-          "source_semantic_hash": "0e3be77bb43021df700f91ac9965d69c1b92b925d5521a295adeefb726fa0d73",
-          "target_raw_hash": "ae871f8678218a3c6894a36eca46d79b305dfbc3b851b1ec0a42d98d9af46a7c",
+          "source_semantic_hash": "4535fb976e681c4c37609f99ec53b07de26a221b5871ae4349b48083cb51da3e",
+          "target_raw_hash": "3590802f4ce4a02d948175249d9891b0522a8742151b1f80de151db206f43817",
           "status": "translated",
           "blocks": [
             [
@@ -18508,13 +18516,14 @@
               4
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
     "reference/cli/format.md": {
       "source": "reference/cli.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "cli",
       "sections": [
         {
@@ -18522,8 +18531,8 @@
           "source_level": 2,
           "target_level": 1,
           "target_key": "uv-format",
-          "source_semantic_hash": "ae7457ba20c56b65b471f166d6eaf6952ed31c72f4e0f0ac6dcfaefc7ef072ef",
-          "target_raw_hash": "0b87f34064226733b7a51110f055a7c64892295676982f8b1ffb2d7fe590931f",
+          "source_semantic_hash": "5d4daea5be2dd577366c29a2eb353d3a49d77eff9d490ae8e5d27b9a2b5b3fa3",
+          "target_raw_hash": "02161f1276aaf548b2dd11b58bd12846332e906deb55f855280d28e362d1a646",
           "status": "translated",
           "blocks": [
             [
@@ -18567,13 +18576,14 @@
               9
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
     "reference/cli/check.md": {
       "source": "reference/cli.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "cli",
       "sections": [
         {
@@ -18581,42 +18591,18 @@
           "source_level": 2,
           "target_level": 1,
           "target_key": "uv-check",
-          "source_semantic_hash": "5a72dd23709a46e641aed7ff5cc26596569c4944b75adf09bc227afe1489268a",
-          "target_raw_hash": "4219b49e3a8e852a55cfb76af409cbde52b703e7049309a979570724683aa0e3",
+          "source_semantic_hash": "e212e693720f3810bcb161a1e53572c9e0f995db8847762205c97205042e2374",
+          "target_raw_hash": "8eb7f83ec9a6fd664df1eced693924c6fd999294051ee24f756239517b270cc9",
           "status": "translated",
-          "blocks": [
-            [
-              0,
-              0
-            ],
-            [
-              1,
-              1
-            ],
-            [
-              2,
-              2
-            ],
-            [
-              3,
-              3
-            ],
-            [
-              4,
-              4
-            ],
-            [
-              5,
-              5
-            ]
-          ],
-          "manual_drift": false
+          "blocks": [],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
     "reference/cli/audit.md": {
       "source": "reference/cli.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "cli",
       "sections": [
         {
@@ -18624,8 +18610,8 @@
           "source_level": 2,
           "target_level": 1,
           "target_key": "uv-audit",
-          "source_semantic_hash": "7308a416bfc32aca1627418255664ed869241f68172a4714bf183f356cbb498e",
-          "target_raw_hash": "58e43c4792e4216e12f2a0afe260b5f5bb844eaa64235c6de9d2c34be3b4b0c4",
+          "source_semantic_hash": "b10d995ed636cb6de81849465d3dfe1838c5a61ca1875c15bafc0a07342d13e6",
+          "target_raw_hash": "b78f4b9e227cb3115d3f05aa2e5b078c5627fd74c610da3e8c1c3825121c1e7b",
           "status": "translated",
           "blocks": [
             [
@@ -18657,7 +18643,8 @@
               6
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
