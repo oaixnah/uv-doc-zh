@@ -74,6 +74,7 @@ jobs:
           name: generated-reference
           path: artifact
           if-no-files-found: error
+          include-hidden-files: true
 
   sync:
     needs: [resolve, generate-reference]
