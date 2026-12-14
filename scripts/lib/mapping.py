@@ -189,42 +189,92 @@ def target_level(plan: PagePlan, source_section: Section, target_doc: Document |
     return source_section.level
 
 
-def align_plan(plan: PagePlan, target_doc: Document | None) -> list[SectionPair]:
-    """把源 page plan 的章节与目标页章节对齐（key 优先，顺序兜底）。"""
+def align_plan(
+    plan: PagePlan,
+    target_doc: Document | None,
+    state_entries: list[dict] | None = None,
+) -> list[SectionPair]:
+    """把源 page plan 的章节与目标页章节对齐。
+
+    优先级：
+    1. 翻译状态中记录的 target_key（中文标题可能没有英文锚点）；
+    2. 章节 key（显式英文锚点/slug）匹配；
+    3. 按顺序兜底。
+    """
     if target_doc is None:
         return [SectionPair(section, None, 0, "none") for section in plan.sections]
 
     unused = list(range(len(target_doc.sections)))
-    pairs: list[SectionPair] = []
-    for ordinal, source_section in enumerate(plan.sections):
-        chosen: int | None = None
-        match = "none"
-        source_key = heading_key(source_section)
+    pairs: list[SectionPair | None] = [None] * len(plan.sections)
+    state_by_key: dict[str, list[dict]] = {}
+    for entry in state_entries or []:
+        state_by_key.setdefault(entry.get("key", ""), []).append(entry)
+
+    def take_target(ordinal: int, source_section: Section, matcher, match: str) -> None:
         for idx in unused:
-            if heading_key(target_doc.sections[idx]) == source_key:
-                chosen = idx
-                match = "key"
-                break
-        if chosen is None and ordinal in unused:
-            chosen = ordinal
-            match = "order"
-        if chosen is None and unused:
-            chosen = unused[0]
-            match = "order"
-        if chosen is None:
-            pairs.append(SectionPair(source_section, None, 0, "none"))
+            if matcher(target_doc.sections[idx]):
+                unused.remove(idx)
+                target_section = target_doc.sections[idx]
+                pairs[ordinal] = SectionPair(
+                    source_section, target_section, target_section.level, match
+                )
+                return
+
+    # 1) 状态中的 target_key
+    occurrences: dict[str, int] = {}
+    for ordinal, source_section in enumerate(plan.sections):
+        occurrence = occurrences.get(source_section.key, 0)
+        occurrences[source_section.key] = occurrence + 1
+        entries = state_by_key.get(source_section.key, [])
+        if occurrence >= len(entries):
             continue
-        unused.remove(chosen)
-        target_section = target_doc.sections[chosen]
-        pairs.append(
-            SectionPair(
+        target_key = entries[occurrence].get("target_key")
+        if target_key:
+            take_target(
+                ordinal,
                 source_section,
-                target_section,
-                target_section.level,
-                match,
+                lambda candidate, key=target_key: heading_key(candidate) == key,
+                "state",
             )
+
+    # 2) 章节 key 匹配
+    for ordinal, source_section in enumerate(plan.sections):
+        if pairs[ordinal] is not None:
+            continue
+        source_key = heading_key(source_section)
+        take_target(
+            ordinal,
+            source_section,
+            lambda candidate, key=source_key: heading_key(candidate) == key,
+            "key",
         )
-    return pairs
+
+    # 3) 顺序兜底；显式标记为新增的章节不占用旧章节槽位
+    occurrences = {}
+    for ordinal, source_section in enumerate(plan.sections):
+        occurrence = occurrences.get(source_section.key, 0)
+        occurrences[source_section.key] = occurrence + 1
+        entry_list = state_by_key.get(source_section.key, [])
+        entry = entry_list[occurrence] if occurrence < len(entry_list) else None
+        if pairs[ordinal] is not None:
+            continue
+        if entry and entry.get("new"):
+            pairs[ordinal] = SectionPair(source_section, None, 0, "new")
+            continue
+        if ordinal in unused:
+            chosen = ordinal
+            unused.remove(chosen)
+        elif unused:
+            chosen = unused.pop(0)
+        else:
+            pairs[ordinal] = SectionPair(source_section, None, 0, "none")
+            continue
+        target_section = target_doc.sections[chosen]
+        pairs[ordinal] = SectionPair(
+            source_section, target_section, target_section.level, "order"
+        )
+
+    return [pair for pair in pairs if pair is not None]
 
 
 def front_matter_keys(config: dict, target_rel: str) -> list[str]:

@@ -47,15 +47,37 @@ setuptools==68.2.2 --hash=sha256:b454a35605876da60632df1a60f736524eb73cc47bbc9f3
 $ uv build --build-constraint constraints.txt --require-hashes
 ```
 
-## 防止发布到 PyPI
+要为每个构建依赖项（包括传递依赖项）强制要求哈希值，请改用 `--require-build-hashes`。
 
-如果你有不想发布的内部分发包，可以将其标记为私有：
+## 项目构建依赖项哈希
+例如，要在项目解析和安装期间验证构建依赖项，请在工作空间的 `pyproject.toml` 中为 [`build-constraint-dependencies`](../../reference/settings/project-metadata.md#build-constraint-dependencies) 添加哈希：
+
+```toml
+[tool.uv]
+build-constraint-dependencies = [
+    { requirement = "setuptools==68.2.2", hashes = ["sha256:b454a35605876da60632df1a60f736524eb73cc47bbc9f3f1ef1b644de74fd2a"] },
+    "wheel<1",
+]
+```
+
+uv 在下载已固定的构建依赖项时会检查所提供的哈希。也允许使用不带哈希的约束（如 `wheel<1`）。如果要要求每个构建依赖项（包括传递依赖项）都提供哈希，请在 `[tool.uv]` 下设置 [`require-build-hashes = true`](../../reference/settings/configuration.md#require-build-hashes)，或传入 `--require-build-hashes`。
+
+你需要将每个构建依赖项固定到确切的版本（或使用直接 URL），并提供哈希。哈希也可以来自 `build-system.requires` 中的 URL 片段，但不能来自构建后端返回的依赖要求。
+
+禁用构建隔离时，uv 会使用已安装的构建依赖项，而不检查它们的哈希。uv 也不会重新检查已安装的包或之前构建的 wheel。uv 自带的 `uv_build` 构建后端不需要哈希，因为它是 uv 可执行文件的一部分。
+
+!!! note
+
+    `--require-build-hashes` 是实验性的。使用 `--preview-features build-dependency-hashes` 可抑制该警告。
+
+## 防止发布到 PyPI {#preventing-publish-to-pypi}
+如果你有不想发布的内部包，可以将它们标记为私有：
 
 ```toml
 [project]
 classifiers = ["Private :: Do Not Upload"]
 ```
 
-此设置会使 PyPI 拒绝你上传的包发布。它不会影响其他注册源（alternative registries）的安全或隐私设置。
+此设置会让 PyPI 拒绝发布你上传的包。它不会影响替代注册表上的安全或隐私设置。
 
-我们还建议仅生成[针对项目的 PyPI API 令牌](https://pypi.org/help/#apitoken)：如果没有与项目匹配的 PyPI 令牌，就不会意外发布。
+我们还建议只生成[按项目划分的 PyPI API 令牌](https://pypi.org/help/#apitoken)：如果没有与项目匹配的 PyPI 令牌，包就无法被意外发布。

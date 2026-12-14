@@ -6,43 +6,49 @@ description: 学习如何使用 uv 创建 Python 项目，包括应用程序、�
 
 # 创建项目 {#creating-projects}
 
+!!! note
+
+    在 v0.12 之前，uv 默认不会为应用程序定义构建系统。
+
 uv 支持使用 `uv init` 创建项目。
 
 创建项目时，uv 支持两种基本模板：[**应用程序**](#applications)（applications）和 [**库**](#libraries)（libraries）。默认情况下，uv 会创建一个应用程序项目。可以使用 `--lib` 标志来创建库项目。
 
+在这两种情况下，uv 都倾向于定义[构建系统](./config.md#build-systems)，并将源文件放在专用的
+`src/<project_name>/` 目录中。定义构建系统后，可以使用各种 Python 打包特性，例如添加命令行入口点，
+并能避免与 Python 导入系统常见的混淆点。可以通过
+[`--no-package`](#creating-a-project-without-a-build-system) 或
+[`--bare`](#creating-a-minimal-project) 选项禁用构建系统的使用。
+
 ## 目标目录 {#target-directory}
 
-uv 将在工作目录中创建项目，或者通过提供名称在目标目录中创建，
-例如 `uv init foo`。可以使用 `--directory` 选项修改工作目录，这将使目标目录路径相对于指定的工作目录进行解析。如果目标目录中已经存在一个项目（即存在 `pyproject.toml`），uv 将报错退出。
+uv 将在工作目录中创建项目。要在目标目录中创建项目，请提供名称，例如 `uv init foo`。可以使用 `--directory` 选项修改工作目录，这将使目标目录路径相对于指定的工作目录进行解析。如果目标目录中已经存在一个项目（即存在 `pyproject.toml`），uv 将报错退出。
 
 ## 应用程序 {#applications}
 
 应用程序项目适用于 Web 服务器、脚本和命令行接口。
 
-应用程序是 `uv init` 的默认目标，但也可以通过 `--app` 标志显式指定。
+应用程序是 `uv init` 的默认目标，但也可以通过 `--app` 标志显式指定：
 
 ```console
 $ uv init example-app
 ```
 
-项目包含一个 `pyproject.toml`、一个示例文件（`main.py`）、一个自述文件和一个 Python 版本固定文件（`.python-version`）。
+源代码位于 `src` 目录中，包含一个模块目录和一个 `__init__.py` 文件：
 
 ```console
 $ tree example-app
 example-app/
 ├── .python-version
 ├── README.md
-├── main.py
-└── pyproject.toml
+├── pyproject.toml
+└── src
+    └── example_app
+        └── __init__.py
 ```
 
-!!! note
-
-    在 v0.6.0 之前，uv 创建的文件名为 `hello.py` 而非 `main.py`。
-
-`pyproject.toml` 包含基本元数据。它不包含构建系统，因此它不是一个[包](./config.md#project-packaging)，也不会被安装到环境中：
-
-```toml title="pyproject.toml"
+定义了[构建系统](./config.md#build-systems)，因此项目将被安装到环境中：
+```toml title="pyproject.toml" hl_lines="12-14"
 [project]
 name = "example-app"
 version = "0.1.0"
@@ -50,78 +56,25 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
-```
-
-示例文件定义了一个 `main` 函数，包含一些标准样板代码：
-
-```python title="main.py"
-def main():
-    print("Hello from example-app!")
-
-
-if __name__ == "__main__":
-    main()
-```
-
-Python 文件可以使用 `uv run` 执行：
-
-```console
-$ cd example-app
-$ uv run main.py
-Hello from example-project!
-```
-
-## 打包应用程序 {#packaged-applications}
-
-许多用例需要一个[包](./config.md#project-packaging)。例如，如果您正在创建一个将发布到 PyPI 的命令行接口，或者想要在专用目录中定义测试。
-
-可以使用 `--package` 标志来创建打包应用程序：
-
-```console
-$ uv init --package example-pkg
-```
-
-源代码被移入 `src` 目录，包含一个模块目录和一个 `__init__.py` 文件：
-
-```console
-$ tree example-pkg
-example-pkg/
-├── .python-version
-├── README.md
-├── pyproject.toml
-└── src
-    └── example_pkg
-        └── __init__.py
-```
-
-定义了[构建系统](./config.md#build-systems)，因此项目将被安装到环境中：
-
-```toml title="pyproject.toml" hl_lines="12-14"
-[project]
-name = "example-pkg"
-version = "0.1.0"
-description = "Add your description here"
-readme = "README.md"
-requires-python = ">=3.11"
-dependencies = []
 
 [project.scripts]
-example-pkg = "example_pkg:main"
+example-app = "example_app:main"
 
 [build-system]
-requires = ["uv_build>=0.11.23,<0.12"]
+requires = ["uv_build>=0.13.15,<0.14"]
 build-backend = "uv_build"
 ```
 
 !!! tip
 
-    可以使用 `--build-backend` 选项来指定替代的构建系统。
+    可以使用 `--build-backend` 选项请求替代的构建系统。
+
 
 包含了一个[命令](./config.md#entry-points)定义：
 
 ```toml title="pyproject.toml" hl_lines="9 10"
 [project]
-name = "example-pkg"
+name = "example-app"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -129,19 +82,19 @@ requires-python = ">=3.11"
 dependencies = []
 
 [project.scripts]
-example-pkg = "example_pkg:main"
+example-app = "example_app:main"
 
 [build-system]
-requires = ["uv_build>=0.11.23,<0.12"]
+requires = ["uv_build>=0.13.15,<0.14"]
 build-backend = "uv_build"
 ```
 
-该命令可以通过 `uv run` 执行：
+该命令可以使用 `uv run` 执行：
 
 ```console
-$ cd example-pkg
-$ uv run example-pkg
-Hello from example-pkg!
+$ cd example-app
+$ uv run example-app
+Hello from example-app!
 ```
 
 ## 库 {#libraries}
@@ -156,9 +109,9 @@ $ uv init --lib example-lib
 
 !!! note
 
-    使用 `--lib` 隐含了 `--package`。库始终需要打包项目。
+    库始终需要打包项目。
 
-与[打包应用程序](#packaged-applications)一样，使用 `src` 布局。包含一个 `py.typed` 标记，用于向使用者表明可以从库中读取类型信息：
+包含一个 `py.typed` 标记，用于向使用者表明可以从库中读取类型信息：
 
 ```console
 $ tree example-lib
@@ -188,7 +141,7 @@ requires-python = ">=3.11"
 dependencies = []
 
 [build-system]
-requires = ["uv_build>=0.11.23,<0.12"]
+requires = ["uv_build>=0.13.15,<0.14"]
 build-backend = "uv_build"
 ```
 
@@ -288,8 +241,59 @@ Hello from example-ext!
 
 !!! important
 
-    当使用 maturin 或 scikit-build-core 创建项目时，uv 会配置 [`tool.uv.cache-keys`](https://docs.astral.sh/uv/reference/settings/#cache-keys)
+    当使用 maturin 或 scikit-build-core 创建项目时，uv 会配置 [`tool.uv.cache-keys`](../../reference/settings/configuration.md#cache-keys)
     来包含常见的源文件类型。要强制重新构建（例如在更改 `cache-keys` 之外的文件或未使用 `cache-keys` 时），请使用 `--reinstall`。
+
+## 创建不使用构建系统的项目 {#creating-a-project-without-a-build-system}
+虽然定义构建系统通常能提供更好的体验，但在某些情况下，省略构建系统并直接在顶层目录中定义 Python 模块可能更容易。
+
+使用 `--no-package` 标志来禁用构建系统：
+
+```console
+$ uv init --no-package example-app
+```
+
+该项目包含一个 `pyproject.toml`、一个示例文件（`main.py`）、一个 readme 以及一个 Python 版本固定文件（`.python-version`）。
+
+```console
+$ tree example-app
+example-app/
+├── .python-version
+├── README.md
+├── main.py
+└── pyproject.toml
+```
+
+`pyproject.toml` 包含基本的元数据，但未定义构建系统。该项目不是一个[包](./config.md#project-packaging)，也不会被安装到环境中：
+
+```toml title="pyproject.toml"
+[project]
+name = "example-app"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+```
+
+示例文件定义了一个 `main` 函数，包含一些标准的样板代码：
+
+```python title="main.py"
+def main():
+    print("Hello from example-app!")
+
+
+if __name__ == "__main__":
+    main()
+```
+
+Python 文件可以通过 `uv run` 执行：
+
+```console
+$ cd example-app
+$ uv run main.py
+Hello from example-app!
+```
 
 ## 创建最小项目 {#creating-a-minimal-project}
 
@@ -322,5 +326,5 @@ dependencies = []
 当使用 `--bare` 时，仍然可以选择性地启用其他功能：
 
 ```console
-$ uv init example-bare --bare --description "Hello world" --author-from git --vcs git --python-pin
+$ uv init example-bare --bare --description "Hello world" --author-from git --vcs git --pin-python
 ```

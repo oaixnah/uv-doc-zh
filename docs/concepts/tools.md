@@ -99,7 +99,6 @@ $ uv tool install ruff@0.6.0
 ```
 
 ## 升级工具 {#upgrading-tools}
-
 工具环境可以通过 `uv tool upgrade` 升级，或通过后续的 `uv tool install` 操作完全重建。
 
 升级工具环境中的所有包：
@@ -114,15 +113,17 @@ $ uv tool upgrade black
 $ uv tool upgrade black --upgrade-package click
 ```
 
-工具升级将遵循安装工具时提供的版本约束。例如，`uv tool install black >=23,<24` 之后再执行 `uv tool upgrade black` 会将 Black 升级到 `>=23,<24` 范围内的最新版本。
+工具升级将遵循安装工具时提供的版本约束。例如，`uv tool install "black>=23,<24"` 之后再执行 `uv tool upgrade black` 会将 Black 升级到 `>=23,<24` 范围内的最新版本。
 
 要替换版本约束，请使用 `uv tool install` 重新安装工具：
 
 ```console
-$ uv tool install black>=24
+$ uv tool install "black>=24"
 ```
 
-同样，工具升级将保留安装工具时提供的设置。例如，`uv tool install black --prerelease allow` 之后再执行 `uv tool upgrade black` 将保留 `--prerelease allow` 设置。
+工具升级还会保留诸如 `--prerelease` 之类的设置。例如，如果你运行 `uv tool install black --prerelease allow`，后续执行 `uv tool upgrade black` 时将允许预发布版本。
+
+对于[代理索引](./indexes.md#proxy-indexes)，`uv tool upgrade` 使用当前配置。如果你删除某个索引的唯一代理，uv 将直接查询该索引。
 
 !!! note
 

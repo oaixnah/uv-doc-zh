@@ -199,7 +199,7 @@ def build_page_tasks(
             state_entries = state_page.get("sections", []) if state_page else []
             state_map = keyed_entries(state_entries)
             old_map = keyed_sections(old_doc)
-            pairs = align_plan(plan, target_doc)
+            pairs = align_plan(plan, target_doc, state_entries)
             occurrences: dict[str, int] = {}
             for pair in pairs:
                 occurrence = occurrences.get(pair.source.key, 0)
@@ -210,6 +210,8 @@ def build_page_tasks(
                     changed = True
                 else:
                     changed = state_entry.get("source_semantic_hash") != pair.source.semantic_hash
+                    if state_entry.get("new") and pair.target is None:
+                        changed = True
                 drift = False
                 if pair.target is not None and state_entry and state_entry.get("target_raw_hash"):
                     drift = pair.target.raw_hash != state_entry["target_raw_hash"]
@@ -386,8 +388,11 @@ def translate_section(
             "glossary": glossary_hits(new_source.raw, glossary),
         }
         result = translator.translate(payload)
+        body = rewrite_links(result.get("body", ""), target_rel, link_context)
+        if BAD_HTML_RE.search(body):
+            raise RuntimeError("译文包含不允许的 HTML")
         return {
-            "body": result.get("body", ""),
+            "body": body,
             "heading": result.get("heading"),
             "changed_blocks": 1,
             "mode": "new_section",
@@ -453,6 +458,8 @@ def rebuild_page(
     plan: PagePlan,
     task: PageTask,
     updates: dict[int, dict],
+    state_entries: list[dict] | None = None,
+    drop_unused: bool = False,
 ) -> str:
     """按 source 顺序重组目标页；未变化章节原样复用。"""
     assert task.target_text is not None or task.is_new_page
@@ -461,7 +468,7 @@ def rebuild_page(
 
     target_doc = task.target_doc
     assert target_doc is not None
-    pairs = align_plan(plan, target_doc)
+    pairs = align_plan(plan, target_doc, state_entries)
     used_ordinals: set[int] = set()
     pieces: list[str] = [target_doc.front_matter_raw, target_doc.preamble_raw]
     for index, pair in enumerate(pairs):
@@ -486,9 +493,10 @@ def rebuild_page(
                 pieces.append(body)
         elif target is not None:
             pieces.append(target.raw)
-    for target in target_doc.sections:
-        if target.ordinal not in used_ordinals:
-            pieces.append(target.raw)
+    if not drop_unused:
+        for target in target_doc.sections:
+            if target.ordinal not in used_ordinals:
+                pieces.append(target.raw)
     return "".join(pieces)
 
 
@@ -552,9 +560,16 @@ def translate_page(
         {"source": plan.source_rel, "source_ref": source_ref, "target_kind": plan.kind, "sections": []},
     )
     state_sections = page_state.setdefault("sections", [])
-    while len(state_sections) < len(align_plan(plan, task.target_doc)):
-        state_sections.append({"key": "", "source_semantic_hash": None, "target_raw_hash": None, "blocks": []})
-    pairs = align_plan(plan, task.target_doc)
+    pairs = align_plan(plan, task.target_doc, state_sections)
+    while len(state_sections) < len(pairs):
+        state_sections.append(
+            {
+                "key": "",
+                "source_semantic_hash": None,
+                "target_raw_hash": None,
+                "blocks": [],
+            }
+        )
     updates: dict[int, dict] = {}
     changed_chars = 0
     for index, section_task in enumerate(task.sections):
@@ -591,10 +606,16 @@ def translate_page(
             target_section,
             source_ref,
         )
-    content = rebuild_page(plan, task, updates)
+    content = rebuild_page(
+        plan,
+        task,
+        updates,
+        state_sections,
+        drop_unused=bool(page_state.get("drop_unused")),
+    )
     # 以最终页面为准刷新状态哈希，避免 rebuild 的章节间空行造成假漂移。
     final_doc = parse_document(content)
-    for index, pair in enumerate(align_plan(plan, final_doc)):
+    for index, pair in enumerate(align_plan(plan, final_doc, state_sections)):
         if index >= len(state_sections) or pair.target is None:
             continue
         state_sections[index]["target_level"] = pair.target.level

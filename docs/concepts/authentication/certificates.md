@@ -30,7 +30,9 @@ uv 支持以下 X.509 证书签名算法：
 
 要使用自定义 CA 证书，可以将 [`SSL_CERT_FILE`](../../reference/environment.md#ssl_cert_file) 环境变量设置为 PEM 编码的证书包路径（例如 `certs.pem`、`ca-bundle.crt`），或将 [`SSL_CERT_DIR`](../../reference/environment.md#ssl_cert_dir) 设置为一个或多个包含 PEM 编码证书文件的目录。支持多个条目，使用平台特定的分隔符分隔（Unix 上为 `:`，Windows 上为 `;`）。
 
-证书通常以 `.pem`、`.crt` 或 `.cer` 扩展名存储，但 uv 会尝试从提供的 `SSL_CERT_DIR` 中的任何常规文件中读取证书。
+!!! note
+
+    对于单次 `uv pip` 调用，可通过 [`--cert`](../../reference/cli/pip.md) 传入 PEM 编码证书包的路径。该证书包会替换 uv 在本次调用中的默认证书来源。
 
 无法解析为 PEM 证书的文件将被忽略。uv 会解析符号链接，并忽略悬空符号链接。
 
@@ -38,7 +40,7 @@ uv 支持以下 X.509 证书签名算法：
 
 设置这些环境变量后，将**完全覆盖**默认的证书来源——只有提供的证书才会被信任。
 
-`SSL_CERT_FILE` 可以指向单个证书或包含多个证书的证书包。`SSL_CERT_DIR` 可以包含多个目录条目；uv 将从每个目录中加载所有有效证书。
+当设置为非空值时，这些环境变量将**完全覆盖**默认的证书来源——只有提供的证书才会被信任。如果配置的文件或目录不存在，或不包含任何有效证书，则不会信任任何默认证书。
 
 如果需要客户端证书认证（mTLS），请将 [`SSL_CLIENT_CERT`](../../reference/environment.md#ssl_client_cert) 环境变量设置为一个 PEM 格式文件的路径，该文件包含证书及其后的私钥。
 

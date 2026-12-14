@@ -2,11 +2,11 @@
   "schema_version": 1,
   "prompt_version": 1,
   "glossary_version": 1,
-  "updated_at": "2026-12-14T06:56:09.768105+00:00",
+  "updated_at": "2026-12-14T09:36:56.362858+00:00",
   "pages": {
     "concepts/authentication/certificates.md": {
       "source": "concepts/authentication/certificates.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -78,8 +78,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "自定义证书",
-          "source_semantic_hash": "d6eb0d6709240ff32d1aa69043f7481d64c25295773346af83eaab4bc7bb2a2f",
-          "target_raw_hash": "be3b883eda8220347061e42277d8b977607c83ab33e687283a9581f1669edf13",
+          "source_semantic_hash": "a4d3b3b4554583e5734920ec54b1a8ed1b683b23cd4d9b1f3186f975cdd87610",
+          "target_raw_hash": "9c643c02bcdddd7c90ed780995d20b132ad6fa26957b5aab6be15dcc9ef482fb",
           "status": "translated",
           "blocks": [
             [
@@ -111,7 +111,8 @@
               6
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "insecure-hosts",
@@ -145,7 +146,7 @@
     },
     "concepts/authentication/cli.md": {
       "source": "concepts/authentication/cli.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -169,8 +170,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "logging-in-to-a-service",
-          "source_semantic_hash": "7d98c5a5df75288d8c677f8d5713184590baaaa8dbd221081e1ee65b6cecb6ca",
-          "target_raw_hash": "40544d3ecafb36b81b421dcce5b33b4a43453e2c7d38ff47efee190973e1e89b",
+          "source_semantic_hash": "d4110b5a99894c16e923cbf663c06221aabe7eb39b71c70266496eff753dade0",
+          "target_raw_hash": "87228adfde52c49918529cfa59eda4775c46f4a932d269de645289369ef9df00",
           "status": "translated",
           "blocks": [
             [
@@ -202,15 +203,16 @@
               6
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "logging-out-of-a-service",
           "source_level": 2,
           "target_level": 2,
           "target_key": "logging-out-of-a-service",
-          "source_semantic_hash": "6e1a963be60f7856e6015d95ea16bd66856a3df2e01204cf24a56401b8622428",
-          "target_raw_hash": "1d75d520ed86fffb6943612535a303d0b09d17f6928c9c09eebc1d58617ce684",
+          "source_semantic_hash": "7d4213f8f811b62afd19cd728a87d258c1a94fb5dd22f9495314dc5a3fdf2df8",
+          "target_raw_hash": "3af36c70681c6c93c9c6ebb8afded40257f30f025e68257c326f094388241341",
           "status": "translated",
           "blocks": [
             [
@@ -226,7 +228,8 @@
               2
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "showing-credentials-for-a-service",
@@ -455,7 +458,7 @@
     },
     "concepts/authentication/http.md": {
       "source": "concepts/authentication/http.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -495,8 +498,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "netrc-files",
-          "source_semantic_hash": "45090a575bf0bc01e605956089c21f56c52d0e91144a9f51a5824d676435794f",
-          "target_raw_hash": "fd1c1c56915ae72b2a8d10db5f7877bfd401a2a11a90c8fc1cb983853d384835",
+          "source_semantic_hash": "87b5057b29b7bc323d3104ce523799ffc78211a6bcea335a8d39bd4558d84d61",
+          "target_raw_hash": "a537df816daadc4aede9238b59a8c60bdf2002ed05213f4ca5941718cce36a88",
           "status": "translated",
           "blocks": [
             [
@@ -508,7 +511,8 @@
               1
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "the-uv-credentials-store",
@@ -637,7 +641,7 @@
     },
     "concepts/authentication/third-party.md": {
       "source": "concepts/authentication/third-party.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -676,7 +680,7 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "hugging-face-支持",
-          "source_semantic_hash": "7c832c4ddfe46ea20268112ad59332b80524e899103375a5bf48534fe6636a00",
+          "source_semantic_hash": "54776e356ff7dc952c2262526bc597849b9487a4e200936e01131160eefec7ed",
           "target_raw_hash": "ba7a8f089f80ed1d44447817790a185d91e8f5e3e7a641f717c1fe026347342f",
           "status": "translated",
           "blocks": [
@@ -697,13 +701,14 @@
               3
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
     "concepts/build-backend.md": {
       "source": "concepts/build-backend.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -755,8 +760,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "使用-uv-构建后端",
-          "source_semantic_hash": "4f6b17dbf125d1d48305e310e06aa2e8ddc5aa450a5b581aff5c445ecb1a2ccc",
-          "target_raw_hash": "27c13b602f867fb6d788d7f3c29ddc56c0f5100870894451d04e835ec185e843",
+          "source_semantic_hash": "b5323c122e94af923bed8808bbad15d370e307009228e76ad1588e93cd38ddf6",
+          "target_raw_hash": "0a5e7810430293eb010ad448c7863589e086f3788edd81d2e5cc51b72a8472a4",
           "status": "translated",
           "blocks": [
             [
@@ -784,7 +789,8 @@
               5
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "bundled-build-backend",
@@ -959,8 +965,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "文件包含与排除",
-          "source_semantic_hash": "aa6c5c5d9ea25a90b37e6c52ae1af9a15c82c96054fce99a4f7192a04696fd6d",
-          "target_raw_hash": "2a9e270c7ffd6aac4511d7cecdbf9e0b840b8f1f324a37992cddc39a7ad2604e",
+          "source_semantic_hash": "4718f0b011c55bdda471f0fe664dc9e04e2ed324728606cea14193ad80704a5f",
+          "target_raw_hash": "ab13b0405ea74f78f409ed523933f733db80128c4a5fc4f65e111593cb9e3cb8",
           "status": "translated",
           "blocks": [
             [
@@ -1008,7 +1014,8 @@
               10
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "include-and-exclude-syntax",
@@ -1042,7 +1049,7 @@
     },
     "concepts/cache.md": {
       "source": "concepts/cache.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -1097,8 +1104,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "dynamic-metadata",
-          "source_semantic_hash": "0eeb7385e8e567c8acc51cb57d3b5391fafa419d2dff89868b9e423aed1e765e",
-          "target_raw_hash": "f7dbfa12cd8aefcb7f6427cabcea2597bef8ab4c4abb831fed3357a0243c0d10",
+          "source_semantic_hash": "87bceb740f9ed6ea39e002f6da03ec543f88289c36140f41e3ce1c5cd5fde2c0",
+          "target_raw_hash": "f2c9801945277feaaa77fb0b6c509c8a4add730af7383fff4e0febe84960897a",
           "status": "translated",
           "blocks": [
             [
@@ -1178,15 +1185,16 @@
               18
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "cache-safety",
           "source_level": 2,
           "target_level": 2,
           "target_key": "cache-safety",
-          "source_semantic_hash": "ff5b027a67d95b1553ae706a2b6685cafb164b1b007e04d444920b9a3a9883a3",
-          "target_raw_hash": "5c1cbe02b57f71a42499a993364de83fde5bb5cc53471b6f872bba0c67679c3a",
+          "source_semantic_hash": "f1e5bd58d7647855af5d6fdb799b8f9ffaefead8e5ccbdab7d1b082a22487e76",
+          "target_raw_hash": "3be0843a9ede3b585af90cfa66ef73d557528074cc1b329ed3fcb12cc00e4a6e",
           "status": "translated",
           "blocks": [
             [
@@ -1198,15 +1206,16 @@
               1
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "clearing-the-cache",
           "source_level": 2,
           "target_level": 2,
           "target_key": "clearing-the-cache",
-          "source_semantic_hash": "deda549c28d57f98016b4b33615419c41453ab9f38e7dfb20f365cf4588dd50a",
-          "target_raw_hash": "85b8fc66390e3fd6b9d210a4b8f9f900d9208fd3dbb46d251a57d86c08b5417f",
+          "source_semantic_hash": "1f83f63460897b0740eaa4525e5c77480e7e32a5f1ce70f8b77215a4ffce0cb0",
+          "target_raw_hash": "a3bae820c51f7d3f56d21afd1a3ea5ed2e8e999bfce9a6331745e85cdb43a9ca",
           "status": "translated",
           "blocks": [
             [
@@ -1222,7 +1231,8 @@
               2
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "caching-in-continuous-integration",
@@ -1257,8 +1267,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "cache-directory",
-          "source_semantic_hash": "ef9eb3faae0f30ed099a800fc5db62952fd164010c07e681c0bee852e7ac4a38",
-          "target_raw_hash": "988270d652a85be2604b673f848bb877d1250024792350ddc9c2f896ce72297e",
+          "source_semantic_hash": "d9e42707b795ddb99cbad6967e0b16cb9fdaa2771d5f2afaba0732213a098eb1",
+          "target_raw_hash": "04f1924b3009212326967cdd0e43d26ff1530e764c36a4ab1bcd651917bbe572",
           "status": "translated",
           "blocks": [
             [
@@ -1278,7 +1288,8 @@
               3
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "cache-versioning",
@@ -1312,7 +1323,7 @@
     },
     "concepts/configuration-files.md": {
       "source": "concepts/configuration-files.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -1320,7 +1331,7 @@
           "source_level": 1,
           "target_level": 1,
           "target_key": "配置文件",
-          "source_semantic_hash": "b6628337681ad3596692285715f3b624f9f83780185b6fca9f7aa6c1ee216174",
+          "source_semantic_hash": "ab00e0fe6668afc9d3234b3a15fc663d95d5539dcd0c3eaa765904341e8942fa",
           "target_raw_hash": "3b49479bebf6b65e7b64351c65c9f07987c58cfda01fbe7fcc82ec109864bfc8",
           "status": "translated",
           "blocks": [
@@ -1393,15 +1404,16 @@
               16
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "settings",
           "source_level": 2,
           "target_level": 2,
           "target_key": "设置",
-          "source_semantic_hash": "5ba73c51fa36803f69aaa932dfebf32c1c4416f46d60ba8c69868685d6b61505",
-          "target_raw_hash": "b8263a4147f4546ccab902f638201d07b9ca4b1ff455d2892dd91687b8ff36f0",
+          "source_semantic_hash": "333ed1401f3a8b6dda5db33525a40c7e3e8154b972b958b0c4d78c16c8f45052",
+          "target_raw_hash": "d34b5f664dfe29ac19a06dc3b19bea0bfdf34832304399bec07d596ca49babee",
           "status": "translated",
           "blocks": [
             [
@@ -1409,14 +1421,15 @@
               0
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "environment-variable-files",
           "source_level": 2,
           "target_level": 2,
           "target_key": "环境变量文件",
-          "source_semantic_hash": "d0ef12470619fb2905b6ab179813cb1f8f8b6a333e2e64c647bf92a60ad8c5af",
+          "source_semantic_hash": "56e45361502199db028e13f7a9c5515ac9e1b9d4e783dfe175141b7f8c6157ed",
           "target_raw_hash": "bf2ede3b3ee0bbabf008776eb8d91bbe4922db7c2566a698ddcfb5067f9af8fb",
           "status": "translated",
           "blocks": [
@@ -1449,7 +1462,8 @@
               6
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "configuring-the-pip-interface",
@@ -1514,7 +1528,7 @@
     },
     "concepts/indexes.md": {
       "source": "concepts/indexes.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -1538,8 +1552,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "defining-an-index",
-          "source_semantic_hash": "f3cc96ede40da72f2985f670d9375dc5f17746e72450d0af0d24b60c78884b88",
-          "target_raw_hash": "fb6ccaa4df546d7dbfe69d6499e92e632093a495408f2b28d4ffa2d201cad8de",
+          "source_semantic_hash": "6613825f1a01b90fc4dbfaf94938238fcbcac0cd8b4cb1f2a38c75dc756bdf95",
+          "target_raw_hash": "ecfe4a52f9bd3646d6d0d28867853a951120bc9a0ac921c7425034ebed851999",
           "status": "translated",
           "blocks": [
             [
@@ -1577,17 +1591,168 @@
             [
               8,
               8
+            ],
+            [
+              9,
+              9
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "proxy-indexes",
+          "source_level": 2,
+          "target_level": 2,
+          "target_key": "proxy-indexes",
+          "source_semantic_hash": "60d767851404de5529d35f6795a7fed3220a7b394b52527783d1a7248e3b0d9c",
+          "target_raw_hash": "7ea4fbe01ba093818f3e6a2228e5ab28f3eebe22ffd5356ceeb0eb9400a74025",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              10,
+              10
+            ],
+            [
+              11,
+              11
+            ],
+            [
+              12,
+              12
+            ],
+            [
+              13,
+              13
+            ],
+            [
+              14,
+              14
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              16,
+              16
+            ],
+            [
+              17,
+              17
+            ],
+            [
+              18,
+              18
+            ],
+            [
+              19,
+              19
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              21,
+              21
+            ],
+            [
+              22,
+              22
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "sharing-a-mirror-with-older-versions-of-uv",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "sharing-a-mirror-with-older-versions-of-uv",
+          "source_semantic_hash": "0f5701bd68abe939f8cb466b78b092c5d8cb605d0f3943f9f30f0d3bb2eb5346",
+          "target_raw_hash": "688bd80bdbb84c3596ee42caa47ee0edb675baa259f8558cfaa8b02ffea1c981",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "pinning-a-package-to-an-index",
           "source_level": 2,
           "target_level": 2,
           "target_key": "pinning-a-package-to-an-index",
-          "source_semantic_hash": "a7bc962f7359637d3ee1c51aae51bc467a3efeb658eec892e3ad638fb80fa785",
-          "target_raw_hash": "ad124a82292573458ba47284b597fd38d99e827df0c8848f1d434cd4fe298fb1",
+          "source_semantic_hash": "2f659f0c0fc7874e328ab2e805d1ff4f81c9b679a0e1630dabb1545c55717961",
+          "target_raw_hash": "478a892d4330dd3fd63b6a096ec1d664872d44a6d3fa977291e170c03629ce45",
           "status": "translated",
           "blocks": [
             [
@@ -1623,14 +1788,15 @@
               7
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "searching-across-multiple-indexes",
           "source_level": 2,
           "target_level": 2,
           "target_key": "searching-across-multiple-indexes",
-          "source_semantic_hash": "b38fb75ca39ec879ad20082939deb9e7b67899c4c3c145b839442efaf8325ba8",
+          "source_semantic_hash": "da50e5145977da015fbf87f4b721e2ca1986661bd82394767cd3dbd16edb4ce8",
           "target_raw_hash": "d522c00587f2ce5fbb1b84c8de05a2e935e21f24dade61073c5549826f8c90ba",
           "status": "translated",
           "blocks": [
@@ -1655,7 +1821,8 @@
               4
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "authentication",
@@ -1762,12 +1929,12 @@
           "manual_drift": false
         },
         {
-          "key": "ignoring-error-codes-when-searching-across-indexes",
+          "key": "ignoring-error-codes",
           "source_level": 3,
           "target_level": 3,
-          "target_key": "ignoring-error-codes-when-searching-across-indexes",
-          "source_semantic_hash": "e55e01e38a87055433293df1f99e23395a114fa19e04142d5fc94f7eef7c0a0b",
-          "target_raw_hash": "718029cc2f9e211fe4e38f52c54371876ea056efe85e48efb5fc00da53c957ee",
+          "target_key": "ignoring-error-codes",
+          "source_semantic_hash": "58327bb1e4515be902e5e8f40280164adbe1278d55ac1461bb2b9af019d6c8f7",
+          "target_raw_hash": "3502521e393db8913afc214f8ade1ee9f903d24281cedd29081c6b2fab36304a",
           "status": "translated",
           "blocks": [
             [
@@ -1785,9 +1952,14 @@
             [
               3,
               3
+            ],
+            [
+              4,
+              4
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "disabling-authentication",
@@ -1858,12 +2030,37 @@
           "manual_drift": false
         },
         {
+          "key": "requiring-a-hash-algorithm",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "requiring-a-hash-algorithm",
+          "source_semantic_hash": "bb6ca7a1179fe346a3bf0092bb654920bcec81c5265afb065493fcc1a81ad35c",
+          "target_raw_hash": "09e3ed274467457d665cc6134d2caa0f382688e9a1322873267ae24a32a7ccb9",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
           "key": "configuring-exclude-newer-for-an-index",
           "source_level": 3,
           "target_level": 3,
           "target_key": "configuring-exclude-newer-for-an-index",
-          "source_semantic_hash": "85c88b12b953ad0ce60499121ef5d5e4097afcf2a4d2c3f8eee0e2881e6e1947",
-          "target_raw_hash": "22c8a470cac743430bf62f956cb191f2c440c3d43a7aa22d232b89ef696e9b7a",
+          "source_semantic_hash": "01871503bb12a65f189d70baba4415ec5b1162f6f81a0b76f8d7706b7557ed4e",
+          "target_raw_hash": "ee1ad516ed6a5755b99b7feca7db09e62440d6026864606abddf713a2b39fa6a",
           "status": "translated",
           "blocks": [
             [
@@ -1885,9 +2082,18 @@
             [
               4,
               4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              6
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "flat-indexes",
@@ -1945,11 +2151,12 @@
           ],
           "manual_drift": false
         }
-      ]
+      ],
+      "drop_unused": true
     },
     "concepts/preview.md": {
       "source": "concepts/preview.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -2053,8 +2260,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "使用预览功能",
-          "source_semantic_hash": "1584b79c51c49a9acb38338e2949b2475acedf2bd32260c4ac05d397beca4e9d",
-          "target_raw_hash": "6dee7764c6b6ccb113fe7e316167588076d3be24a9de0335db1021bc9b232b7d",
+          "source_semantic_hash": "e0300ead7fef14400791782773ac5c8ae1a21f93ddf4e848ce0c46d8556e403a",
+          "target_raw_hash": "cd662eca801ed354a96534fac1ad3bafacf69b22c1f45de4664b530b51c67221",
           "status": "translated",
           "blocks": [
             [
@@ -2062,15 +2269,385 @@
               0
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "preview-features-in-the-lockfile",
+          "source_level": 2,
+          "target_level": 2,
+          "target_key": "preview-features-in-the-lockfile",
+          "source_semantic_hash": "2357c5b61557e8310aeeda0d05d029cad0424a1bef730adbc14daa8539fd8a72",
+          "target_raw_hash": "e46fd5a2ab1215f86e2aefab72458eb3ff8c2c2086833cbaa34a5fe82e096a60",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "available-preview-features",
           "source_level": 2,
           "target_level": 2,
           "target_key": "可用的预览功能",
-          "source_semantic_hash": "d2485bc1b7275519f288ccf177eae8cd4a9430484983d00a0fda85db1442eb5e",
+          "source_semantic_hash": "e018cbba92cde96efefac1be388f000171fcc3f1ba9590cf4441765efc67bc32",
           "target_raw_hash": "11e49b0f681063dbc5845eb8ef17952ad67a4fa4812fca11fe54b6676b4179df",
+          "status": "translated",
+          "blocks": [],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "add-bounds",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "add-bounds",
+          "source_semantic_hash": "05931f2dd5873407af8bf897fd2a0479292ca80f978a9a77743c459ea3a1980c",
+          "target_raw_hash": "c578e19dd6e543c95acdf2a6d2ffb1e37dd65dd537a065dd11c8e9ee5b40be40",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "adjust-ulimit",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "adjust-ulimit",
+          "source_semantic_hash": "a35ac90ebc5766d6b5b4adab5ccf63fd06e8c3aba6919f81a2828ef9481df3ab",
+          "target_raw_hash": "8a0700498854eeffe6e5c628d9f73d72acddfdd0305c2eaab6cf9c758ad26b6b",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "artifact-hash-filtering",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "artifact-hash-filtering",
+          "source_semantic_hash": "ad4c9fd69853e6f2eeddc8af477e7f893f1c04dddab2253cdb04ee3874083ff0",
+          "target_raw_hash": "5f7f959f10c5a4a48bc942db7fda74f571a9b52f527c6cbaa6468eed6aeca572",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "audit-command",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "audit-command",
+          "source_semantic_hash": "9f189e98b0125c513436b33ebcd52110230166519a47016f7ee0dd472bc44715",
+          "target_raw_hash": "3f6bbcbc2e65a2958a473c06d3407da7f7b6eb201df18d6d6f78fa0e393c6203",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "auth-helper",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "auth-helper",
+          "source_semantic_hash": "30347ad11ad5804e03f03e564521a2c873ab27a558ce77faaa0441e1e3a31e9a",
+          "target_raw_hash": "a270805a5bed7402fb6833025c6085a5ec78a3eb795f49da8b85820cf7418176",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "azure-endpoint",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "azure-endpoint",
+          "source_semantic_hash": "dc7442173d6c759ef036254503daa79d727828d2403e15f87d6815a67e05359f",
+          "target_raw_hash": "a5d753b8c8db04119e3a4cbe07e2f38e67df41a72f307511329e199adabc9be9",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "batch-export",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "batch-export",
+          "source_semantic_hash": "f6481279a9e393d8705e4ead5df3c743d7579497c4114a01a6bbeeb235beefa9",
+          "target_raw_hash": "08e81c3f487ae096a687d539054ffc6ed1eb2a2f57c9c2093dee58458bd333e3",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "build-dependency-check",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "build-dependency-check",
+          "source_semantic_hash": "e1b85d5abf81385bc219ae4b92b9f7048d9c25445e138b989f537c65897dbc41",
+          "target_raw_hash": "d12ca882fc1f68c1cfd2bbb2b1454c5c0a143a84249990498e275c40c72b4fb7",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "build-dependency-hashes",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "build-dependency-hashes",
+          "source_semantic_hash": "0acef706a34c526159e1b791f4b8bc3a34af394d1c774c428173a9a9318adf32",
+          "target_raw_hash": "eb94657b1e0f7925cc6d381b34ebf04c7067b6ba682987b74e8c3eb94cf9ffae",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "build-lazy-imports",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "build-lazy-imports",
+          "source_semantic_hash": "87f6325f00f9fe1a1be94537f91e7dc7206a68001740b8a31f031d153b7d1d73",
+          "target_raw_hash": "3d9ac3f2b9dc8156174a65763727f7bd71c6006beb6c37ac00ae3f3d3bc2da8e",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "cache-physical-space",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "cache-physical-space",
+          "source_semantic_hash": "4daf85bc431bc1bebbcadcd57e8f52aa7994ba3bb67a59abdc74671133942943",
+          "target_raw_hash": "5ac88b9e9dcf7d72fa801414687a51fcaf495fd274a7f9a19fba0e49d2ce3b6c",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "cache-size",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "cache-size",
+          "source_semantic_hash": "a9fe2e1240b3a2b4a79b98c0703e2b48202ccb616f0d07adda8c5e16c1bb8568",
+          "target_raw_hash": "62137b1c7bfb715277bcaccf4c808f3d5e970f7da889e161317e0a9ce5c07383",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "centralized-project-envs",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "centralized-project-envs",
+          "source_semantic_hash": "1b32f27b90af4a5c3d704c3efa3838cee827ca681d55ed7b5adebba8d6b5eaa1",
+          "target_raw_hash": "e764fd50a6fb038ee1686c87cae111c46b8fd97199545ed78f04c3251f2c2e32",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "check-command",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "check-command",
+          "source_semantic_hash": "8855da9079fbef6ce0e1e77b85450495a32c4326abcb5f4c258e1f93d391f67b",
+          "target_raw_hash": "89b4964827febc58267b9b8d0aabea4587a74a88b38a2931fb0a40766deaf61a",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "content-addressed-cache",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "content-addressed-cache",
+          "source_semantic_hash": "b18616fb3e10bb78fa65a2c314447a4587f13d8006fc04b4b3a88a6eaeaa3f4c",
+          "target_raw_hash": "df918e6df6935ebd6085d77f902f229ce4efb441968f2ed29aeaebccaa5b9a23",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "detect-module-conflicts",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "detect-module-conflicts",
+          "source_semantic_hash": "faacf95d119a67cde5ea7cc34a1c38135d11cd3a7cb48db419815841e3ad9315",
+          "target_raw_hash": "0642f1c843077ebb700052a091b4acc8b941e9bfc170310461533ba8ea5d9aa9",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "extra-build-dependencies",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "extra-build-dependencies",
+          "source_semantic_hash": "7085ea7d434da078d594c4aead08844ebfd61bd84561e9ad544364538470f98f",
+          "target_raw_hash": "60bf0e1b7a51c196a8dfcb2977db389b04cd54f66b197415d975f36257d99add",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "format-command",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "format-command",
+          "source_semantic_hash": "3e75c9b657e36cbb7cb3e1a3622647853b52ab45e70f0e0dd7ac14ed96e96153",
+          "target_raw_hash": "120786ecebcc2a88076cfa55718422a3fec2432c39effdd4ea37b2f3e9aa134c",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "frozen-lockfile",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "frozen-lockfile",
+          "source_semantic_hash": "837a07baec53a608e3ee7ef120ac368624504bbc32c6626f0ca12964f9962e3c",
+          "target_raw_hash": "b539c27b162d3b149d0767d3daa471bc4d9add97a23535ac36d9760d9a66d57c",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "gcs-endpoint",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "gcs-endpoint",
+          "source_semantic_hash": "0eccbaba9dcae4c057bc5248fb03edb59af997379b62112fce635b20a899b15d",
+          "target_raw_hash": "6b8c20939fe425943d0bcd8c5245f69939552d7e4f6295276efe29d78741eee0",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "http2-keep-alive",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "http2-keep-alive",
+          "source_semantic_hash": "b59b816e9d4e4edc42c541848397d12e6ed95820728b10f4c25151184da9db1a",
+          "target_raw_hash": "99d3f5b5da3703c63e9d9e4b4ed89f671621ccb24a5ace672fc82396ee6a1ac4",
           "status": "translated",
           "blocks": [
             [
@@ -2082,7 +2659,637 @@
               1
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "index-by-name",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "index-by-name",
+          "source_semantic_hash": "14e57b1e938255fb46b66e11e7064de4e110c877b2358bd1b382414ba40a521a",
+          "target_raw_hash": "99f278be4b2de930996aaa16360e756fa7aea1d2cdd0b87f6ec58f33b5afebe4",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "index-exclude-newer",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "index-exclude-newer",
+          "source_semantic_hash": "0a621c15f72f77d83fdd8435040409988b1d963c496dafc09ec949ce7e6a7774",
+          "target_raw_hash": "a74f4fc727dbe50cf443ded63ec0a2503e880afb83ac130445b5626a5e034899",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "index-hash-algorithm",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "index-hash-algorithm",
+          "source_semantic_hash": "39af985d59e807762887b46211218cf6033feddb8e1d9aa209fa3fa3a0e1e54d",
+          "target_raw_hash": "4cfbf14c4d7cd85465ad1ee847fcfbc03a1ef21cec8e2567ad4033455f740119",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "init-project-flag",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "init-project-flag",
+          "source_semantic_hash": "1965327ed686109b240aa4838e88f9c0a18754d27f4538de615f2694f2b10f3e",
+          "target_raw_hash": "744605d03c6368e8b5dd8a8905ada9e9314e79242bdb786551a1416d8a9a7ff6",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "json-output",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "json-output",
+          "source_semantic_hash": "7648cab956e9bee0df8eabe85ac1541cfcb2170faa3cc14576a4bbb6a977dccf",
+          "target_raw_hash": "9912115c783832e1b425460824ab8a8b823a5570768bdc08488f51acad8f4d21",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "lock-without-metadata",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "lock-without-metadata",
+          "source_semantic_hash": "961fccd47e4b843b65a1f42998ea771a08ffdfb7eccf4a053655945e36d106c1",
+          "target_raw_hash": "9d3c2b96ee8d4c015018a8a79cff3389791825df32ab0470b4b390654e096dfc",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "lockfile-format-check",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "lockfile-format-check",
+          "source_semantic_hash": "e0f2d9bacdc36cc8797f6ecfd821fb21ca663106713bef2641551fc8ff16a2cb",
+          "target_raw_hash": "9a0fe6cd95f221a749a16d609c796e7b6949b144032496f44499323180f72e9d",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "lockfile-normalization",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "lockfile-normalization",
+          "source_semantic_hash": "256136ed21f672ef6124eeb9eb57084a7d72f53ff20d12c4779a7f661ac27873",
+          "target_raw_hash": "b88fafc76efdffcdadeedbcdcc3cd209d5445eed3a8c9b016e6fa332a1a782f6",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "malware-check",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "malware-check",
+          "source_semantic_hash": "ab47e1a34c48d47a776c9142902b7650f7e3d0fda0c8b1b0e0dc63f43d9efc8a",
+          "target_raw_hash": "3bfce8427b196d13e5a67ff5d9624c007f96c9fe4cc265cdb9153899fb9a21a4",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "metadata-json",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "metadata-json",
+          "source_semantic_hash": "89d1f0c53e27d8439c00d0dbad4cf559bf34bf6cd47b775898b5b5f57f1616b4",
+          "target_raw_hash": "a7f0dd2c11ef42db7d754fa17f7e0020a353ab5b33fa862fb36843bdb7a22790",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "minimum-libc-version",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "minimum-libc-version",
+          "source_semantic_hash": "5724b5ab1a5601a25e99211d6ab7385b8d4f203a87f5694f55464cdaab0819e8",
+          "target_raw_hash": "78b5d477c4692807587b15a089e4a00b218f73beeddaecc94730f223a1142a78",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "missing-exclude-newer-package-lock",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "missing-exclude-newer-package-lock",
+          "source_semantic_hash": "f0cf81a8372cc40e3f828df32028f2bdb65a4649492079b948af2e5a7a387f95",
+          "target_raw_hash": "a0aa9097daf0042a73c03a7256adc96380ed2cace1534b96591314f8b39c20ff",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "native-auth",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "native-auth",
+          "source_semantic_hash": "298677548be5b72c11b46994748279172bbac5ca6733fdc71dbc1eb8e045e2c2",
+          "target_raw_hash": "b36aa662c70cae13a472a9b3e5b41ad9b1f488ffbdd348dfdc7383334494f6d5",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "package-conflicts",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "package-conflicts",
+          "source_semantic_hash": "ef391e132eefc8d7d72fb9d2abfc0c1359f0221894e8d9176e58a87e19ea545a",
+          "target_raw_hash": "31bdd679a54d21034ad0311419a1aa9a6aaf4159faf600997ef3753e4cc82c34",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "packaged-init",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "packaged-init",
+          "source_semantic_hash": "44b39483abcc6ef811eb87e6a65d23f7612c4a059d51a4f0256d03936e1c8f0e",
+          "target_raw_hash": "4ff81a75850a755f4c7a38b6a00b7479bb6241a60419c092463f541c5e1e1d09",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "project-directory-must-exist",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "project-directory-must-exist",
+          "source_semantic_hash": "811a94fd65113da2bcf503e5e752d5567b4d2aa25fe43b88674b82f37e6d794a",
+          "target_raw_hash": "67035f09226176ae818e887f15fced97162994ab3b108d99e0338b5e9c22a868",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "proxy-index",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "proxy-index",
+          "source_semantic_hash": "3912f605d41318215cc0c3bb4849818448073d34e23d9895be62aa5d612d112d",
+          "target_raw_hash": "d072031e67be15512f41c2145fee2b6deece60e4fe7862f97b3df3d4f7d093fb",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "publish-require-normalized",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "publish-require-normalized",
+          "source_semantic_hash": "d0656128b0663d9387200375e26f1d767b7986d4ef73c5d96adf20f47cee384b",
+          "target_raw_hash": "e99e71795d99650c37ba87261ed5e2c1574a2d72abfeb34e5ef55fee4d159351",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "pylock",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "pylock",
+          "source_semantic_hash": "aae29bcb13a4e8ddef6ac39ae2f18a6d2d400135b5f6d8bb2a42770219ee9485",
+          "target_raw_hash": "27c4c1c84aefc889942d5cb5ddb5410926b09cc0bb750eef6f462d848317b92f",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "pypi-attestations",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "pypi-attestations",
+          "source_semantic_hash": "2d13f2d40022212fd81027f9d74748c6f0e1e9b22f873d70b6893338b39829d2",
+          "target_raw_hash": "122e830610be985a386a4529ab699c6173f3a9e9e479249286a2cf71078a4641",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "python-install-default",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "python-install-default",
+          "source_semantic_hash": "340078783aaa03245ad38129322a84681223453af512824cbbc3b52ad6ddb4ff",
+          "target_raw_hash": "1841e253c7f3807c687922a8a52c170b5d51ef6c4e10febc5cab21c72149bd73",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "reject-dynamic-version-exact",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "reject-dynamic-version-exact",
+          "source_semantic_hash": "a5c2228f497324416109541deda06532b5f556ffb256ccad0609ef046cdb7dfe",
+          "target_raw_hash": "174b989a5fd72b7ded528cdabd88df6408134c93f580703e10b4525b3bcaa7e6",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "relocatable-envs-default",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "relocatable-envs-default",
+          "source_semantic_hash": "8cee83d649af750de2f743b66e19a609b06ed9dcbdbf5c33dface04a3e59d727",
+          "target_raw_hash": "0d1ffd2b041a2cb7b2d198b899ff4cc5f2931fdf2478839ad33cd4eda510851b",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "resolution-inputs",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "resolution-inputs",
+          "source_semantic_hash": "eefe7eba16428b47b9e9929f68a222908027fce73471a010344fb3c0c287e7ec",
+          "target_raw_hash": "6b84892bde69f1cd6b0d129ef52b78d10a24257aa81aad290d4d10d7b3c16e13",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "s3-endpoint",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "s3-endpoint",
+          "source_semantic_hash": "cbefde1c82523822fc99e5f0108d77bd014a014293ed4506cd98a91e477ddee5",
+          "target_raw_hash": "7e0a55580eb981cb38ec0be869748459939d5ca277b85ffd20722a7c777ec036",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "sbom-export",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "sbom-export",
+          "source_semantic_hash": "99dd5e10be542438cc0c1c5a266f9f96bb73e70893a6cfbd2d0de1199d31c4ad",
+          "target_raw_hash": "cfa300b706875910d285473263e189a3457017ab87e69e38a9b467128e2c79e1",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "special-conda-env-names",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "special-conda-env-names",
+          "source_semantic_hash": "3b229753eaed6d0faef2bc71513e00df44ab59bfbb436cb645dd28a555d4f671",
+          "target_raw_hash": "be77ec484b14acd48b09dd441198e0fe9c73b93dbe1077992b713b61dd5c26bf",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "target-workspace-discovery",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "target-workspace-discovery",
+          "source_semantic_hash": "8d9bc5476dfd4f9e6e2bd95557aa32f58aa0f29af089afc4314bdf40aaf887f9",
+          "target_raw_hash": "9a950c380f8b6fda8013a2c618bd2cb5b825779945ae3667ec163de15ddc08c5",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "toml-backwards-compatibility",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "toml-backwards-compatibility",
+          "source_semantic_hash": "54666659a6d37ed6d27d6b437beb3ca07cb406a1d1a6f1187bab91a25762de16",
+          "target_raw_hash": "06400c4e2af587dccdb1962ac4d7b6865fed01516b59819ecf3922d0fff4bad9",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "tool-install-locks",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "tool-install-locks",
+          "source_semantic_hash": "c3b589952a3b4bb15fd3fa89e15255d89ad7e3ada7e425f5759f5ad6fe0ee263",
+          "target_raw_hash": "3ea6e6df3a9ebd8dc148b0a54c88b21f60bb354bb68426ff287ee7e56e8f2d90",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "venv-redirect-files",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "venv-redirect-files",
+          "source_semantic_hash": "2903e8e2a6b146df5160261de8848d486a7bda475ae09859a9e770ee92374e89",
+          "target_raw_hash": "51a78b46978041a8d215676738d421657e5a89153adde84d55af739f69d17481",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "venv-safe-clear",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "venv-safe-clear",
+          "source_semantic_hash": "01e4d1bd59f6c2015e94df74d5489ff301bb3b94afa7aed999b68b3a8c2cf795",
+          "target_raw_hash": "014ce65023d797e7578ab5b4fb28aa1b1adc575a814d2dca232ce20032d385b4",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "wheel-variants",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "wheel-variants",
+          "source_semantic_hash": "6bc27b6ca7c38063483ab0326cff51621be5a67741ebe2c6abf50011af0d6ca1",
+          "target_raw_hash": "47f1cc07bac97c0dcbcbc28b4aa67b2f9c0655383615ad486eca8aab41626884",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "workspace-dir",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "workspace-dir",
+          "source_semantic_hash": "cee7eb34a131315c4c10b7ef936232f9b59747e89a6a92458ec951910e1d63a8",
+          "target_raw_hash": "f86161a1df5e4b00b72156b6a1ec9dcde2122b7a19cf45a225877e598a3c1c4a",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "workspace-list",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "workspace-list",
+          "source_semantic_hash": "cc2343cf216faa71343cc09202be3d939365e932b316faa4bc0c7d540466fcf2",
+          "target_raw_hash": "3b4eff7b3e6929213cd07e78b677bef2149cbb4b80e2df515bc88db6da6a0bb9",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "workspace-list-scripts",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "workspace-list-scripts",
+          "source_semantic_hash": "9b14a6095ab329cc12e4c62e92d1d0e7e16c3723912433cdc3f6c6aeda271035",
+          "target_raw_hash": "b9c2b71e23259d3234a27c908a7f614857cddb11165b01d69ab2e3dfe1f20f99",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "workspace-metadata",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "workspace-metadata",
+          "source_semantic_hash": "cc52d245bbc17d9bb4d1fa7d1b054c94fb9d0e31e895b90edd1464dd6d5bc993",
+          "target_raw_hash": "6b2201a2c9f3d85f6961a72225cdf0b34720d0e0a53989b9e2169ae0b4613b27",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "disabling-preview-features",
@@ -2100,11 +3307,12 @@
           ],
           "manual_drift": false
         }
-      ]
+      ],
+      "drop_unused": false
     },
     "concepts/projects/build.md": {
       "source": "concepts/projects/build.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -2168,8 +3376,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "构建约束",
-          "source_semantic_hash": "07d45a0e4626604d02a2a3c80b0a7b1daba5184d6c872101b88786ff2b40a5a2",
-          "target_raw_hash": "37f302a867c4f7250f05bd9df53beb8c88a49b501fefdb9c3481fe5c0f5acd56",
+          "source_semantic_hash": "5f3c5ef3f3109b13bca5772dd79b9b977bfb22547fa72c6ec477d49461b97b5c",
+          "target_raw_hash": "401526edf0706557ea92b970c79de9e08ad4e47378dd694d142cf29a7cad9f65",
           "status": "translated",
           "blocks": [
             [
@@ -2191,17 +3399,59 @@
             [
               4,
               4
+            ],
+            [
+              5,
+              5
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "project-build-dependency-hashes",
+          "source_level": 3,
+          "target_level": 2,
+          "target_key": "项目构建依赖项哈希",
+          "source_semantic_hash": "77b7b8c2a7902929aedb79b71734e6d3dcfa180f449c37d3f861104f1d9dffb2",
+          "target_raw_hash": "400596254a955458e38b399614f93f160fa961942ad3e7cbc549111988053aac",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "preventing-publish-to-pypi",
           "source_level": 2,
           "target_level": 2,
-          "target_key": "防止发布到-pypi",
+          "target_key": "preventing-publish-to-pypi",
           "source_semantic_hash": "cabe5c7c0f27a981d1404e0a6d010bbf0688464f1d42e39399468567b319c964",
-          "target_raw_hash": "faa015580f2b3d4d9a65b968a858770b549d8db9aad2ddc883b50e0a05823fb0",
+          "target_raw_hash": "95bf945f7b94a7581ccc016052f962f2f9d0b0754a4b9d4e1fef96a31fcb4665",
           "status": "translated",
           "blocks": [
             [
@@ -2221,13 +3471,15 @@
               3
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
-      ]
+      ],
+      "drop_unused": false
     },
     "concepts/projects/config.md": {
       "source": "concepts/projects/config.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -2358,8 +3610,8 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "plugin-entry-points",
-          "source_semantic_hash": "dd5e41dece87a094f1ced9843deb639b71fe237e799ad0a28770449dd93a95d6",
-          "target_raw_hash": "ea3a337930b5e61eb01315c5adbe0626901838e1056dcf01a9b23d24825b21d9",
+          "source_semantic_hash": "fc8fbcd0170c634b99142b486b77fd5d4e37057113e01f55d5af2aaec5f8b167",
+          "target_raw_hash": "0079ae77c7d88c1c6a8be60210da01c59b7c2654fd4850f703e086850216616c",
           "status": "translated",
           "blocks": [
             [
@@ -2387,15 +3639,16 @@
               5
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "build-systems",
           "source_level": 2,
           "target_level": 2,
           "target_key": "build-systems",
-          "source_semantic_hash": "da37eb76253a699f6c11de96923144924a0ef3824bda4076e24263ba4e12d649",
-          "target_raw_hash": "b877c555ee47be4303f1f9c92f3554dc92e224f69ab680d4a134374b49ddc18f",
+          "source_semantic_hash": "504d7995e98b0e6cbfd118cacd9cddd0d15d2ca9f60e517b296e8412f0bc5e7a",
+          "target_raw_hash": "009bc3e4ad266a1b095a79788a8371cfa4acc9f3f9d83fa4e3e8498bbc4ab4d1",
           "status": "translated",
           "blocks": [
             [
@@ -2427,7 +3680,8 @@
               6
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "project-packaging",
@@ -2566,8 +3820,8 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "augmenting-build-dependencies",
-          "source_semantic_hash": "9ecce9c9e1c370a5fa1306beadcdb1326615dc22d88c5b205295405cadbdf080",
-          "target_raw_hash": "9394cf05685bdf63c1cfd58f4bb685a45947a5391bb2947e4c4818f799eced49",
+          "source_semantic_hash": "995f1e65cba25fecb981285f0b706531add8a10101a18efc261ad2d13ba8d166",
+          "target_raw_hash": "3be700ceee20465b032f21b7ce6b78b77bbf8463a9da063e807d2b9ab9ee5430",
           "status": "translated",
           "blocks": [
             [
@@ -2619,7 +3873,8 @@
               11
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "dynamic-metadata",
@@ -2670,7 +3925,7 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "disabling-build-isolation",
-          "source_semantic_hash": "bc833929c6b1841c2deb1098ce80f2adf2b841b3cfe1467bcd81b8f3b741542d",
+          "source_semantic_hash": "18cad4b4f857b8f4ad8b2c5e15f0cd6d1a9711210446f6ac0081afa9350e2496",
           "target_raw_hash": "ee2e833c612e3d375d49b959c4c9c98381daeae24bf772122e2c5980ccd2c732",
           "status": "translated",
           "blocks": [
@@ -2771,7 +4026,8 @@
               23
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "editable-mode",
@@ -2854,8 +4110,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "required-environments",
-          "source_semantic_hash": "183c6ccf353bf304366a40f9670521cf33033ec8747a8408e98569acad2b8a98",
-          "target_raw_hash": "b5f570c7596172c2055f10437a054e893bb81585bddc00dce123af03c2a043d9",
+          "source_semantic_hash": "a49e07132247f820326b4f1b1266fdf1fe57498f86d3204b3fdfaba1090d3b34",
+          "target_raw_hash": "192740c06a3c6a0ef26e68b982bc77234641d46f5ed44072337a0ce99f8cd685",
           "status": "translated",
           "blocks": [
             [
@@ -2875,13 +4131,14 @@
               3
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
     "concepts/projects/dependencies.md": {
       "source": "concepts/projects/dependencies.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -2900,7 +4157,7 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "dependency-fields",
-          "source_semantic_hash": "3a2690b413678f39ebed329a08328d3550e90de5014eef4fc0e7bdffe264327f",
+          "source_semantic_hash": "a6a461e94b0f8b7ce44039804ee82c22e5e9e70263c2a36b6ba84e5e9fe153d6",
           "target_raw_hash": "62bf97c17c510fa84599ab27f3914dfaf28134310673b333291d7087addb0da2",
           "status": "translated",
           "blocks": [
@@ -2921,14 +4178,15 @@
               3
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "adding-dependencies",
           "source_level": 2,
           "target_level": 2,
           "target_key": "adding-dependencies",
-          "source_semantic_hash": "998cb2edf698e1d3d64ca02ffcc4ed09a5fc9e0c865d01a8d21cb0fe2f19b7aa",
+          "source_semantic_hash": "faaff94e6eb5be472bd67af624048d42185c53cef644b848cf0d8c6901e98898",
           "target_raw_hash": "7e7674cbe9e5aaed1a8ce2d3f701f130b679c5180c3aa80950edae9f67bf7d4c",
           "status": "translated",
           "blocks": [
@@ -2985,7 +4243,8 @@
               12
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "importing-dependencies-from-requirements-files",
@@ -3124,8 +4383,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "project-dependencies",
-          "source_semantic_hash": "e738f639a8b9aed41d95fa532c6b7aa162b69e2295aa8264a0a434cae9591487",
-          "target_raw_hash": "34d505d5b5a4e8f1028f816850ce6474d78f6c75fb748e020c135d3427fe43f1",
+          "source_semantic_hash": "9a472dd7c746948f0eac8ef946c0f433f6230f151592cb749dcd7dd689cc610a",
+          "target_raw_hash": "93b0b819c87f9b518689b59034daf06f368f9234a8138b084474b98134b8cc41",
           "status": "translated",
           "blocks": [
             [
@@ -3141,7 +4400,8 @@
               2
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "dependency-sources",
@@ -3184,8 +4444,8 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "index",
-          "source_semantic_hash": "0ad2056053b21b0547bf8f7c8681681d914b84e2dee7c619ab9a0771701f44a2",
-          "target_raw_hash": "fbfc1d4f96104b4b8abd8f5285f5318761b08f43f762e02f2b10e4e24c629c15",
+          "source_semantic_hash": "93a21bba435fe47a6482b50af40eaaa4fe5d307862e44ac169e9f0cb8a7bd789",
+          "target_raw_hash": "77565da28dd7964c6cd70c44b0eb13b547cf8ba20ee15acc5d11903405ff7c14",
           "status": "translated",
           "blocks": [
             [
@@ -3221,7 +4481,8 @@
               7
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "git",
@@ -3432,8 +4693,8 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "workspace-member",
-          "source_semantic_hash": "4a241ed23d7dd14275f81e5c4d0de309b5030de58054cea5934216b013612dba",
-          "target_raw_hash": "b71c19963aeb76a4e506ceda77d13a131dfa4a69f3eb3157cc66497b3a03b9e3",
+          "source_semantic_hash": "74f39d38c7b58f14bd43c7e7c6d4b22d7d220200eeb038e7c911056bc27e63e8",
+          "target_raw_hash": "9833f770ecdf4cae2a2264d38f84734ba21e6c877a6819252d15440e5c8d7298",
           "status": "translated",
           "blocks": [
             [
@@ -3445,7 +4706,8 @@
               1
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "platform-specific-sources",
@@ -3536,8 +4798,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "optional-dependencies",
-          "source_semantic_hash": "cb01d91a79a657b98eac7dc73036c7b75e8acf17b5742a1ed3f441ac28fd1bbf",
-          "target_raw_hash": "104aa8b3e6eb7a7b8e9aa178e3566d27923f657601d6584357c82132bda8bc10",
+          "source_semantic_hash": "856220043bde2d521661a54e5cc92f5fd83383bfad1666668014738ea7b133ca",
+          "target_raw_hash": "10968243dc4fd003734a488c6a50566287f0a73835df1ed40a197e4dd9dfb715",
           "status": "translated",
           "blocks": [
             [
@@ -3577,7 +4839,8 @@
               8
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "development-dependencies",
@@ -3700,7 +4963,7 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "default-groups",
-          "source_semantic_hash": "f6063f49bc343155b912f27e4ef369a331f468cc46ac8f96b20323679e8aca12",
+          "source_semantic_hash": "bd3c29e71655a04ed5ad6d72ad1d87ecd83fce8c8df491feb424f058b2fd4cfb",
           "target_raw_hash": "6f8b8cdbbce61826c617a9dd1901a33903b9f1d2a43a5673e0ca3e5bc75c1b57",
           "status": "translated",
           "blocks": [
@@ -3725,7 +4988,8 @@
               4
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "group-requires-python",
@@ -3784,7 +5048,7 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "build-dependencies",
-          "source_semantic_hash": "4d7e3021a61e1b44452e818a62bb1a8112d0b77c706c7aeecc6340e6b9b7d0e2",
+          "source_semantic_hash": "310049a14728d6ed1e99d07fe0480d8f375edc34cd8a7a59ccd7febc7d5b20f1",
           "target_raw_hash": "6d0b1434989b800cb60e3f17a3c13978e8ca2e720b47116bb70ab0ab6e20529a",
           "status": "translated",
           "blocks": [
@@ -3813,7 +5077,8 @@
               5
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "editable-dependencies",
@@ -3940,7 +5205,7 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "dependency-specifiers",
-          "source_semantic_hash": "e21f554fcff6596e8432828e1b8097a0d54ab65c477dd367ce07f06c9f955dc1",
+          "source_semantic_hash": "5b11570a9178039cdba95db9c783e6b2746bed92fbb76bddaf315a4b7b0adba4",
           "target_raw_hash": "25518b584c7dd852947e94622cdf0f31e336e7c850810b531c46b1d2e83ebbd9",
           "status": "translated",
           "blocks": [
@@ -3977,13 +5242,14 @@
               7
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
     "concepts/projects/export.md": {
       "source": "concepts/projects/export.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -4099,8 +5365,8 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "basic-usage_1",
-          "source_semantic_hash": "ae9c3a8a5882898a07db75c915677e197fa0fed18ef2fd3b625333f5e62cd9fa",
-          "target_raw_hash": "c49694ea45967ffb7943b0182835c0e57b28afe9e60936c246fa6efdce87622d",
+          "source_semantic_hash": "d3e409424847eb408574415b4c97ea3537fb1f9289e237bf9f678725b8495132",
+          "target_raw_hash": "f7f7a5332e414e9714806e3c8930bb02b3ac8fc005b7c35479bdfc1a44129c61",
           "status": "translated",
           "blocks": [
             [
@@ -4108,7 +5374,8 @@
               0
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "cyclonedx-sbom-format",
@@ -4249,7 +5516,7 @@
     },
     "concepts/projects/init.md": {
       "source": "concepts/projects/init.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -4257,8 +5524,8 @@
           "source_level": 1,
           "target_level": 1,
           "target_key": "creating-projects",
-          "source_semantic_hash": "6beec6286cb6b58aeb6433bffa432b88c7ffd237d2026f8d90cbde64dbd03d16",
-          "target_raw_hash": "828d1528adae7dfb76340a98efdf2bf71333f92183a85c972cf872546c3fda6c",
+          "source_semantic_hash": "61d3da5110445a3938b6057bf001d299ebcc4981896ea710853b80f2fa803d28",
+          "target_raw_hash": "9dd8858605387bba30c99df599c4037a21b0d09e1efea3252583b39e689894d9",
           "status": "translated",
           "blocks": [
             [
@@ -4268,17 +5535,26 @@
             [
               1,
               1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "target-directory",
           "source_level": 2,
           "target_level": 2,
           "target_key": "target-directory",
-          "source_semantic_hash": "467afc154f03b6bca4c72653018c7d66f5d3d7b7c2301e2e78e7f8a081ef8aa5",
-          "target_raw_hash": "38188b13bc15e13b292ac5daec11238e5137c49b355fdf79f3d4ff13cef806fb",
+          "source_semantic_hash": "6fb7af5a0e5c72476c94c9a43aab66741d14ed97ba4f5254f82ea46cccc99a74",
+          "target_raw_hash": "e358a1fa5282b35c78d319ec5192f5e9692d52f7aab287f7da08c264e1c16ce6",
           "status": "translated",
           "blocks": [
             [
@@ -4286,15 +5562,16 @@
               0
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "applications",
           "source_level": 2,
           "target_level": 2,
           "target_key": "applications",
-          "source_semantic_hash": "5d306bfb05dda5d827c043c999f49605bbb06a7fc348bcf89756778b68b4ed0e",
-          "target_raw_hash": "487a6265645dbd599ab779cc0e0e5c1a814eddc2df7dd5ab6b4e6ac13960f462",
+          "source_semantic_hash": "dbd2c678d88dd97cf3f5dd477a2734e3a3fcb6c108aef298f79d0f2aaf5c69ce",
+          "target_raw_hash": "0200a26bcc61891d89200ab2616279cf246c04777e5e8eeeac0879ef048882ab",
           "status": "translated",
           "blocks": [
             [
@@ -4346,75 +5623,16 @@
               11
             ]
           ],
-          "manual_drift": false
-        },
-        {
-          "key": "packaged-applications",
-          "source_level": 2,
-          "target_level": 2,
-          "target_key": "packaged-applications",
-          "source_semantic_hash": "49fa4fc68a96546dbb5e09213350f0a577f6a737b2fc501b45fb616cec399663",
-          "target_raw_hash": "19e9a6c8bd3dc40e045ef011327386c3b3b90eb6ddd1ef2b29c3a81cc09a8972",
-          "status": "translated",
-          "blocks": [
-            [
-              0,
-              0
-            ],
-            [
-              1,
-              1
-            ],
-            [
-              2,
-              2
-            ],
-            [
-              3,
-              3
-            ],
-            [
-              4,
-              4
-            ],
-            [
-              5,
-              5
-            ],
-            [
-              6,
-              6
-            ],
-            [
-              7,
-              7
-            ],
-            [
-              8,
-              8
-            ],
-            [
-              9,
-              9
-            ],
-            [
-              10,
-              10
-            ],
-            [
-              11,
-              11
-            ]
-          ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "libraries",
           "source_level": 2,
           "target_level": 2,
           "target_key": "libraries",
-          "source_semantic_hash": "05db1e10160320f850ec51d913101ce508de5fd55bbe866ee3cd6e6f1783cd58",
-          "target_raw_hash": "3afb2ff14913f0d384b10a89e73c2dcd6152b3d806af02c8a71b13cc36049988",
+          "source_semantic_hash": "8b06846d49869769476a911a7ecec3580136a3e337a5660e7a1715d9ca748a63",
+          "target_raw_hash": "e4bba9f4f6250474f193cd9a664d954981f25d4a82187ece5ef0897b165c5ba4",
           "status": "translated",
           "blocks": [
             [
@@ -4474,15 +5692,16 @@
               13
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "projects-with-extension-modules",
           "source_level": 2,
           "target_level": 2,
           "target_key": "projects-with-extension-modules",
-          "source_semantic_hash": "25af61165f8c8e1e02612f9f3b85dfd7db1b4cc086dcea0a24947e3232fedd1b",
-          "target_raw_hash": "9b38458d7fa3c37ec6b89a90117d6f2f4fb3637fa2f8bfd82a62176866d44401",
+          "source_semantic_hash": "05e044dfe30e0ef5d40690cb9404097e0c8193a82515f3fd0674ec7365851e98",
+          "target_raw_hash": "8099b15fea5002ba0e09ac902029edede42dbb6a24eff106669bb4466a93c885",
           "status": "translated",
           "blocks": [
             [
@@ -4550,15 +5769,73 @@
               15
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "creating-a-project-without-a-build-system",
+          "source_level": 2,
+          "target_level": 2,
+          "target_key": "creating-a-project-without-a-build-system",
+          "source_semantic_hash": "e7000391d045a758ea83b5444afce3d039f47412e6699aec6ad2cc7753f650f4",
+          "target_raw_hash": "407c2aab0f83117dd28ece3d3bf25d4d305fca2b97d9b12307ed6a444e7d7848",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              10,
+              10
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "creating-a-minimal-project",
           "source_level": 2,
           "target_level": 2,
           "target_key": "creating-a-minimal-project",
-          "source_semantic_hash": "561a1fd74107b752b978633ec110cb539333b36f7b304bececc526f6d609bdbd",
-          "target_raw_hash": "4fc698a44bd70ac196cb1ac5cc09a5377aae2e1d2774c740d227287b04a77f5e",
+          "source_semantic_hash": "a4051d5ccbc20615800da814616a6bfe3ae3fa4d1fb92fdef9147f2d3ce601f7",
+          "target_raw_hash": "117aec7a75daa01d7e97c7f74d62653a84e16934b43331b353b1deea8b3df4e3",
           "status": "translated",
           "blocks": [
             [
@@ -4598,13 +5875,14 @@
               8
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
     "concepts/projects/layout.md": {
       "source": "concepts/projects/layout.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -4659,8 +5937,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "the-project-environment",
-          "source_semantic_hash": "c13545c45e2f56cf0c37b99036e23f710356d6e800ba3a914841f8841f0e821e",
-          "target_raw_hash": "9c3b09cc372284efc802e0f16752c15356f6176b72c85ec0ef2c5df4f6b5071b",
+          "source_semantic_hash": "8faeeaade23c2a0f3c0f27532f50d86408abca37769a03d41616fa18bd3577c1",
+          "target_raw_hash": "5d0a6d93a6bfb42cfff34c4ebfdd816a1c29270b73214d744dc9e342bcfe989d",
           "status": "translated",
           "blocks": [
             [
@@ -4684,7 +5962,33 @@
               4
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "centralized-project-environments",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "centralized-project-environments",
+          "source_semantic_hash": "0d98c7d2463fb27a8fa21cd7e06365b4a2bbd24738e3f7dd4d07800010f32732",
+          "target_raw_hash": "54de57d1939938437512994f55797ad39cf713babca33455fe797b783f997a41",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "the-lockfile",
@@ -4754,11 +6058,12 @@
           ],
           "manual_drift": false
         }
-      ]
+      ],
+      "drop_unused": false
     },
     "concepts/projects/run.md": {
       "source": "concepts/projects/run.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -4854,8 +6159,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "legacy-scripts-on-windows",
-          "source_semantic_hash": "8ac081dce846870aacd3b0627b701161d2414c1dac6f4222c62e9d80adf46b6d",
-          "target_raw_hash": "be322c8b847dded7e00192a48319d234f613ef76af2dd8e4f78fcfa05e1117fa",
+          "source_semantic_hash": "61e983f0221424aa66b5927f4158901a640841cd9a85e9deeb7af3ffb79fc220",
+          "target_raw_hash": "e4fc4b25cbf0fcba9acc50a26cd261745e20a617cc88f0af335a3df783fd06b1",
           "status": "translated",
           "blocks": [
             [
@@ -4883,7 +6188,8 @@
               5
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "signal-handling",
@@ -4913,7 +6219,7 @@
     },
     "concepts/projects/sync.md": {
       "source": "concepts/projects/sync.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -4921,8 +6227,8 @@
           "source_level": 1,
           "target_level": 1,
           "target_key": "locking-and-syncing",
-          "source_semantic_hash": "8751ed7a4c9e79bd118ff00680a59a1dc45b1663250c15a0720191b79fc079f8",
-          "target_raw_hash": "ea610fbfa189a6252f5b4357b1e66f576b43a72a048aa2d828592bb91c84280d",
+          "source_semantic_hash": "122ddfa44aa48db0a82626752924d5763c155e6837146d16286b5cdca7b4d534",
+          "target_raw_hash": "4b72f46b81eec096bc17261a4b613e63445e76c9fa9c83b61e1de46c5aceaf19",
           "status": "translated",
           "blocks": [
             [
@@ -4930,7 +6236,8 @@
               0
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "automatic-lock-and-sync",
@@ -5081,8 +6388,8 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "handling-of-extraneous-packages",
-          "source_semantic_hash": "ffca574a5483a5a4dce57d134b43142d6528bdcd6081a45c3f138d188b60b4ce",
-          "target_raw_hash": "11397b0d688a4f9a51102fb225125492c028440f1697517e18baf835f1963211",
+          "source_semantic_hash": "645691e0f3fffebd5e4c2440c0a6b5cfa561f09a33bd2fff4990cc5a0a168b72",
+          "target_raw_hash": "1e575320e2a200ec669915b6bc0944ab14699a42338ba946ecdb0e02632e0b57",
           "status": "translated",
           "blocks": [
             [
@@ -5106,7 +6413,8 @@
               4
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "syncing-optional-dependencies",
@@ -5145,8 +6453,8 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "syncing-development-dependencies",
-          "source_semantic_hash": "5f1f8e093705db5bd2f6cd3c921ce649b7e12943237aa0d2e9c0bb1b0dd39393",
-          "target_raw_hash": "27b87c4299b6ca5b5f30efad51efd1a9f5d8791c34d3c9625315d38a075ae89f",
+          "source_semantic_hash": "d70c5dbb702ad30c004e680491d3a2732f986e6eed6efc288e1b6fda7b01f2d4",
+          "target_raw_hash": "76dbf5b2f7beeac0a1cf80c82420f00094912f78bc7ed19581184db7423d71b6",
           "status": "translated",
           "blocks": [
             [
@@ -5186,7 +6494,8 @@
               8
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "upgrading-locked-package-versions",
@@ -5297,8 +6606,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "malware-checks",
-          "source_semantic_hash": "ec61dfc70b9ead05f2cc480837cf5ae87ee1ec452065f46b87cb81e2fb4365d6",
-          "target_raw_hash": "86469bcdc2b3e3eea5673584f320e28b2ca4a4f165ca637380dbc432bd763a5b",
+          "source_semantic_hash": "7512fd305a5bdd182e363df0197f2db69a10bffbe5da515570c6594b92f68f6f",
+          "target_raw_hash": "047b6c72a038bcb3605162036c5d4ebf41e7ac519b864a8f5bd14a5e8c751a5a",
           "status": "translated",
           "blocks": [
             [
@@ -5318,13 +6627,14 @@
               3
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
     "concepts/projects/workspaces.md": {
       "source": "concepts/projects/workspaces.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -5360,8 +6670,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "入门",
-          "source_semantic_hash": "5da39f45dc7e881711d8efcb032b7b1380820f5a9b2b4853f2ec6677b9c9bfa9",
-          "target_raw_hash": "9c5eb58561fd82eb0e24e0feef49d0ddcb3ab882f6528cc534438595c64f1b4b",
+          "source_semantic_hash": "8a3a1c805d40ecafa5cd7c7170442de823f65235a6c1722813d4725e445b270e",
+          "target_raw_hash": "434e6f2c3dae6bf0a48339ac199e239f6f6d1719b22ad2b5f98e2868872a6d5f",
           "status": "translated",
           "blocks": [
             [
@@ -5393,15 +6703,16 @@
               6
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "workspace-sources",
           "source_level": 2,
           "target_level": 2,
           "target_key": "工作区源",
-          "source_semantic_hash": "68f0562a860953ed7b4f2bb7c6f106581d51d4a0d102dd5cb4de02d182d5c501",
-          "target_raw_hash": "9616779f74276edc3404f8f4de012bdd2c78b164b8b8f6ca3818ae017788a811",
+          "source_semantic_hash": "efb8df169576247906f83ea1464523d8326954a01f42909a20ea88341c7eeb49",
+          "target_raw_hash": "923c5a39efae6a224a64a8d49e34d3469fca2fa90daa78a509d8ce4b681b978c",
           "status": "translated",
           "blocks": [
             [
@@ -5437,15 +6748,16 @@
               7
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "workspace-layouts",
           "source_level": 2,
           "target_level": 2,
           "target_key": "工作区布局",
-          "source_semantic_hash": "3d555f990c2127324198d0f0988fd55308427f6b797696c87d5e749fcb476ec3",
-          "target_raw_hash": "e2d770c44f798e7414dc09e64c7c53c77cc4264cf80ff00daccadf92d4a60d47",
+          "source_semantic_hash": "27c3d93a48b5588bf99d4a44ca45052ea8bd3b72f6b71a0a94550226189b6d89",
+          "target_raw_hash": "b7f1fdc8db32b70533d1e296568b584c56b20f4214587eca3c7aeb0f8d0c4d7b",
           "status": "translated",
           "blocks": [
             [
@@ -5465,15 +6777,16 @@
               3
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "when-not-to-use-workspaces",
           "source_level": 2,
           "target_level": 2,
           "target_key": "何时不使用工作区",
-          "source_semantic_hash": "bfbf71bc6badb0984d26dc7fcf6ddb81d101bd1b09fa847575d08162bed70ec4",
-          "target_raw_hash": "281a3977d31a1a14e387592482890f895b2deb7f565d71a0aa1ae88af101de78",
+          "source_semantic_hash": "75747d68396f1c12af97bea4a4a2bc3510078998896b7c0ca64859d7f97d08e0",
+          "target_raw_hash": "fe453dee52ce2d46009c9e61303540af08cd15ec42a28317f204f2c42e85703b",
           "status": "translated",
           "blocks": [
             [
@@ -5513,13 +6826,14 @@
               8
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
     "concepts/python-versions.md": {
       "source": "concepts/python-versions.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -5563,8 +6877,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "requesting-a-version",
-          "source_semantic_hash": "e93b2846a7570ee0b5c43c65d3f6b11469fe9454dda49cdc8d9226ce64a9af5a",
-          "target_raw_hash": "85ec5cae7c17fdfe4ad15aca52c0840ed57bc22da8e1b4c772e3e3ac021b27f6",
+          "source_semantic_hash": "4348d8084c76e9e5e159dac442ff783a173ed8b9a45f3e3cab96416fc7d634b3",
+          "target_raw_hash": "2a12b814c5bce3f26d9a24d1f8a9b136ce3087adae40b851e5eb7c5eb8a5cafd",
           "status": "translated",
           "blocks": [
             [
@@ -5600,15 +6914,16 @@
               7
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "python-version-files",
           "source_level": 3,
           "target_level": 3,
           "target_key": "python-version-files",
-          "source_semantic_hash": "1de1cf4918335af8fe7e20540b4d790aa4aa11957d066e65c0b035e527969e2f",
-          "target_raw_hash": "e347d09f3a568a2c6fc348abce4534d1c29a534c32aa28d74b515f888f481c18",
+          "source_semantic_hash": "4a58c5c1377369fdf2208b90e419c4d2b5bfdd104629c37fcd6d3b43fafe20fb",
+          "target_raw_hash": "70307bfb468752dc75e522f21ec353e2132b563da2cd813dda78b0ba856d80c2",
           "status": "translated",
           "blocks": [
             [
@@ -5632,14 +6947,15 @@
               4
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "installing-a-python-version",
           "source_level": 2,
           "target_level": 2,
           "target_key": "installing-a-python-version",
-          "source_semantic_hash": "487a2e0cf272db8045fa902c5c14997ec8d3523f3d54e24d1e82b8ca1a702c87",
+          "source_semantic_hash": "47a9cdb9f00fec63cd04c5ce0499e49f467cf404dd6c8592ec4e83cff947f84d",
           "target_raw_hash": "4bd29d427c7727986c6ad412e05909f68a9bb23005446d55d5deeb3f38988414",
           "status": "translated",
           "blocks": [
@@ -5708,7 +7024,8 @@
               15
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "installing-python-executables",
@@ -6023,8 +7340,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "free-threaded-python",
-          "source_semantic_hash": "e75b0813684bb2b94ae4d7f6691f1bcfe768dfdf609b4b4e3cddb66155aa4a43",
-          "target_raw_hash": "833461e789f30b26449d0141f655d1c8f2a0140f5cea9272d622262d59bec236",
+          "source_semantic_hash": "0d0c17e1f2a02350fc05832e1c5e6a203904b8dc10fa1a414bd181c8b35f0c16",
+          "target_raw_hash": "c56b80be950a61891ce5d3e37e757402f5eba4b6428602c7cf9068bb00ae1dc9",
           "status": "translated",
           "blocks": [
             [
@@ -6044,7 +7361,8 @@
               3
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "debug-python-variants",
@@ -6203,8 +7521,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "managed-python-distributions",
-          "source_semantic_hash": "85d6f64fe8306953f3f178586d39f14a754e2c43ded15921fa9f0d9e473ed9c9",
-          "target_raw_hash": "50a4ee32d69808a0109b0d376b5d1046dea77495523a2904996c32660d2f8bc6",
+          "source_semantic_hash": "f8fcdbda63fa581bcbe3a6befeebea716a4dac5ac51575b58e62f97019bbc9fb",
+          "target_raw_hash": "24dfbf75b9248f02bb7aba90a8ddfab663037a61bef812d335ae74ef246f4610",
           "status": "translated",
           "blocks": [
             [
@@ -6212,14 +7530,15 @@
               0
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "cpython-distributions",
           "source_level": 3,
           "target_level": 3,
           "target_key": "cpython-distributions",
-          "source_semantic_hash": "ed31d2b2af2c502ed37f2f4a8887b518d0e6e1118bc4b139d2382c2d50dc32b7",
+          "source_semantic_hash": "fdf306cc72c60aa20174fccfc45cdbec2ebb770071f199877af5971265ca27e5",
           "target_raw_hash": "6f031c920fbc1752fc9b41a513c73017df1a68d1f5aa24a8c1838d1885d50a41",
           "status": "translated",
           "blocks": [
@@ -6236,14 +7555,15 @@
               2
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "pypy-distributions",
           "source_level": 3,
           "target_level": 3,
           "target_key": "pypy-distributions",
-          "source_semantic_hash": "80a371f3edf2d57e809a971163155dcd06946a0a13af654311e63d1adaa1f752",
+          "source_semantic_hash": "eebf354213e467541fa44f0da3e559732540e8cdabcab0a68aee2d3c102766aa",
           "target_raw_hash": "2972ddd5296bde1cc832c391ce9646d3b247a1916d12122d38f0e865e8577c04",
           "status": "translated",
           "blocks": [
@@ -6256,7 +7576,8 @@
               1
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "pyodide-distributions",
@@ -6283,8 +7604,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "transparent-x86_64-emulation-on-aarch64",
-          "source_semantic_hash": "dfaca1c1666b5911faac9d17dbae79f276616c44deae02bf3d5b75a8a289d982",
-          "target_raw_hash": "59cc36f890981788d4959aafa3eb4b4580773e2829f201f00f5943f07ceb47f0",
+          "source_semantic_hash": "40b8fe83f5564c5ba3a4b4f1b48da2088bb996bf6e36fd15f16d98ba80085564",
+          "target_raw_hash": "4926c8ede319b1fb7d3b8247c6d1e3ef569a5775e207254ff961637f3c2d6776",
           "status": "translated",
           "blocks": [
             [
@@ -6292,7 +7613,8 @@
               0
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "registration-in-the-windows-registry",
@@ -6326,7 +7648,7 @@
     },
     "concepts/resolution.md": {
       "source": "concepts/resolution.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -6370,8 +7692,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "basic-examples",
-          "source_semantic_hash": "7863760d871cae567686dcaf39b17440b040b0ccac4b47e11a65ad308d8730cb",
-          "target_raw_hash": "98b16ca8dfdf2eb0ac284746af92866255558155864f093f8a8c55a359937e84",
+          "source_semantic_hash": "8a222a44745871f6e8aeacaae668a94cd3abf868a0dfae97736c1ba84d71d136",
+          "target_raw_hash": "815bb76149e6376458c8d5ebb49a3c76bc0e8fbea0402a87dd5269387cb98175",
           "status": "translated",
           "blocks": [
             [
@@ -6399,7 +7721,8 @@
               5
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "platform-markers",
@@ -6438,7 +7761,7 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "platform-specific-resolution",
-          "source_semantic_hash": "c429524f4d9d0e20fb34294ea53f93feb362f1686667a96f1ea85868481d18a9",
+          "source_semantic_hash": "e91d42930af55797d19cc001680ae6547e24d7c2527e4d713a6ccd13adc824bd",
           "target_raw_hash": "d5d49ede14e401745138e65b86ccf1bab021d1dc54195ed1a7209fbd530a5b0b",
           "status": "translated",
           "blocks": [
@@ -6455,14 +7778,15 @@
               2
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "universal-resolution",
           "source_level": 2,
           "target_level": 2,
           "target_key": "universal-resolution",
-          "source_semantic_hash": "8bf58b90717cb75e16fd33c368976344d4d18a43886e46ba64576c79ec0d5a9d",
+          "source_semantic_hash": "c1f36a699687c47d124b95351ea4dad14a09b6fd1841a8094e2cc5def6f955d9",
           "target_raw_hash": "b32fa256740c9ade9261b432a4dfa6b45ca395401c249f89e8ef168fc3f13e4a",
           "status": "translated",
           "blocks": [
@@ -6491,7 +7815,8 @@
               5
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "limited-resolution-environments",
@@ -6538,8 +7863,65 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "required-environments",
-          "source_semantic_hash": "c7a9412ac9690780867b11c017a6969b529867c5e2ea8cc73b5e9909396b3052",
-          "target_raw_hash": "a0897652b043bc92278d6a986244e1f15c77d455b8f9817a8490a05bd45e779a",
+          "source_semantic_hash": "74cd7a13be0b63f23ab456aa91626e56ecbf29fb30dff38b30c9bfa3aef29710",
+          "target_raw_hash": "8dc7061c1016bdc7f0d8323b7b4bc0509c6ce1042373817b742d9055b0369719",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              10,
+              10
+            ]
+          ],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "minimum-libc-version",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "minimum-libc-version",
+          "source_semantic_hash": "73c7e4c825c37f024f8e85f7df48336cf4a6c8ffc01aa7fa843f5571ac065f62",
+          "target_raw_hash": "695caa27d2b099ae2c0c4306c30709fa38b3fcb330fadab1ebb71874c0bb80f4",
           "status": "translated",
           "blocks": [
             [
@@ -6575,7 +7957,8 @@
               7
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "common-marker-values",
@@ -6634,8 +8017,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "resolution-strategy",
-          "source_semantic_hash": "c169730ce9855123ef85ad58f256b06679b798d7059c376322148f773392c174",
-          "target_raw_hash": "4ad99104ddb9d34b9796220a1305f4e5beb833be607f4fe09993268e06f9459d",
+          "source_semantic_hash": "5c206bfe617b8ed80398b598d6d032792b0535b68d40545ffc015259c50c885b",
+          "target_raw_hash": "84c7f287bc376d92dc08744146612b52ffc33748f1775edbc069b65c5848482b",
           "status": "translated",
           "blocks": [
             [
@@ -6675,15 +8058,16 @@
               8
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "pre-release-handling",
           "source_level": 2,
           "target_level": 2,
           "target_key": "pre-release-handling",
-          "source_semantic_hash": "f6a25c513315148a9b21708a92305153737b3982b585b2865b5de117c6649a86",
-          "target_raw_hash": "8e1407068cc2f0a34390612290c5746e9e65f1ce8ac85d77094275437da14fb4",
+          "source_semantic_hash": "cf3b55bf72343b33a03d44e8dca31a1e6b2acfeb760fc0844389841d0bb0419f",
+          "target_raw_hash": "1100f2a111c6ecaaf9b02f37463625473345de9a7b6868466f7107325abf33af",
           "status": "translated",
           "blocks": [
             [
@@ -6711,7 +8095,8 @@
               5
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "multi-version-resolution",
@@ -6762,7 +8147,7 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "dependency-constraints",
-          "source_semantic_hash": "1e7c75d2e3899210565d80d8deb3838e38c36212f897d6db31a618bc2df77f88",
+          "source_semantic_hash": "c6897676e9e6d6c09db2cff721f2a42fcfc070b0b2857afedada04fba7d7c1e5",
           "target_raw_hash": "2b6052b8b30db31760ad258be741fe0f544f84f4341789775f9de7106665eb33",
           "status": "translated",
           "blocks": [
@@ -6771,51 +8156,28 @@
               0
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "dependency-overrides",
           "source_level": 2,
           "target_level": 2,
           "target_key": "dependency-overrides",
-          "source_semantic_hash": "c25040e67f35ad16840cc003b6991157d52be9dfb40516532bff58596a4865aa",
-          "target_raw_hash": "6cf4a92837e66e58be66ec497da09cd351d3010d03955b0ed8d3d353f2c74ab5",
+          "source_semantic_hash": "3c95ee669020cfc0447f7b2272c0174b219f3ef754f0c3cdaad6d7550ae8ca4e",
+          "target_raw_hash": "0ae38a73253962ae5613b7d04f25bbf13b06c5b4d04d7634f9fb3279845a23a6",
           "status": "translated",
-          "blocks": [
-            [
-              0,
-              0
-            ],
-            [
-              1,
-              1
-            ],
-            [
-              2,
-              2
-            ],
-            [
-              3,
-              3
-            ],
-            [
-              4,
-              4
-            ],
-            [
-              5,
-              5
-            ]
-          ],
-          "manual_drift": false
+          "blocks": [],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
-          "key": "dependency-metadata",
+          "key": "dependency-exclusions",
           "source_level": 2,
           "target_level": 2,
-          "target_key": "dependency-metadata",
-          "source_semantic_hash": "a8f4bda4544b6a95f07c95020370b08c667cc71da5c9b2e23e2c3da2f04b4835",
-          "target_raw_hash": "9dfec3fb3ee007cbeade56c00c1f2912814ce2ec0af98283957b64fd8d5dee8e",
+          "target_key": "dependency-exclusions",
+          "source_semantic_hash": "d8d8d6cdb6e205c0a71d668989d31224e935f9ae5800e6c17c343af8afe4acd7",
+          "target_raw_hash": "f7a1707014a6f26b2e45d8e8f76adac72055ab14922fd519ebe877602b8e59ee",
           "status": "translated",
           "blocks": [
             [
@@ -6849,25 +8211,22 @@
             [
               7,
               7
-            ],
-            [
-              8,
-              8
-            ],
-            [
-              9,
-              9
-            ],
-            [
-              10,
-              10
-            ],
-            [
-              11,
-              11
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "dependency-metadata",
+          "source_level": 2,
+          "target_level": 2,
+          "target_key": "dependency-metadata",
+          "source_semantic_hash": "5e0b2368b4ff56e2389044862b7f3b57ecd6aedbe60a40aa65bb116f9972c467",
+          "target_raw_hash": "06326ec876ad888f0deb5fcff28eb7b7cad4b5001ce37cc3f49f863202c998c5",
+          "status": "translated",
+          "blocks": [],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "conflicting-dependencies",
@@ -7034,8 +8393,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "reproducible-resolutions",
-          "source_semantic_hash": "b9e5005f52d708eece3b4a1c330d287c440fe759ae6f061d6edfbcb8678cdf01",
-          "target_raw_hash": "5ee3e4fa9277a2f3587d2aff9573d3882753b8d30658d3a6099bbb9fef9b710f",
+          "source_semantic_hash": "4cd591e7aa983a916dd6d40f0e2a2b1ca979d9e8318071035310de4360db8e5e",
+          "target_raw_hash": "d59d56c974b2446a3eaeaaf6f9efcae4b7330f00758795b4906f0b1b78f5852d",
           "status": "translated",
           "blocks": [
             [
@@ -7109,17 +8468,22 @@
             [
               17,
               17
+            ],
+            [
+              18,
+              18
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "dependency-cooldowns",
           "source_level": 2,
           "target_level": 2,
           "target_key": "dependency-cooldowns",
-          "source_semantic_hash": "300edfcdc979f5ad130cb7ba75629292597f4e856023ecdc11b89cee7fe8359a",
-          "target_raw_hash": "95b6f650ee3bd4cf729d58e2dc4ce39582fe2b4f16299557a904650ae4141979",
+          "source_semantic_hash": "8326e034e27559179420c4917fd941c3ef9d445d63746b6f7b7a80d9f0b90a77",
+          "target_raw_hash": "e867067329e9d2cd6bd4d26bdd4479c9dfa9ee8ce7b0f2f47231c1e69d4bb062",
           "status": "translated",
           "blocks": [
             [
@@ -7159,15 +8523,16 @@
               8
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "source-distribution",
           "source_level": 2,
           "target_level": 2,
           "target_key": "source-distribution",
-          "source_semantic_hash": "4fdfd05c9c8636f94d78aaca1061ff4c2875efa0fefa0033b2eac9ef6980cd49",
-          "target_raw_hash": "2ffcc0287486d54a9bd9a63aa4ce2334d0271dd763cc4f068a99a5bd0e68aa1c",
+          "source_semantic_hash": "58917fe6448cc035ff87b8f835cfd1b9d3e2e771c5fe355d5ac7646a62dfb57b",
+          "target_raw_hash": "fbedfe61d70e70a70506614f46ae163580eb8a13adcddb36a0528fb7fa4c34f7",
           "status": "translated",
           "blocks": [
             [
@@ -7177,17 +8542,10 @@
             [
               1,
               1
-            ],
-            [
-              2,
-              2
-            ],
-            [
-              3,
-              3
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "lockfile-versioning",
@@ -7237,11 +8595,12 @@
           ],
           "manual_drift": false
         }
-      ]
+      ],
+      "drop_unused": false
     },
     "concepts/tools.md": {
       "source": "concepts/tools.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -7333,7 +8692,7 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "tool-versions",
-          "source_semantic_hash": "76704676163b3dfbd6a8e6cd6a05f01ee370e1f17da2c10771d9fcc98741068c",
+          "source_semantic_hash": "251f5322fdc338099b39c9115fe5fb243308b2485c9ec743c531c518b394733d",
           "target_raw_hash": "dff09fcae375418d61e325fbafbd522bf9af6f88e9870fcfeab0f3b424a18de3",
           "status": "translated",
           "blocks": [
@@ -7414,15 +8773,16 @@
               18
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "upgrading-tools",
           "source_level": 2,
           "target_level": 2,
           "target_key": "upgrading-tools",
-          "source_semantic_hash": "608f0cc3fc3b68e210346bf840aa281dc41cf9767c98ed9ec0372a0f13622a15",
-          "target_raw_hash": "d60090031a95944bf2f557e9a3ea69c3c7936317c71be358a00170033e76c677",
+          "source_semantic_hash": "56bfebb792d838704d553a2bf6c43ac35b29163b6da8d86676af9e59549f7da9",
+          "target_raw_hash": "a6f012471bd4d5ed655245e058d9823787cbabd5ad0f8593882b78e6f16e27b4",
           "status": "translated",
           "blocks": [
             [
@@ -7486,7 +8846,8 @@
               14
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "including-additional-dependencies",

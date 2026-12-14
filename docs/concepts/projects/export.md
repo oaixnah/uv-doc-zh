@@ -63,6 +63,10 @@ $ uv export --format requirements.txt
 $ uv export --format pylock.toml
 ```
 
+相对本地路径会相对于输出文件所在目录写入。写入标准输出时，
+这些路径相对于当前工作目录。在另一个目录写入 `pylock.toml` 时，
+请使用 `--output-file`。
+
 ## CycloneDX SBOM 格式 {#cyclonedx-sbom-format}
 
 uv 可以将项目的依赖锁文件导出为 CycloneDX 格式的软件物料清单（SBOM）。SBOM 提供了应用程序中所有软件组件的全面清单，对于安全审计、合规性和供应链透明度非常有用。

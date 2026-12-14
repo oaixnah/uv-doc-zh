@@ -5,7 +5,7 @@ description: 学习如何使用uv锁定和同步Python项目的依赖项，包�
 
 # 锁定与同步 {#locking-and-syncing}
 
-锁定（Locking）是将项目的依赖项解析为[锁文件](./layout.md#the-lockfile)（lockfile）的过程。同步（Syncing）是将锁文件中的一部分包安装到[项目环境](./layout.md#the-project-environment)中的过程。
+锁定（Locking）是将项目的依赖项[解析](../resolution.md)为[锁文件](./layout.md#the-lockfile)（lockfile）的过程。同步（Syncing）是将锁文件中的一部分包安装到[项目环境](./layout.md#the-project-environment)中的过程。
 
 ## 自动锁定与同步 {#automatic-lock-and-sync}
 
@@ -77,7 +77,7 @@ $ uv sync
 
 ### 处理多余包 {#handling-of-extraneous-packages}
 
-`uv sync` 默认执行"精确"（exact）同步，这意味着它会移除锁文件中不存在的任何包。
+`uv sync` 默认执行"精确"（exact）同步，这意味着它会移除未被选择安装的任何包。
 
 要保留多余包，请使用 `--inexact` 标志：
 
@@ -115,7 +115,7 @@ uv 从 `[dependency-groups]` 表中读取开发依赖项（如 [PEP 735](https:/
 
 `--only-dev` 标志可用于安装 `dev` 组，而*不安装*项目及其依赖项。
 
-可以使用 `--all-groups`、`--no-default-groups`、`--group <name>`、`--only-group <name>` 和 `--no-group <name>` 选项来包含或排除其他组。`--only-group` 的语义与 `--only-dev` 相同，项目不会被包含。但是，`--only-group` 也会排除默认组。
+可以使用 `--all-groups`、`--no-default-groups`、`--group <name>`、`--only-group <name>` 和 `--no-group <name>` 选项来包含或排除其他组。`--only-group` 的语义与 `--only-dev` 相同：项目不会被包含。但是，`--only-group` 也会排除默认组。
 
 组的排除始终优先于包含，因此对于以下命令：
 
@@ -182,7 +182,6 @@ $ uv export --format cyclonedx1.5
 如果使用不当，这些标志可能会导致环境损坏，因为某个包可能会缺少其依赖项。
 
 ## 恶意软件检查 {#malware-checks}
-
 !!! important
 
     同步时的恶意软件检查处于[预览阶段](../preview.md)，在稳定之前可能会发生变化。
@@ -191,4 +190,6 @@ $ uv export --format cyclonedx1.5
 
 如果锁定的依赖项匹配到恶意软件通告，同步将被终止。
 
-要启用恶意软件检查，请在环境中设置 `UV_MALWARE_CHECK=1`。
+要启用恶意软件检查，请在 uv 设置中设置 `audit.malware-check = true`，或在环境中设置 `UV_MALWARE_CHECK=1`。
+
+要使用其他漏洞服务，请在 uv 设置中设置 `audit.malware-check-url`，或在环境中设置 `UV_MALWARE_CHECK_URL`。

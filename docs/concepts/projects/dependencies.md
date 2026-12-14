@@ -164,7 +164,7 @@ $ uv add "numpy; python_version >= '3.11'"
 [依赖项说明符（dependency specifiers）](https://packaging.python.org/en/latest/specifications/dependency-specifiers/)
 语法指定，该表遵循 [PEP 621](https://packaging.python.org/en/latest/specifications/pyproject-toml/) 标准。
 
-`project.dependencies` 定义了项目所需的包列表，以及安装时应使用的版本约束条件。每个条目包含依赖项名称和版本。条目可以包含 extras 或用于平台特定包的环境标记。例如：
+`project.dependencies` 定义了项目所需的包列表，以及安装时应使用的任何版本约束。每个条目包含依赖项名称，并可以包含版本约束、extras 或用于平台特定包的环境标记。例如：
 
 ```toml title="pyproject.toml"
 [project]
@@ -234,12 +234,10 @@ name = "pytorch"
 url = "https://download.pytorch.org/whl/cpu"
 ```
 
-!!! tip
-
-    由于 PyTorch 索引的特定性，上述示例仅适用于 x86-64 Linux。
-    有关设置 PyTorch 的更多信息，请参阅 [PyTorch 指南](../../guides/integration/pytorch.md)。
-
-使用 `index` 源会将包_固定_到给定的索引——它不会从其他索引下载。
+如果索引已配置，你可以按名称选择它（此功能处于预览状态）：
+```console
+$ uv add --preview-features index-by-name torch --index pytorch
+```
 
 定义索引时，可以包含 `explicit` 标志，以指示该索引_仅_用于在 `tool.uv.sources` 中显式指定它的包。如果未设置 `explicit`，其他包也可能从该索引解析（如果在其他地方找不到）。
 
@@ -429,8 +427,14 @@ bar = { path = "../projects/bar", editable = true }
     对于同一仓库中的多个包，[_工作空间_](./workspaces.md)可能是更好的选择。
 
 ### 工作空间成员 {#workspace-member}
-
 要声明对工作空间成员的依赖，请使用 `{ workspace = true }` 添加成员名称。所有工作空间成员必须显式声明。工作空间成员始终是[可编辑的](#editable-dependencies)。有关工作空间的更多详细信息，请参阅[工作空间](./workspaces.md)文档。
+
+要从其他工作空间获取依赖项，`workspace` 也可以是一个路径字符串：
+
+```toml title="pyproject.toml"
+[tool.uv.sources]
+foo = { workspace = "../other-workspace" }
+```
 
 ```toml title="pyproject.toml"
 [project]
@@ -562,6 +566,14 @@ cpu = [
 ]
 gpu = [
   "torch",
+]
+
+[tool.uv]
+conflicts = [
+  [
+    { extra = "cpu" },
+    { extra = "gpu" },
+  ],
 ]
 
 [tool.uv.sources]
