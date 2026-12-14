@@ -2,7 +2,7 @@
   "schema_version": 1,
   "prompt_version": 1,
   "glossary_version": 1,
-  "updated_at": "2026-12-14T14:41:07.245322+00:00",
+  "updated_at": "2026-12-14T15:12:59.346222+00:00",
   "pages": {
     "concepts/authentication/certificates.md": {
       "source": "concepts/authentication/certificates.md",
@@ -18650,7 +18650,7 @@
     },
     "reference/cli/tool.md": {
       "source": "reference/cli.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "cli",
       "sections": [
         {
@@ -18658,220 +18658,72 @@
           "source_level": 2,
           "target_level": 1,
           "target_key": "uv-tool",
-          "source_semantic_hash": "e4b829880e6b1724d436598329686854f4efa04a27f5a9508c598981f9d36da9",
-          "target_raw_hash": "cb5851ffb0ae6f763192b45025bc4008abeecedb44ce8c3ce7508bbe345b4870",
+          "source_semantic_hash": "723825189281864e72ac47c9a65756a7d5e1a6d01ecc91de0b7048348554c36d",
+          "target_raw_hash": "27f5471c61f7d511bea635e3cbf65eb57235615fec824f2bddacef854536adf8",
           "status": "translated",
-          "blocks": [
-            [
-              0,
-              0
-            ],
-            [
-              1,
-              1
-            ],
-            [
-              2,
-              2
-            ],
-            [
-              3,
-              3
-            ],
-            [
-              4,
-              4
-            ]
-          ],
-          "manual_drift": false
+          "blocks": [],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "uv-tool-run",
           "source_level": 3,
           "target_level": 3,
           "target_key": "uv-tool-run",
-          "source_semantic_hash": "63617a18e06f828b13f6d1cf911a1093922902897c18650f64f2fc64ccff968b",
-          "target_raw_hash": "be7d02245558f69e7e764ed57d599711d1ed9051b395e49132ad7c5cd78c72c3",
+          "source_semantic_hash": "312ab573a0ec01877f8caf71c8931e43bff4a8008df285a04b0c3cec550cd405",
+          "target_raw_hash": "d2ada7d3a6cc1c361b5dda52b3158c7f4b991f28d29a43e0aa91dc28c6e7eba7",
           "status": "translated",
-          "blocks": [
-            [
-              0,
-              0
-            ],
-            [
-              1,
-              1
-            ],
-            [
-              2,
-              2
-            ],
-            [
-              3,
-              3
-            ],
-            [
-              4,
-              4
-            ],
-            [
-              5,
-              5
-            ],
-            [
-              6,
-              6
-            ],
-            [
-              7,
-              7
-            ],
-            [
-              8,
-              8
-            ],
-            [
-              9,
-              9
-            ],
-            [
-              10,
-              10
-            ],
-            [
-              11,
-              11
-            ]
-          ],
-          "manual_drift": false
+          "blocks": [],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "uv-tool-install",
           "source_level": 3,
           "target_level": 3,
           "target_key": "uv-tool-install",
-          "source_semantic_hash": "94995a594bbe718059939a22ef613a4132a9b2b12b0929428cad16beef6433b3",
-          "target_raw_hash": "5448078d279199854d6ff2436593e147bbaa4b440f47956b0c75a576abc81f62",
+          "source_semantic_hash": "ac56b4f3ba17cfde50fcf5376683ef812781d836c699fc9cc70f730017d45107",
+          "target_raw_hash": "a88d47bf5182ce8b4d8495f788e2780a68ea32350677b64187bf95968efd9c7c",
           "status": "translated",
-          "blocks": [
-            [
-              0,
-              0
-            ],
-            [
-              1,
-              1
-            ],
-            [
-              2,
-              2
-            ],
-            [
-              3,
-              3
-            ],
-            [
-              4,
-              4
-            ],
-            [
-              5,
-              5
-            ],
-            [
-              6,
-              6
-            ],
-            [
-              7,
-              7
-            ],
-            [
-              8,
-              8
-            ]
-          ],
-          "manual_drift": false
+          "blocks": [],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "uv-tool-upgrade",
           "source_level": 3,
           "target_level": 3,
           "target_key": "uv-tool-upgrade",
-          "source_semantic_hash": "e1dc08380438a42a40a1557b8491afeaf8c11179842ee38aada32e5cfe53e44f",
-          "target_raw_hash": "d1916a16e775dd51fa9b4bdcfed5ae20d53757e8211028835efddc8a77fc16fc",
+          "source_semantic_hash": "ecfd222849076ef61f9c1abb892fb72009024a273b79da5b367671516614843f",
+          "target_raw_hash": "eb3937f1dd132601092fdecf21a8769d46b4b0a883480663e34a0f2987303687",
           "status": "translated",
-          "blocks": [
-            [
-              0,
-              0
-            ],
-            [
-              1,
-              1
-            ],
-            [
-              2,
-              2
-            ],
-            [
-              3,
-              3
-            ],
-            [
-              4,
-              4
-            ],
-            [
-              5,
-              5
-            ],
-            [
-              6,
-              6
-            ],
-            [
-              7,
-              7
-            ],
-            [
-              8,
-              8
-            ]
-          ],
-          "manual_drift": false
+          "blocks": [],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "uv-tool-list",
           "source_level": 3,
           "target_level": 3,
           "target_key": "uv-tool-list",
-          "source_semantic_hash": "16eac920ac10e2d7807316c863e35b9470827173cf500c1889510d05185daf67",
-          "target_raw_hash": "26897004b5c4c72f1c9fcae314e8a2a89537611c90bbe70088d1014d996f6fa8",
+          "source_semantic_hash": "441a4e8b6e866fec3e9937c06f8aa0f40506135ad9070a868bedcd03bd26b737",
+          "target_raw_hash": "2005f828fea2a7b653dc2bd54fce61669494132eda24fc4f8165ae8aa9b01bfd",
           "status": "translated",
-          "blocks": [
-            [
-              0,
-              0
-            ],
-            [
-              1,
-              1
-            ],
-            [
-              2,
-              2
-            ],
-            [
-              3,
-              3
-            ],
-            [
-              4,
-              4
-            ]
-          ],
-          "manual_drift": false
+          "blocks": [],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "uv-tool-audit",
+          "source_level": 3,
+          "target_level": 3,
+          "target_key": "uv-tool-audit",
+          "source_semantic_hash": "98054702cab5a13ca22a50922c14abffd30929d80afcc9548ee96f47b9ed07b8",
+          "target_raw_hash": "2af4a4a7c919a65482d12e155cbdf918afb93a525a3cab00f2cccfc23856ec7c",
+          "status": "translated",
+          "blocks": [],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "uv-tool-uninstall",
@@ -18879,38 +18731,9 @@
           "target_level": 3,
           "target_key": "uv-tool-uninstall",
           "source_semantic_hash": "3cd26dce75471870e7238acb4ed666153a128504b12df5511489c05211f70b19",
-          "target_raw_hash": "043ce433761e2a6704ea748c9ee1a8ea4935c8d03fbca5315ada83478fd02d05",
+          "target_raw_hash": "e8b61a7890788b8811efb7d706651467b888aaf0dee18773abdb5652f77e2dc0",
           "status": "translated",
-          "blocks": [
-            [
-              0,
-              0
-            ],
-            [
-              1,
-              1
-            ],
-            [
-              2,
-              2
-            ],
-            [
-              3,
-              3
-            ],
-            [
-              4,
-              4
-            ],
-            [
-              5,
-              5
-            ],
-            [
-              6,
-              6
-            ]
-          ],
+          "blocks": [],
           "manual_drift": false
         },
         {
@@ -18919,27 +18742,27 @@
           "target_level": 3,
           "target_key": "uv-tool-update-shell",
           "source_semantic_hash": "b99bb33b3a2db7884c85f14ee47b11f99c52d01ff3ec4624097363b173f17500",
-          "target_raw_hash": "3c30e76a5f28af148fffb00e7b3a77e0bc1eb57cd27d3d46ccef286d838c1a9d",
+          "target_raw_hash": "adbe069ddf3e41dd9bdcc4e9669630a2cf7384f1a076082fe5eb8baffbaa4df9",
           "status": "translated",
           "blocks": [],
           "manual_drift": false
         },
         {
           "key": "uv-tool-dir",
-          "source_level": 3,
+          "source_semantic_hash": "12afb1fa0851a3e5e7ca70454fa96f85fdc53d19efb000479c7ae0925c344088",
+          "target_raw_hash": "16958d75320427b2f0192e4b1061e7c7d32278c52ff02f8ecd23c28cb1a9b23b",
+          "blocks": [],
           "target_level": 3,
           "target_key": "uv-tool-dir",
-          "source_semantic_hash": "12afb1fa0851a3e5e7ca70454fa96f85fdc53d19efb000479c7ae0925c344088",
-          "target_raw_hash": "2c97adbaf5c288b9ec216b51c36bddfefb4d5da8faead2f855ded82c45a0b1a9",
+          "source_level": 3,
           "status": "translated",
-          "blocks": [],
           "manual_drift": false
         }
       ]
     },
     "reference/cli/python.md": {
       "source": "reference/cli.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "cli",
       "sections": [
         {
@@ -18950,68 +18773,7 @@
           "source_semantic_hash": "47b387279869034f0efc5c28b6978679d34ab6b976d5fd01ff359dec2544f4bd",
           "target_raw_hash": "315b901d95e2c4a4cabf8906d91208294dfe342aec3472f3f419561bba1838cb",
           "status": "translated",
-          "blocks": [
-            [
-              0,
-              0
-            ],
-            [
-              1,
-              1
-            ],
-            [
-              2,
-              2
-            ],
-            [
-              3,
-              3
-            ],
-            [
-              4,
-              4
-            ],
-            [
-              5,
-              5
-            ],
-            [
-              6,
-              6
-            ],
-            [
-              7,
-              7
-            ],
-            [
-              8,
-              8
-            ],
-            [
-              9,
-              9
-            ],
-            [
-              10,
-              10
-            ],
-            [
-              11,
-              11
-            ],
-            [
-              12,
-              12
-            ],
-            [
-              13,
-              13
-            ],
-            [
-              14,
-              14
-            ]
-          ],
+          "blocks": [],
           "manual_drift": false
         },
         {
@@ -19022,56 +18784,7 @@
           "source_semantic_hash": "fd1a96cbfcceb08eb267018b3baca9bac3194daed1069621d43d9ef8cfe2333f",
           "target_raw_hash": "9105bdeb1b1c6050c3e497761054496b2861c993bbf3ae27dcbc0318ca770380",
           "status": "translated",
-          "blocks": [
-            [
-              0,
-              0
-            ],
-            [
-              1,
-              1
-            ],
-            [
-              2,
-              2
-            ],
-            [
-              3,
-              3
-            ],
-            [
-              4,
-              4
-            ],
-            [
-              5,
-              5
-            ],
-            [
-              6,
-              6
-            ],
-            [
-              7,
-              7
-            ],
-            [
-              8,
-              8
-            ],
-            [
-              9,
-              9
-            ],
-            [
-              10,
-              10
-            ],
-            [
-              11,
-              11
-            ]
-          ],
+          "blocks": [],
           "manual_drift": false
         },
         {
@@ -19079,71 +18792,24 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "uv-python-install",
-          "source_semantic_hash": "43a2845803cc23c0c356b0eae884dbdaf85e399bb611b32e1f8777ccf90bd901",
-          "target_raw_hash": "2a9459c68337af8563ad057e5a457b836c9051aca67f8dccada7e2da81978eca",
+          "source_semantic_hash": "b43ce41dcf368dc1bb63ce378d4a1108eb3b628f04223786727fbc6caf5ec2ed",
+          "target_raw_hash": "66ffd18b14eba96a3a1d0156ba73dc14862cedeedf8d0ac37c1a1cd1a969d651",
           "status": "translated",
-          "blocks": [
-            [
-              0,
-              0
-            ],
-            [
-              1,
-              1
-            ],
-            [
-              2,
-              2
-            ],
-            [
-              3,
-              3
-            ],
-            [
-              4,
-              4
-            ],
-            [
-              5,
-              5
-            ],
-            [
-              6,
-              6
-            ],
-            [
-              7,
-              7
-            ],
-            [
-              8,
-              8
-            ],
-            [
-              9,
-              9
-            ],
-            [
-              10,
-              10
-            ],
-            [
-              11,
-              11
-            ]
-          ],
-          "manual_drift": false
+          "blocks": [],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "uv-python-upgrade",
           "source_level": 3,
           "target_level": 3,
           "target_key": "uv-python-upgrade",
-          "source_semantic_hash": "9a6364c5734db45c91064fcfadffc440e6b533361f45379137950d969ed62fdc",
-          "target_raw_hash": "83d64788695e96462127fb33c0dad80640bb419d296d9ff4a59817dca093c3a6",
+          "source_semantic_hash": "1da3cff7d345f3fe3cc06d3891fbd8558fabd8a9083237f4e20a956d5ef0283c",
+          "target_raw_hash": "b8e46c39558d23a4f752fb104808f813e785b521007a187d2409eddeb7e88e51",
           "status": "translated",
           "blocks": [],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "uv-python-find",
@@ -19153,44 +18819,7 @@
           "source_semantic_hash": "79d1709c86ecb0fdbd3e056c0d6e3cfc8d7be233a5f7a5849ef16e169374c262",
           "target_raw_hash": "bf951f292cbdf47a6b818a60347500d2d4de85a9bd39ff79901aae2fd1ebc378",
           "status": "translated",
-          "blocks": [
-            [
-              0,
-              0
-            ],
-            [
-              1,
-              1
-            ],
-            [
-              2,
-              2
-            ],
-            [
-              3,
-              3
-            ],
-            [
-              4,
-              4
-            ],
-            [
-              5,
-              5
-            ],
-            [
-              6,
-              6
-            ],
-            [
-              7,
-              7
-            ],
-            [
-              8,
-              8
-            ]
-          ],
+          "blocks": [],
           "manual_drift": false
         },
         {
@@ -19199,50 +18828,9 @@
           "target_level": 3,
           "target_key": "uv-python-pin",
           "source_semantic_hash": "c8870e2af795e942479b3f667a5204201f0ffb87c44fde40062943a986b8f550",
-          "target_raw_hash": "32cfbe33357fb6d88d59263cb12de525d01d30f45f71bbd874ed780a95cb38db",
+          "target_raw_hash": "c7d67bb700403c96e866404fa654a12bfafc655f78b7916260f3ae9511de5724",
           "status": "translated",
-          "blocks": [
-            [
-              0,
-              0
-            ],
-            [
-              1,
-              1
-            ],
-            [
-              2,
-              2
-            ],
-            [
-              3,
-              3
-            ],
-            [
-              4,
-              4
-            ],
-            [
-              5,
-              5
-            ],
-            [
-              6,
-              6
-            ],
-            [
-              7,
-              7
-            ],
-            [
-              8,
-              8
-            ],
-            [
-              9,
-              9
-            ]
-          ],
+          "blocks": [],
           "manual_drift": false
         },
         {
@@ -19250,44 +18838,12 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "uv-python-dir",
-          "source_semantic_hash": "2ae4512f6f3789f5ec4f2d893e71ef88f85e4966b467ba8def43363f6c248e36",
-          "target_raw_hash": "09c97080411d6287e9ae6c52ba351f812d575efab9ce7345cdad7f2d46e67279",
+          "source_semantic_hash": "6fd8fd87c748714e7824e377c09a574b9a3a2c18cd105464fee023e7fbccbe9d",
+          "target_raw_hash": "f5bbd12f03b5856941484314c15205033573db7823e4175e5ec3bc6cb711e3ad",
           "status": "translated",
-          "blocks": [
-            [
-              0,
-              0
-            ],
-            [
-              1,
-              1
-            ],
-            [
-              2,
-              2
-            ],
-            [
-              3,
-              3
-            ],
-            [
-              4,
-              4
-            ],
-            [
-              5,
-              5
-            ],
-            [
-              6,
-              6
-            ],
-            [
-              7,
-              7
-            ]
-          ],
-          "manual_drift": false
+          "blocks": [],
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "uv-python-uninstall",
@@ -19297,36 +18853,7 @@
           "source_semantic_hash": "8867985c7ecb16701205c27c27802459829e11d431d2c314d241a0f62cc7eda7",
           "target_raw_hash": "346ae6f3472807817dffcf0e84afbd1b76fb5b1eacb0478ba5c5e9c0a70ed16c",
           "status": "translated",
-          "blocks": [
-            [
-              0,
-              0
-            ],
-            [
-              1,
-              1
-            ],
-            [
-              2,
-              2
-            ],
-            [
-              3,
-              3
-            ],
-            [
-              4,
-              4
-            ],
-            [
-              5,
-              5
-            ],
-            [
-              6,
-              6
-            ]
-          ],
+          "blocks": [],
           "manual_drift": false
         },
         {
@@ -19335,49 +18862,16 @@
           "target_level": 3,
           "target_key": "uv-python-update-shell",
           "source_semantic_hash": "0d1adecf7bef99f0eeed2548632663865ad70d7730a295e0a9e0ec8898d65562",
-          "target_raw_hash": "802b2c52d5fdddb49e9463054f378ce8bc90fad20965fb12d7ed79518335f7ae",
+          "target_raw_hash": "93805bee7f897fa549d12775d53f8c3e558439f6460d535ed0d0be8eda9afefe",
           "status": "translated",
-          "blocks": [
-            [
-              0,
-              0
-            ],
-            [
-              1,
-              1
-            ],
-            [
-              2,
-              2
-            ],
-            [
-              3,
-              3
-            ],
-            [
-              4,
-              4
-            ],
-            [
-              5,
-              5
-            ],
-            [
-              6,
-              6
-            ],
-            [
-              7,
-              7
-            ]
-          ],
+          "blocks": [],
           "manual_drift": false
         }
       ]
     },
     "reference/cli/pip.md": {
       "source": "reference/cli.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "cli",
       "sections": [
         {
@@ -19417,8 +18911,8 @@
           "source_level": 3,
           "target_level": 2,
           "target_key": "uv-pip-compile",
-          "source_semantic_hash": "ddccdc0cc291010c10814797fa8a7574a750e9b0ad3691e2bdd2e9e04a666c32",
-          "target_raw_hash": "18f0af486fdd0b8e1e18bef46b806553413379a3b3c13da7f5c3bfe32109565d",
+          "source_semantic_hash": "b983af18ce50a725d4e6d9ecf23589b26aff44e3f6cb01abd9d68c0526c71701",
+          "target_raw_hash": "a2e97bf160ea9a1c2dc5c6f1e5c00d7ab441def8a4f05b0ec6ed9bbf9c5d1cf0",
           "status": "translated",
           "blocks": [
             [
@@ -19450,15 +18944,16 @@
               6
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "uv-pip-sync",
           "source_level": 3,
           "target_level": 2,
           "target_key": "uv-pip-sync",
-          "source_semantic_hash": "a2b48a86de80831e49cea7d21fc043337dd822b196105a0da2a6928535e52e90",
-          "target_raw_hash": "e7ff0fcb2eebdfbd587910f70b59fc6139b45f0b787cb0e4dcd5eaf149fcbeb0",
+          "source_semantic_hash": "f97ced546248d67e80e6dba684556e26aafb143bbda74c16affcbf031ca46aab",
+          "target_raw_hash": "ffbef9092865074379a0d0c726278661804a51d5e5a1a60eb1542ff6728fbcb3",
           "status": "translated",
           "blocks": [
             [
@@ -19498,15 +18993,16 @@
               8
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "uv-pip-install",
           "source_level": 3,
           "target_level": 2,
           "target_key": "uv-pip-install",
-          "source_semantic_hash": "55902897e2fede09df59ac28a53735fce48ec987f416d71446d2eb53e7b504d8",
-          "target_raw_hash": "52c418267c156a33baee6d38cdda30bbe84dbb94126d2d205c1c62171181401e",
+          "source_semantic_hash": "1e5d054babf9a0fead0daf50bc6d068656320edfea7593eb9ebeae9c872f2402",
+          "target_raw_hash": "68c42b2ed057555123ec2a590cecd19189a9d5a290ca0fe457faf2bc3414ffb8",
           "status": "translated",
           "blocks": [
             [
@@ -19538,15 +19034,16 @@
               6
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "uv-pip-uninstall",
           "source_level": 3,
           "target_level": 2,
           "target_key": "uv-pip-uninstall",
-          "source_semantic_hash": "3b451dad5d768b1c5b702b97c00a695c7b59583d4c9e064ccefe7edeeb87a417",
-          "target_raw_hash": "1b36ba4cf34a98b5c555c60e75d1510260a2bd579013d0c7d10d8a6b9781cf58",
+          "source_semantic_hash": "4fe99cb24815078dcb8d50f9bec4c684faced5b6c844c2c8a64dae3aa74e7a74",
+          "target_raw_hash": "30762318536476d05ff4e3da73a8c891ce44b89c443959b7ecb5fbe0a912eb9d",
           "status": "translated",
           "blocks": [
             [
@@ -19578,15 +19075,16 @@
               6
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "uv-pip-freeze",
           "source_level": 3,
           "target_level": 2,
           "target_key": "uv-pip-freeze",
-          "source_semantic_hash": "e2bde9b2c403267a9397217bc54fea517b98cfdec417a0dd8f7c4678017af577",
-          "target_raw_hash": "3bac72d5b0a855010bf711d46181e7e2510f861bba33fe180dd0d013b00877a9",
+          "source_semantic_hash": "f5d5fa606e415dcc6e7efbb708dcc34e221994033ea366c64c12f5f3c76d479d",
+          "target_raw_hash": "70590c4a235b21ad92ad705b7152bc8a634f3c19690f97223ec2efb94fa9fc36",
           "status": "translated",
           "blocks": [
             [
@@ -19610,15 +19108,16 @@
               4
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "uv-pip-list",
           "source_level": 3,
           "target_level": 2,
           "target_key": "uv-pip-list",
-          "source_semantic_hash": "8498da04937790f67c6294a206a620696eff75b2bcff75e176ae508416840d1f",
-          "target_raw_hash": "76ea10a35448bb7a373b5095092fcc4c002767548b284e981564d2ac83213905",
+          "source_semantic_hash": "f8f963691e1a1417e927ae8ee70c32b212528573cec480d1e7b7137669d004ce",
+          "target_raw_hash": "84b4b487748a91aca9eb13849b2e9122fcdbe0a06646f74dfc86a3c72c428489",
           "status": "translated",
           "blocks": [
             [
@@ -19642,15 +19141,16 @@
               4
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "uv-pip-show",
           "source_level": 3,
           "target_level": 2,
           "target_key": "uv-pip-show",
-          "source_semantic_hash": "b9b7e019f33f0ca14e43c47ddefa35ad974321f991568dcaa39ce809eeb5f84e",
-          "target_raw_hash": "780487266a3427f34b1a133c79a398661c98a218a2f62e4044a2c6d1e8bfec91",
+          "source_semantic_hash": "b0e627c9033f19e8f47ce2f5d267b6c628f1aa9509d54b2883b998f03a303b4a",
+          "target_raw_hash": "cb2b93bd5598bac668dfb86096346cef62114557846f1df309bf527026d5a8bb",
           "status": "translated",
           "blocks": [
             [
@@ -19682,15 +19182,16 @@
               6
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "uv-pip-tree",
           "source_level": 3,
           "target_level": 2,
           "target_key": "uv-pip-tree",
-          "source_semantic_hash": "2a5dea7b03d755d83a98a8e4f867f449063e36225189f290fe4b65b6ce6db176",
-          "target_raw_hash": "a78abe06279479f1a245b13f15ea07b172af54ad728b09eeea35d2a3a379fcd3",
+          "source_semantic_hash": "57292945684352db65891179dc0e6c48d87ac929be87d275b2a7f3dcc417e0ec",
+          "target_raw_hash": "36eac79876cfefe5bc6a1a3f29a76e95c2bbd841bf52cfa47db97bddb6669ce4",
           "status": "translated",
           "blocks": [
             [
@@ -19714,15 +19215,16 @@
               4
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "uv-pip-check",
           "source_level": 3,
           "target_level": 2,
           "target_key": "uv-pip-check",
-          "source_semantic_hash": "5494b0d9657fb6d78a463976ef69bf5a2c66584cf77df323c111dc2d47377db9",
-          "target_raw_hash": "da76e8f121cc89495ff1e45832f2b779f7b36e72f9a92561d0ba5e410cb494e0",
+          "source_semantic_hash": "343e15502b3775167225a985806e767b14647ab2b0776ca239047a6c219d6947",
+          "target_raw_hash": "0560531f8db05d5fd021e0748b52873c237f36b7293c94718584a609bc649c8e",
           "status": "translated",
           "blocks": [
             [
@@ -19746,7 +19248,8 @@
               4
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
