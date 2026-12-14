@@ -59,6 +59,30 @@ def test_link_rewriting_and_inline_code():
     assert 'href="auth.md"' in rewrite_links(index, "reference/cli/index.md", context)
 
 
+def test_align_plan_uses_state_target_key():
+    config = _config()
+    source_doc = parse_document(
+        "# A\n\nIntro.\n\n## B\n\nB body.\n\n## New\n\nNew body.\n\n## C\n\nC body.\n"
+    )
+    plan = plans_for_source("a.md", source_doc, config)[0]
+    target_doc = parse_document(
+        "# 甲\n\n中文甲。\n\n## 乙\n\n中文乙。\n\n## 丙\n\n中文丙。\n"
+    )
+    state_entries = [
+        {"key": "a", "target_key": "甲"},
+        {"key": "b", "target_key": "乙"},
+        {"key": "c", "target_key": "丙"},
+    ]
+    pairs = align_plan(plan, target_doc, state_entries)
+    mapping = {
+        pair.source.key: pair.target.key if pair.target else None for pair in pairs
+    }
+    assert mapping["a"] == "甲"
+    assert mapping["b"] == "乙"
+    assert mapping["c"] == "丙"
+    assert mapping["new"] is None
+
+
 def test_align_plan_uses_target_levels():
     doc = parse_document((ROOT / "source/reference/cli.md").read_text(encoding="utf-8"))
     plan = next(

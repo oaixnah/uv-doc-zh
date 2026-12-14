@@ -30,7 +30,7 @@ uv 的缓存语义根据依赖项的性质而有所不同：
 
 默认情况下，uv _仅_在目录根目录中的 `pyproject.toml`、`setup.py` 或 `setup.cfg` 文件发生更改，或者 `src` 目录被添加或移除时，才会重新构建和重新安装本地目录依赖项（例如，可编辑安装（editables））。这是一种启发式方法，在某些情况下可能导致重新安装的次数少于预期。
 
-要将附加信息纳入给定包的缓存键（cache key）中，你可以在 [`tool.uv.cache-keys`](https://docs.astral.sh/uv/reference/settings/#cache-keys) 下添加缓存键条目，该设置涵盖了文件路径和 Git 提交哈希。设置 [`tool.uv.cache-keys`](https://docs.astral.sh/uv/reference/settings/#cache-keys) 将替换默认值，因此任何必要的文件（如 `pyproject.toml`）仍应包含在用户定义的缓存键中。
+要将附加信息纳入给定包的缓存键（cache key）中，你可以在 [`tool.uv.cache-keys`](../reference/settings/configuration.md#cache-keys) 下添加缓存键条目，该设置涵盖了文件路径和 Git 提交哈希。设置 [`tool.uv.cache-keys`](../reference/settings/configuration.md#cache-keys) 将替换默认值，因此任何必要的文件（如 `pyproject.toml`）仍应包含在用户定义的缓存键中。
 
 例如，如果一个项目在 `pyproject.toml` 中指定了依赖项，但使用 [`setuptools-scm`](https://pypi.org/project/setuptools-scm/) 来管理其版本，因此应在提交哈希或依赖项发生更改时重新构建，你可以在项目的 `pyproject.toml` 中添加以下内容：
 
@@ -62,7 +62,7 @@ cache-keys = [{ file = "**/*.toml" }]
 
 !!! note
 
-    使用 glob 模式可能会带来性能开销，因为 uv 可能需要遍历文件系统来确定是否有任何文件发生了更改。而这又可能需要遍历大型或深度嵌套的目录。
+    glob 模式可能会带来较高开销，因为 uv 可能需要遍历大型或深度嵌套的目录，以确定是否有任何文件发生了更改。
 
 同样，如果项目依赖于某个环境变量，你可以在项目的 `pyproject.toml` 中添加以下内容，以便在环境变量更改时使缓存失效：
 
@@ -90,18 +90,26 @@ reinstall-package = ["my-package"]
 这将强制 uv 在每次运行时重新构建和重新安装 `my-package`，无论该包的 `pyproject.toml`、`setup.py` 或 `setup.cfg` 文件是否发生了更改。
 
 ## 缓存安全性 {#cache-safety}
+同时运行多个 uv 命令是安全的，即使它们针对同一个虚拟环境也是如此。uv 的缓存支持多个并发的读取者和写入者。uv 在安装时会对目标虚拟环境应用基于文件的锁，以避免跨进程的并发修改。
 
-同时运行多个 uv 命令是安全的，即使它们针对同一个虚拟环境也是如此。uv 的缓存被设计为线程安全的（thread-safe）且仅追加（append-only）的，因此对多个并发的读取者和写入者具有鲁棒性。uv 在安装时会对目标虚拟环境应用基于文件的锁，以避免跨进程的并发修改。
+被中断或相互重叠的 HTTP 缓存刷新可能会使单个缓存条目失效。uv 会检测不完整的策略更新，并重新下载响应，而不是使用无效的条目。在 `--offline` 模式下，受影响的条目将一直不可用，直到能够在线刷新为止。
 
 请注意，直接修改缓存（例如，删除文件或目录）_永远_是不安全的。
 
 ## 清除缓存 {#clearing-the-cache}
-
 uv 提供了几种不同的机制来从缓存中移除条目：
 
-- `uv cache clean` 从缓存目录中移除_所有_缓存条目，将其完全清空。
+- `uv cache clean` 从缓存目录中移除_所有_缓存条目，将其完全清空。目录及其锁文件会保留，以便其他 uv 进程能够安全地共享缓存。
 - `uv cache clean ruff` 移除 `ruff` 包的所有缓存条目，适用于使单个或有限数量包的缓存失效。
-- `uv cache prune` 移除所有_未使用_的缓存条目。例如，缓存目录可能包含在之前 uv 版本中创建的、不再需要且可以安全移除的条目。`uv cache prune` 可以定期运行，以保持缓存目录的整洁。
+- `uv cache prune` 移除所有_未使用_的缓存条目以及所有集中式项目环境。例如，缓存目录可能包含在之前 uv 版本中创建的、不再需要且可以安全移除的条目。集中式项目环境会在需要时重新创建。`uv cache prune` 可以定期运行，以保持缓存目录的整洁。
+
+默认情况下，缓存清理会估算回收的磁盘空间。启用 `cache-physical-space` [预览功能](./preview.md)可获得更准确的估算，该估算会考虑硬链接和写时复制克隆：
+
+```console
+$ uv cache clean --preview-features cache-physical-space
+```
+
+如果无法测量某个条目分配的大小（例如 Btrfs 上的压缩 extent），uv 会基于其余条目报告回收空间的下界。该预览功能目前支持 macOS 和 Linux；其他平台仍会报告较为粗略的回收空间估算。
 
 uv 会在其他 uv 命令运行时阻止缓存修改操作。默认情况下，这些 `uv cache` 命令有 5 分钟的超时等待时间，等待其他 uv 进程终止以避免死锁。此超时时间可以通过 [`UV_LOCK_TIMEOUT`](../reference/environment.md#uv_lock_timeout) 进行更改。在已知没有其他 uv 进程正在读取或写入缓存的情况下，可以使用 `--force` 忽略锁。
 
@@ -129,7 +137,7 @@ uv 按以下顺序确定缓存目录：
 
     在大多数情况下，应使用 `--refresh` 而不是 `--no-cache`——因为它会为后续操作更新缓存，但不会从缓存中读取。
 
-为了性能，缓存目录应位于与 uv 所操作的 Python 环境相同的文件系统上。否则，uv 将无法将文件从缓存链接（link）到环境中，而需要回退到缓慢的复制操作。
+为获得最佳性能，请将缓存目录放在与 uv 所操作的 Python 环境相同的文件系统上。否则，uv 无法将文件从缓存链接（link）到环境中，而必须回退到较慢的复制操作。
 
 ## 缓存版本管理 {#cache-versioning}
 

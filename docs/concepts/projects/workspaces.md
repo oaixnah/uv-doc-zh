@@ -42,7 +42,7 @@ exclude = ["packages/seeds"]
 
 每个工作区都需要一个根目录，该根目录_也_是工作区成员。在上面的示例中，`albatross` 是工作区根目录，工作区成员包括 `packages` 目录下的所有项目，但 `seeds` 除外。
 
-默认情况下，`uv run` 和 `uv sync` 对工作区根目录进行操作。例如，在上面的示例中，`uv run` 和 `uv run --package albatross` 是等价的，而 `uv run --package bird-feeder` 则会在 `bird-feeder` 包中运行命令。
+默认情况下，`uv run` 和 `uv sync` 对工作空间根目录进行操作。在上面的示例中，`uv run` 和 `uv run --package albatross` 是等价的，而 `uv run --package bird-feeder` 则会在 `bird-feeder` 包中运行命令。
 
 ## 工作区源
 
@@ -62,11 +62,11 @@ bird-feeder = { workspace = true }
 members = ["packages/*"]
 
 [build-system]
-requires = ["uv_build>=0.11.23,<0.12"]
+requires = ["uv_build>=0.13.15,<0.14"]
 build-backend = "uv_build"
 ```
 
-在此示例中，`albatross` 项目依赖于 `bird-feeder` 项目，后者是工作区的一个成员。`tool.uv.sources` 表中的 `workspace = true` 键值对表示 `bird-feeder` 依赖应由工作区提供，而不是从 PyPI 或其他注册源获取。
+在此示例中，`albatross` 项目依赖于 `bird-feeder` 项目，后者是工作区的一个成员。`tool.uv.sources` 表中的 `workspace = true` 键值对表示 `bird-feeder` 依赖应由工作区提供，而不是从 PyPI 或其他注册源获取。`workspace` 字段也可以设置为一个路径字符串，以便从另一个工作空间解析依赖项。该路径相对于声明该源的项目（对于工作空间级别的源，则相对于工作空间根目录）解析，并且必须指向外部工作空间的根目录。uv 会选择与依赖项名称匹配的成员。
 
 !!! note
 
@@ -89,7 +89,7 @@ tqdm = { git = "https://github.com/tqdm/tqdm" }
 members = ["packages/*"]
 
 [build-system]
-requires = ["uv_build>=0.11.23,<0.12"]
+requires = ["uv_build>=0.13.15,<0.14"]
 build-backend = "uv_build"
 ```
 
@@ -125,7 +125,7 @@ albatross
 ├── uv.lock
 └── src
     └── albatross
-        └── main.py
+        └── __init__.py
 ```
 
 由于 `seeds` 在 `pyproject.toml` 中被排除了，该工作区共有两个成员：`albatross`（根目录）和 `bird-feeder`。
@@ -154,7 +154,7 @@ dependencies = ["bird-feeder", "tqdm>=4,<5"]
 bird-feeder = { path = "packages/bird-feeder" }
 
 [build-system]
-requires = ["uv_build>=0.11.23,<0.12"]
+requires = ["uv_build>=0.13.15,<0.14"]
 build-backend = "uv_build"
 ```
 

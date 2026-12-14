@@ -43,16 +43,15 @@ uv 将确保 Python 3.11.6 可用——必要时会下载并安装——然后�
 - `<executable-name>`（例如 `mypython3`）
 - `<install-dir>`（例如 `/some/environment/`）
 
-默认情况下，如果在系统上找不到 Python 版本，uv 将自动下载。可以通过
-[`python-downloads` 选项禁用此行为](#disabling-automatic-python-downloads)。
+使用 [`UV_PYTHON_ARCH`](../reference/environment.md#uv_python_arch) 可独立于 Python 版本选择架构。例如，设置 `UV_PYTHON_ARCH=x86_64` 会让 `uv sync` 使用 `x86_64` 解释器，同时遵循项目的 Python 版本请求。包含架构或指定解释器可执行文件的请求优先。
 
 ### Python 版本文件 {#python-version-files}
 
 `.python-version` 文件可用于创建默认的 Python 版本请求。uv 会在工作目录及其每个父目录中搜索 `.python-version` 文件。如果找不到，uv 将检查用户级配置目录。可以使用上述任何请求格式，但建议使用版本号以保持与其他工具的互操作性。
 
-可以使用 [`uv python pin`](../reference/cli/python.md/#uv-python-pin) 命令在当前目录中创建 `.python-version` 文件。
+可以使用 [`uv python pin`](../reference/cli/python.md#uv-python-pin) 命令在当前目录中创建 `.python-version` 文件。
 
-可以使用 [`uv python pin --global`](../reference/cli/python.md/#uv-python-pin) 命令在用户配置目录中创建全局 `.python-version` 文件。
+可以使用 [`uv python pin --global`](../reference/cli/python.md#uv-python-pin) 命令在用户配置目录中创建全局 `.python-version` 文件。
 
 可以通过 `--no-config` 禁用 `.python-version` 文件的发现。
 
@@ -277,7 +276,7 @@ uv 支持在 CPython 3.13+ 中发现和安装[无 GIL](https://docs.python.org/3
 
 对于 Python 3.14+，uv 允许在无需显式指定的情况下使用无 GIL 的 Python 3.14+ 解释器。GIL 启用的 Python 构建版本仍会被优先选择，例如在执行 `uv python install 3.14` 安装时。但是，如果无 GIL 解释器在 `PATH` 上的位置先于 GIL 启用的构建版本，则会被使用。
 
-如果系统上同时有无 GIL 和 GIL 启用的 Python 版本可用，并且希望在项目中要求使用 GIL 启用的变体，可以使用 `+gil` 变体说明符。
+如果系统上同时有无 GIL 和 GIL 启用的 Python 版本可用，可以使用 `+gil` 变体说明符，以在项目中要求使用 GIL 启用的变体。
 
 ## Debug 调试 Python 变体 {#debug-python-variants}
 
@@ -355,7 +354,7 @@ uv 支持 CPython、PyPy、Pyodide 和 GraalPy 等 Python 实现。如果 Python
 
 ## 托管 Python 发行版 {#managed-python-distributions}
 
-uv 支持下载并安装 CPython、PyPy 和 Pyodide 发行版。
+uv 支持下载并安装 CPython、PyPy、GraalPy 和 Pyodide 发行版。
 
 ### CPython 发行版 {#cpython-distributions}
 
@@ -389,6 +388,10 @@ Pyodide 是 CPython 面向 WebAssembly / Emscripten 平台的移植版本。
 macOS 和 Windows 都支持通过透明模拟在 aarch64 上运行 x86_64 二进制文件。这被称为 [Rosetta 2](https://support.apple.com/en-gb/102527) 或
 [Windows on ARM (WoA) 模拟](https://learn.microsoft.com/en-us/windows/arm/apps-on-arm-x86-emulation)。
 可以在 aarch64 上使用 x86_64 版本的 uv，也可以在 aarch64 上使用 x86_64 的 Python 解释器。两种架构的 uv 二进制文件都可以使用任一种架构的 Python 解释器，但 Python 解释器需要其架构对应的包，即全部为 x86_64 或全部为 aarch64。
+
+要强制使用模拟的 `x86_64` Python，请将
+[`UV_PYTHON_ARCH`](../reference/environment.md#uv_python_arch) 设为 `x86_64`，或
+[显式请求指定架构](#requesting-a-version)，例如 `cpython-3.14-windows-x86_64`。
 
 ## Windows 注册表注册 {#registration-in-the-windows-registry}
 

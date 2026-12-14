@@ -295,9 +295,9 @@ def check_links(
     target: Section,
 ) -> None:
     def usable(link: str) -> bool:
-        if link.startswith(("http://", "https://", "mailto:", "#")):
+        if link.startswith(("<", "http://", "https://", "mailto:", "#")):
             return False
-        if "::" in link or link.startswith(("Self:", "crate:")):
+        if "://" in link or "::" in link or link.startswith(("Self:", "crate:")):
             return False
         if any(part in link for part in SOURCE_ONLY_LINK_PARTS):
             return False
@@ -422,11 +422,16 @@ def check_front_matter(
         ctx.error("front-matter-description", path, "description 不是字符串")
 
 
-def check_plan(ctx: CheckContext, plan: PagePlan, target_text: str) -> None:
+def check_plan(
+    ctx: CheckContext,
+    plan: PagePlan,
+    target_text: str,
+    state_entries: list[dict] | None = None,
+) -> None:
     target_rel = plan.target_rel
     path = posixpath.join(ctx.docs_dir.as_posix(), target_rel)
     target_doc = parse_document(target_text)
-    pairs = align_plan(plan, target_doc)
+    pairs = align_plan(plan, target_doc, state_entries)
     ctx.checked_pages += 1
 
     missing = [pair.source.key for pair in pairs if pair.target is None]
@@ -472,6 +477,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--source-dir", default="source")
     parser.add_argument("--docs-dir", default="docs")
     parser.add_argument("--allowlist", default="translation-allowlist.yml")
+    parser.add_argument("--state", default=".translate/state.json")
     parser.add_argument("--changed-from", default=None, help="只检查该 git ref 以来变化的页面")
     parser.add_argument("--build", action="store_true", help="额外执行 mkdocs build --strict")
     parser.add_argument("--strict-links", action="store_true", help="链接集合不一致视为 error")
@@ -489,6 +495,11 @@ def main(argv: list[str] | None = None) -> int:
     cli_doc = parse_document((source_dir / "reference/cli.md").read_text(encoding="utf-8")) if (source_dir / "reference/cli.md").exists() else None
     settings_doc = parse_document((source_dir / "reference/settings.md").read_text(encoding="utf-8")) if (source_dir / "reference/settings.md").exists() else None
     link_context = build_link_context(cli_doc, settings_doc, config)
+
+    translate_state = {}
+    state_path = Path(args.state)
+    if state_path.exists():
+        translate_state = json.loads(state_path.read_text(encoding="utf-8"))
 
     ctx = CheckContext(
         root=Path.cwd(),
@@ -512,7 +523,17 @@ def main(argv: list[str] | None = None) -> int:
             if not target_path.exists():
                 ctx.error("page-missing", posixpath.join(docs_dir.as_posix(), plan.target_rel), "译文页不存在")
                 continue
-            check_plan(ctx, plan, target_path.read_text(encoding="utf-8"))
+            state_entries = (
+                translate_state.get("pages", {})
+                .get(plan.target_rel, {})
+                .get("sections")
+            )
+            check_plan(
+                ctx,
+                plan,
+                target_path.read_text(encoding="utf-8"),
+                state_entries,
+            )
 
     if args.build:
         env = os.environ.copy()
