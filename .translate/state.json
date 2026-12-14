@@ -2,7 +2,7 @@
   "schema_version": 1,
   "prompt_version": 1,
   "glossary_version": 1,
-  "updated_at": "2026-12-14T05:52:13.898233+00:00",
+  "updated_at": "2026-12-14T05:56:23.436719+00:00",
   "pages": {
     "concepts/authentication/certificates.md": {
       "source": "concepts/authentication/certificates.md",
@@ -19289,7 +19289,7 @@
         },
         {
           "key": "uv-astral-mirror-url",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-astral-mirror-url",
           "source_semantic_hash": "c5c31c2f6fd71da4bc13499057e4d6ed64a945e505ba97fcdcd837e00259ea15",
@@ -19321,7 +19321,7 @@
         },
         {
           "key": "uv-azure-endpoint-url",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-azure-endpoint-url",
           "source_semantic_hash": "a285b12a497a13ac62f0744a40122b0f491d5e2f5457da1f77d117ce792cf9d3",
@@ -19341,7 +19341,7 @@
         },
         {
           "key": "uv-break-system-packages",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-break-system-packages",
           "source_semantic_hash": "4008d90d7884d8118394641a8d69dd4ba6cc4b7a7318365cb653cbc0de274807",
@@ -19365,7 +19365,7 @@
         },
         {
           "key": "uv-build-constraint",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-build-constraint",
           "source_semantic_hash": "29f04b9c5569f6b3282deefee51f65402d65bc767381fb532b638401c17d583c",
@@ -19385,7 +19385,7 @@
         },
         {
           "key": "uv-cache-dir",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-cache-dir",
           "source_semantic_hash": "af2dcea725be3984dfbf2e075c4b30afbf62e9b6df9994006ce6560dc83e0dc5",
@@ -19405,7 +19405,7 @@
         },
         {
           "key": "uv-compile-bytecode",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-compile-bytecode",
           "source_semantic_hash": "e5f82df65b4f978dffb970a8df12b871238cd477cfec1423ce1b40194253a417",
@@ -19425,7 +19425,7 @@
         },
         {
           "key": "uv-compile-bytecode-timeout",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-compile-bytecode-timeout",
           "source_semantic_hash": "29d8dfb1c993900759f0d9bf5d28b19d7ed270c9415e9dd218102d6059fbb461",
@@ -19445,7 +19445,7 @@
         },
         {
           "key": "uv-concurrent-builds",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-concurrent-builds",
           "source_semantic_hash": "e67887ac577327e40d059e4bb28626c2abfaf27d53a002f0f851a3adab98e3e1",
@@ -19465,7 +19465,7 @@
         },
         {
           "key": "uv-concurrent-downloads",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-concurrent-downloads",
           "source_semantic_hash": "8e56bfefb078df26dd5511c757f761d8684a310fda8903a6e1f8dd8923fc56f0",
@@ -19485,7 +19485,7 @@
         },
         {
           "key": "uv-concurrent-installs",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-concurrent-installs",
           "source_semantic_hash": "0afe5eed65cc9227456ffc868f997621b4fe82130c59d24a805fbe7b813854f0",
@@ -19505,7 +19505,7 @@
         },
         {
           "key": "uv-config-file",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-config-file",
           "source_semantic_hash": "94000f1fe2e176464e4c888cc444cfbac68fd8df6d2fe593acd4d23bc37f29c8",
@@ -19525,7 +19525,7 @@
         },
         {
           "key": "uv-constraint",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-constraint",
           "source_semantic_hash": "b8b3c627f0b77a16d66d692ad10283a1c75d4d0ac8028424872ce3c62819ecee",
@@ -19545,7 +19545,7 @@
         },
         {
           "key": "uv-credentials-dir",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-credentials-dir",
           "source_semantic_hash": "812d74f9aaf29b83af5ef2682bfaa09a730865ba50b807eaabb811fea6b3b9b2",
@@ -19565,7 +19565,7 @@
         },
         {
           "key": "uv-custom-compile-command",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-custom-compile-command",
           "source_semantic_hash": "c23d9a5eef39706cc05c5c89e81c494c7a6dd44c2265aa5487fa57fdb6618f6e",
@@ -19589,7 +19589,7 @@
         },
         {
           "key": "uv-default-index",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-default-index",
           "source_semantic_hash": "823c2bbaafb04d4adc7dbdd6e8d7e2c51b5e445a45fba15a515d20a99ea3a1bb",
@@ -19609,7 +19609,7 @@
         },
         {
           "key": "uv-dev",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-dev",
           "source_semantic_hash": "6eda4c4aec6c2026d7f2c8c2cf7f641de24c623624b2384e6f91ef3e6392382b",
@@ -19629,7 +19629,7 @@
         },
         {
           "key": "uv-download-url",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-download-url",
           "source_semantic_hash": "c68696f3ceeca16ca45ec5551dc3b7a3cff1764f568d4dc00b5b4652e89f03a7",
@@ -19649,7 +19649,7 @@
         },
         {
           "key": "uv-env-file",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-env-file",
           "source_semantic_hash": "82856422694f2ac2693237c5c899a6f2c6553a1f17905f4fffec7756e7372e5f",
@@ -19669,7 +19669,7 @@
         },
         {
           "key": "uv-exclude",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-exclude",
           "source_semantic_hash": "960c44805384984c8aa349ef34d4efd86e8c4494a8248773b96a91695da730d7",
@@ -19689,7 +19689,7 @@
         },
         {
           "key": "uv-exclude-newer",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-exclude-newer",
           "source_semantic_hash": "f2111afed69ed792e11a91376258edfe0e8c8a3e40474bd8409a43bfc8349ec9",
@@ -19709,7 +19709,7 @@
         },
         {
           "key": "uv-extra-index-url",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-extra-index-url",
           "source_semantic_hash": "e4ab9fcb277fcd35897a59b2f1eafe42b45af01b77076d3076bf604952145117",
@@ -19729,7 +19729,7 @@
         },
         {
           "key": "uv-find-links",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-find-links",
           "source_semantic_hash": "826c25f1c09b0758b988279fa3007cf7bcbaebfba71b0b22aa3ef508758f4e10",
@@ -19749,7 +19749,7 @@
         },
         {
           "key": "uv-fork-strategy",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-fork-strategy",
           "source_semantic_hash": "d0d2f58a88b04847e7ce69897654224e23bd9292701cf92fc9c03735301d4a38",
@@ -19769,7 +19769,7 @@
         },
         {
           "key": "uv-frozen",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-frozen",
           "source_semantic_hash": "771faf57143931cc935d90345d04ea5261899c7af8e6dfdfa127b66a908f648d",
@@ -19789,7 +19789,7 @@
         },
         {
           "key": "uv-gcs-endpoint-url",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-gcs-endpoint-url",
           "source_semantic_hash": "9c957e75d0c0e13303bd8b703656171785eb0a2e0cd947d27fb1d4c68d40955c",
@@ -19809,7 +19809,7 @@
         },
         {
           "key": "uv-github-token",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-github-token",
           "source_semantic_hash": "0d2cc81a3df77e1fe847ff0d5305df631e5dce5c6bc861799cf714688de299e9",
@@ -19829,7 +19829,7 @@
         },
         {
           "key": "uv-git-lfs",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-git-lfs",
           "source_semantic_hash": "db7513945e46dc1e2ba3f7bba51b10669369ef734ec3cec9d5f9f169499d1f95",
@@ -19849,7 +19849,7 @@
         },
         {
           "key": "uv-hide-build-output",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-hide-build-output",
           "source_semantic_hash": "2229b3d72c81fb1dad2b9881d32e9cc9547bf9d2c67189888dd1d11d10946fd2",
@@ -19869,7 +19869,7 @@
         },
         {
           "key": "uv-http-connect-timeout",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-http-connect-timeout",
           "source_semantic_hash": "81ed73095ff1f9879bbb7a08ca8c8b4c944356c588167888438e361ee9a380ce",
@@ -19893,7 +19893,7 @@
         },
         {
           "key": "uv-http-retries",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-http-retries",
           "source_semantic_hash": "b905206bc97037a782a8710529459160f8d98c7cf579e9da5898596b91a62be2",
@@ -19913,7 +19913,7 @@
         },
         {
           "key": "uv-http-timeout",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-http-timeout",
           "source_semantic_hash": "f60c18c70e4c01232edc524189b6b756c30f8e3e9cf4429301ded773dd5c1564",
@@ -19933,7 +19933,7 @@
         },
         {
           "key": "uv-index",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-index",
           "source_semantic_hash": "a7a324950aa3c038a7e9917a4f03edb4a2d3a0d23ef165891e132518359254f0",
@@ -19953,7 +19953,7 @@
         },
         {
           "key": "uv-index-strategy",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-index-strategy",
           "source_semantic_hash": "d98254b09a94127aee78a7c10cc193310acae212bedac6dba7da83ee60cf23c6",
@@ -19977,7 +19977,7 @@
         },
         {
           "key": "uv-index-url",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-index-url",
           "source_semantic_hash": "40b0eef65d5eb563f514671262d781a119542a33c280c620556a8af57882446b",
@@ -19997,7 +19997,7 @@
         },
         {
           "key": "uv-index-name-password",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-index-name-password",
           "source_semantic_hash": "324647f5a303c31c18e4ecd0d1c98eea8e27895716ea879635ae652a79657196",
@@ -20021,7 +20021,7 @@
         },
         {
           "key": "uv-index-name-username",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-index-name-username",
           "source_semantic_hash": "fa0290ec5f9a991064977a18056dec3b13904fab5d988569c4d0ffb2e1616a00",
@@ -20045,7 +20045,7 @@
         },
         {
           "key": "uv-init-bare",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-init-bare",
           "source_semantic_hash": "2a1a179a904c13e35f7ef6b9a5a17f2d8e2c275b49797a650734a9ff65e8b5a9",
@@ -20065,7 +20065,7 @@
         },
         {
           "key": "uv-init-build-backend",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-init-build-backend",
           "source_semantic_hash": "a0136d98727c7a21f139e93a7af472a3885fc5b2bbdd1c8066607481cbced7dc",
@@ -20085,7 +20085,7 @@
         },
         {
           "key": "uv-insecure-host",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-insecure-host",
           "source_semantic_hash": "e53183d23b5f96db9038ab10fd33ca14af8a07aa9ae75864cf81339b56864174",
@@ -20105,7 +20105,7 @@
         },
         {
           "key": "uv-insecure-no-zip-validation",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-insecure-no-zip-validation",
           "source_semantic_hash": "65fdfabcbac0aa4de04d2ad6c4a20a7ab96a7e1817ff1084d942a9e9c22b7672",
@@ -20129,7 +20129,7 @@
         },
         {
           "key": "uv-installer-ghe-base-url",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-installer-ghe-base-url",
           "source_semantic_hash": "9b152b9b88218b56c326f613dcf420c4a753f3a843cd04c5d71c1b4f493d61f2",
@@ -20153,7 +20153,7 @@
         },
         {
           "key": "uv-installer-github-base-url",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-installer-github-base-url",
           "source_semantic_hash": "5b3350ab51fdc5ce97fc8c9a37f16a720735c7ead6359ae0e4215377253cb090",
@@ -20177,7 +20177,7 @@
         },
         {
           "key": "uv-install-dir",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-install-dir",
           "source_semantic_hash": "5da966bd0b7fc9b652ff1efd81edd85ee088a756dbc7602ce9de9df23496df5d",
@@ -20197,7 +20197,7 @@
         },
         {
           "key": "uv-isolated",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-isolated",
           "source_semantic_hash": "4105c4aa9c856ebde9c07f01ae7a59c2411b2e0fa6a05374d2722fc60fa0e618",
@@ -20217,7 +20217,7 @@
         },
         {
           "key": "uv-keyring-provider",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-keyring-provider",
           "source_semantic_hash": "824f4fc38382d00c840c5b496d3dacedccd6f1fc2d22fccb3ddb2498debdab98",
@@ -20237,7 +20237,7 @@
         },
         {
           "key": "uv-libc",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-libc",
           "source_semantic_hash": "c3bfa26881e47b04c17d7dced929549a737f93c4ed90031a0010c54ef42ca5a7",
@@ -20257,7 +20257,7 @@
         },
         {
           "key": "uv-link-mode",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-link-mode",
           "source_semantic_hash": "fea956bb6a3f4c058b8c581b023c8598ac83ea689bc48f94520127fb3a2070d7",
@@ -20277,7 +20277,7 @@
         },
         {
           "key": "uv-locked",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-locked",
           "source_semantic_hash": "ea1caecad076eb0cabcab2c5aa37c0bd67cbb1f60da3aabb45d774d98af5f65b",
@@ -20297,7 +20297,7 @@
         },
         {
           "key": "uv-lock-timeout",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-lock-timeout",
           "source_semantic_hash": "78033661f6a32b32b0bab1b578b7248a8ab18dccfafb72e8d519c5aa43c04bfb",
@@ -20321,7 +20321,7 @@
         },
         {
           "key": "uv-log-context",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-log-context",
           "source_semantic_hash": "846f8b2b661cf6e9f5018b89ae89b14bc057ec19cd04ed5840ccde836c7e2749",
@@ -20345,7 +20345,7 @@
         },
         {
           "key": "uv-malware-check",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-malware-check",
           "source_semantic_hash": "7e38ab5d391115b8c165577b0520557ea401353be31499f1235591dd4be2e1c7",
@@ -20369,7 +20369,7 @@
         },
         {
           "key": "uv-malware-check-url",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-malware-check-url",
           "source_semantic_hash": "25c5d8a2df6e6b34ae4743238af3d0efb2389774ba848e7bc9aa9c7dea399e65",
@@ -20393,7 +20393,7 @@
         },
         {
           "key": "uv-managed-python",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-managed-python",
           "source_semantic_hash": "ce19e64c510093730161d101cd9643b872242e292270b79ef5003776d9ad3e24",
@@ -20413,7 +20413,7 @@
         },
         {
           "key": "uv-native-tls",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-native-tls",
           "source_semantic_hash": "2d5efc6cb254205f9a95e4bda7f926a0aa00fe6139eb11208d1951f3dc897758",
@@ -20433,7 +20433,7 @@
         },
         {
           "key": "uv-no-binary",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-no-binary",
           "source_semantic_hash": "5beb023937142a8f3f1d2e9f4e0b3923c2fe66c6e7ad5162fca9996ab60e7e06",
@@ -20453,7 +20453,7 @@
         },
         {
           "key": "uv-no-binary-package",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-no-binary-package",
           "source_semantic_hash": "5a30f7d6170ab918ce6765f2f74fe89040bf6377b2bb6cd166e8eba0be222238",
@@ -20473,7 +20473,7 @@
         },
         {
           "key": "uv-no-build",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-no-build",
           "source_semantic_hash": "36ed760a58fb9f2e7519961d301fb01908b518a50b06bd27b418d75ba4bb575f",
@@ -20493,7 +20493,7 @@
         },
         {
           "key": "uv-no-build-isolation",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-no-build-isolation",
           "source_semantic_hash": "0a96269cd272e0d8ef6d1b0c747bf9bb24e20385da1d7b9ca70b10a543a34a89",
@@ -20513,7 +20513,7 @@
         },
         {
           "key": "uv-no-build-package",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-no-build-package",
           "source_semantic_hash": "8fb62a2444526b1ee7556bf88a3dc7489b957431a359d3071f01ee3a036d1345",
@@ -20533,7 +20533,7 @@
         },
         {
           "key": "uv-no-cache",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-no-cache",
           "source_semantic_hash": "aa08a1c5a0301d1b639f9f9800a11eb3f3bd09fa544c4dfa7384eded5330fdc7",
@@ -20553,7 +20553,7 @@
         },
         {
           "key": "uv-no-config",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-no-config",
           "source_semantic_hash": "5d163c75d6dcfd0b7f3e17541eaeadd16617f49ce42fc99aafe290930b7314e2",
@@ -20573,7 +20573,7 @@
         },
         {
           "key": "uv-no-default-groups",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-no-default-groups",
           "source_semantic_hash": "af59ca0a1563b417f149ceebbe7dbaebf848a111b09a427fad7f7a208d3c1355",
@@ -20593,7 +20593,7 @@
         },
         {
           "key": "uv-no-dev",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-no-dev",
           "source_semantic_hash": "9c8de13f406a968731b0b75ee925593568c75b242b273eacc28319d83493152c",
@@ -20613,7 +20613,7 @@
         },
         {
           "key": "uv-no-editable",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-no-editable",
           "source_semantic_hash": "00a4b3daf695697680ad520985b1f9438f20c1bdb230aec108067c37d4444d20",
@@ -20633,7 +20633,7 @@
         },
         {
           "key": "uv-no-env-file",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-no-env-file",
           "source_semantic_hash": "663599aece8c555df7430afb4493433fd54d2cbd0b6abef639ab3a86308aa750",
@@ -20653,7 +20653,7 @@
         },
         {
           "key": "uv-no-github-fast-path",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-no-github-fast-path",
           "source_semantic_hash": "824abfd6b375d3556bda80d4bff45e34c372052ba900fe91b7b5dc15bd4d7ef1",
@@ -20673,7 +20673,7 @@
         },
         {
           "key": "uv-no-group",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-no-group",
           "source_semantic_hash": "bdcf1b53b847f9cb4a7375e083ce4c615a51ce1726f9f6e0b94bfe11410b9ce2",
@@ -20693,7 +20693,7 @@
         },
         {
           "key": "uv-no-hf-token",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-no-hf-token",
           "source_semantic_hash": "b9f9867b8be215e85883d8e9d5cf55151063ac4469acea41e70c360bb9551e37",
@@ -20713,7 +20713,7 @@
         },
         {
           "key": "uv-no-installer-metadata",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-no-installer-metadata",
           "source_semantic_hash": "bc77aebef66500426b3f715ddf41265acc7dd687abbed101014b4d5343786618",
@@ -20733,7 +20733,7 @@
         },
         {
           "key": "uv-no-install-local",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-no-install-local",
           "source_semantic_hash": "dbf4fd0a9b73a202571e47d2c020e75c3cda61578c3e6e603b1aea46346e9331",
@@ -20753,7 +20753,7 @@
         },
         {
           "key": "uv-no-install-project",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-no-install-project",
           "source_semantic_hash": "4a28344e04a6b3a9d78758447aef27fc40acc002f17080902cae13f28daa22b9",
@@ -20773,7 +20773,7 @@
         },
         {
           "key": "uv-no-install-workspace",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-no-install-workspace",
           "source_semantic_hash": "0ef3b11dba562a71856f1ed8ef12599b00d59a409fc505a57ddd22cc4c29a1e4",
@@ -20793,7 +20793,7 @@
         },
         {
           "key": "uv-no-managed-python",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-no-managed-python",
           "source_semantic_hash": "a14069e05bc830c6bb319531c8b2d4f0d2eea67c3b62bec399a3ebe9bcf38d88",
@@ -20813,7 +20813,7 @@
         },
         {
           "key": "uv-no-modify-path",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-no-modify-path",
           "source_semantic_hash": "94adcecbe0994bca1f3a215e1ea6df34b23d411a20241b4e300cb50a05bfd25e",
@@ -20833,7 +20833,7 @@
         },
         {
           "key": "uv-no-progress",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-no-progress",
           "source_semantic_hash": "9ad7b0c9cc9ecac73cd3973c758a2f5b863a1ca1137683ac79e47884d5d9ff90",
@@ -20853,7 +20853,7 @@
         },
         {
           "key": "uv-no-project",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-no-project",
           "source_semantic_hash": "c59f29f5178d451217a882f04f7b8623a31773cba2e0131a0ae58c25924f33ee",
@@ -20873,7 +20873,7 @@
         },
         {
           "key": "uv-no-sources",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-no-sources",
           "source_semantic_hash": "97d6f7a8da46992cb3bdd2dad568fb555cc2f5ccf022815f5fd66f7bb3f408cb",
@@ -20893,7 +20893,7 @@
         },
         {
           "key": "uv-no-sources-package",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-no-sources-package",
           "source_semantic_hash": "a74794f486f47e8c0aa8094d4a4ba600ba95d7f802055cabc13c18fc975dbf33",
@@ -20913,7 +20913,7 @@
         },
         {
           "key": "uv-no-sync",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-no-sync",
           "source_semantic_hash": "6214823c4520154456c084d27a4a896da71d52d385f0fe23852e744cf99d860c",
@@ -20933,7 +20933,7 @@
         },
         {
           "key": "uv-no-system-config",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-no-system-config",
           "source_semantic_hash": "bcf381b94cdc7cbca4f584a7fa00de4716536a0792a800081157fbc5a79e8dda",
@@ -20953,7 +20953,7 @@
         },
         {
           "key": "uv-no-verify-hashes",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-no-verify-hashes",
           "source_semantic_hash": "1f39804b9fcdb4162ed6338ed88ac15f860b5ba86dcede96e62b5dc730b77ed1",
@@ -20973,7 +20973,7 @@
         },
         {
           "key": "uv-no-wrap",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-no-wrap",
           "source_semantic_hash": "373a069394fd690cbbf231a56675906042c45d9102a815c070a7cd214b592389",
@@ -20993,7 +20993,7 @@
         },
         {
           "key": "uv-offline",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-offline",
           "source_semantic_hash": "1cfd677dd466002241908d4719873757b6226940bfb99c74d4596c526d0d1a4e",
@@ -21013,7 +21013,7 @@
         },
         {
           "key": "uv-override",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-override",
           "source_semantic_hash": "1cf69e411d9f3a5e9a6d8fbf0cde995fb4d43f002ea95d565c07ae282969cfdc",
@@ -21033,7 +21033,7 @@
         },
         {
           "key": "uv-prerelease",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-prerelease",
           "source_semantic_hash": "a1cc63b355553b5675ae0313502f322c2a92fa9d31fc6bd241a643cdaeb6c2fa",
@@ -21053,7 +21053,7 @@
         },
         {
           "key": "uv-preview",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-preview",
           "source_semantic_hash": "f52349923bd11749c0e8621216fddf2270c11751999e88a4e390cb9f66a09b49",
@@ -21073,7 +21073,7 @@
         },
         {
           "key": "uv-preview-features",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-preview-features",
           "source_semantic_hash": "6aeb7265bf8460cdfd2e055a11e326b09f09296fffbae3910d64c6008c5b018e",
@@ -21093,7 +21093,7 @@
         },
         {
           "key": "uv-project",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-project",
           "source_semantic_hash": "ef9f1c8249d61921b9429c6686895f0bb37814951fee819d15b5c6e35184a945",
@@ -21113,7 +21113,7 @@
         },
         {
           "key": "uv-project-environment",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-project-environment",
           "source_semantic_hash": "5b2d38bb5a502433ce51849134c5bc59eb5a4baaea2357241f6e4bfaeed52cf1",
@@ -21137,7 +21137,7 @@
         },
         {
           "key": "uv-publish-check-url",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-publish-check-url",
           "source_semantic_hash": "87aeda36aec2780d7de1eb8a9cec978d6ef97e0801de3d69c15281dd7f84680d",
@@ -21157,7 +21157,7 @@
         },
         {
           "key": "uv-publish-index",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-publish-index",
           "source_semantic_hash": "8ac5cf79b247b712e4cb7e0e18abe0c61d4e62cfc5179d19d358f36c96087191",
@@ -21177,7 +21177,7 @@
         },
         {
           "key": "uv-publish-no-attestations",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-publish-no-attestations",
           "source_semantic_hash": "06908dd8d22071d9e128c0c75ca0616d6b360c3e8e60ffcff56df77962659c1b",
@@ -21197,7 +21197,7 @@
         },
         {
           "key": "uv-publish-password",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-publish-password",
           "source_semantic_hash": "85510d7f02266768e27141f1b0832835381b25679bc26aaaccd51d4ff44dc195",
@@ -21217,7 +21217,7 @@
         },
         {
           "key": "uv-publish-token",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-publish-token",
           "source_semantic_hash": "0c651f8dbb5a1e3b07e516e4c045ae6851b4ad8646f26017e11eb37846fede5f",
@@ -21237,7 +21237,7 @@
         },
         {
           "key": "uv-publish-url",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-publish-url",
           "source_semantic_hash": "e27a9ff52132298f1ff10cf337b04155b48471a38cfe2f36aa232a39ee7f7208",
@@ -21257,7 +21257,7 @@
         },
         {
           "key": "uv-publish-username",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-publish-username",
           "source_semantic_hash": "728ec13ae7384449c39d14d5b23c43150b84e0511d2d8c852f3e364547cb5c90",
@@ -21277,7 +21277,7 @@
         },
         {
           "key": "uv-pypy-install-mirror",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-pypy-install-mirror",
           "source_semantic_hash": "4f5beb5425aca37ca41e42874976d2f31331045cc53cb79766470483f6b4f0ca",
@@ -21301,7 +21301,7 @@
         },
         {
           "key": "uv-python",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-python",
           "source_semantic_hash": "058065633323cc83e85b25bb94c044446008145f0f40080c95cb8a9f316349ec",
@@ -21321,7 +21321,7 @@
         },
         {
           "key": "uv-python-bin-dir",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-python-bin-dir",
           "source_semantic_hash": "6a0635b0c33dd200cd743c23a8746008a88759dad28f1138a9e21a2971dcced6",
@@ -21341,7 +21341,7 @@
         },
         {
           "key": "uv-python-cache-dir",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-python-cache-dir",
           "source_semantic_hash": "6516d18f149d1296a11a0806ea43afc84159e5c4d3f658a458f62236e08cc065",
@@ -21361,7 +21361,7 @@
         },
         {
           "key": "uv-python-cpython-build",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-python-cpython-build",
           "source_semantic_hash": "c587eb5eee9a0538c5da85285e65df453985153a2cb38838b9de1a57cf59b9b8",
@@ -21385,7 +21385,7 @@
         },
         {
           "key": "uv-python-downloads",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-python-downloads",
           "source_semantic_hash": "367dd236f9a3ccc80a9ba5136a920bba0a3d16884407dd648b1deb59c38c8bf8",
@@ -21405,7 +21405,7 @@
         },
         {
           "key": "uv-python-downloads-json-url",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-python-downloads-json-url",
           "source_semantic_hash": "5a2e23cf3e37eacad916b7ed38a2352ed5fbb7c8abca3bc6a75eb24274bd9cbc",
@@ -21433,7 +21433,7 @@
         },
         {
           "key": "uv-python-graalpy-build",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-python-graalpy-build",
           "source_semantic_hash": "9e6140f40f86415308b8c9b1ef63469db33e893f0c34730962559cb1d0b7cbe9",
@@ -21457,7 +21457,7 @@
         },
         {
           "key": "uv-python-install-bin",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-python-install-bin",
           "source_semantic_hash": "d91d8f5481cca873abbb6d73ed7634d1328c43f29e699b87b7cafac7b3b2c816",
@@ -21477,7 +21477,7 @@
         },
         {
           "key": "uv-python-install-dir",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-python-install-dir",
           "source_semantic_hash": "a5d08fc1fd7b0cf8508528b1cadc0826a7f0da47b3f6bcd535b423be342cb173",
@@ -21497,7 +21497,7 @@
         },
         {
           "key": "uv-python-install-mirror",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-python-install-mirror",
           "source_semantic_hash": "47778c39ba45ee4b9e7afe7782f42e714c0cedd51c3bf54e418c872b46679aae",
@@ -21525,7 +21525,7 @@
         },
         {
           "key": "uv-python-install-registry",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-python-install-registry",
           "source_semantic_hash": "382c1bd748df8c3e0d324ca7be505ca99d18b478571a8564f11fc7688b707779",
@@ -21545,7 +21545,7 @@
         },
         {
           "key": "uv-python-no-registry",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-python-no-registry",
           "source_semantic_hash": "2ebb94e2a623d0976f09d417116789635c7cb752b0bd16c5306b5124a0bd24ad",
@@ -21569,7 +21569,7 @@
         },
         {
           "key": "uv-python-preference",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-python-preference",
           "source_semantic_hash": "16b7f5f69dc7357431e978d1f688d2f90c20d2fe6ad526a0173c0eb6dd03396b",
@@ -21589,7 +21589,7 @@
         },
         {
           "key": "uv-python-pyodide-build",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-python-pyodide-build",
           "source_semantic_hash": "9e024160925603b97a52b50249fdc174a47344ebb6844dc6362e85d071ccb61c",
@@ -21613,7 +21613,7 @@
         },
         {
           "key": "uv-python-pypy-build",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-python-pypy-build",
           "source_semantic_hash": "9c78f491bcb4d44a53ef1bb2c58ba7be757a5fa93fde61894c74b95b9aa91144",
@@ -21637,7 +21637,7 @@
         },
         {
           "key": "uv-python-search-path",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-python-search-path",
           "source_semantic_hash": "311b7bf8831bb3d882df2e929e47bc1b780409bd924f57362cfefc5b563a9b52",
@@ -21661,7 +21661,7 @@
         },
         {
           "key": "uv-request-timeout",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-request-timeout",
           "source_semantic_hash": "08ffea033103df81658a2ab8ed90d7177907e7c2a04d65b6eaa9526b562ea4e1",
@@ -21681,7 +21681,7 @@
         },
         {
           "key": "uv-require-hashes",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-require-hashes",
           "source_semantic_hash": "b9b9a4a09db4b8079c94a5d9401169812594343e342ff89f6adbc2877b30f597",
@@ -21701,7 +21701,7 @@
         },
         {
           "key": "uv-resolution",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-resolution",
           "source_semantic_hash": "5e5b6bcb30234c533531093f6b5b8d5dcac542fad463b78964c3188dd9dbd446",
@@ -21721,7 +21721,7 @@
         },
         {
           "key": "uv-s3-endpoint-url",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-s3-endpoint-url",
           "source_semantic_hash": "03a04c79cec5f15589894a2516581e4f2cbf9da7c157c79f2be0f60035cd267a",
@@ -21741,7 +21741,7 @@
         },
         {
           "key": "uv-skip-wheel-filename-check",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-skip-wheel-filename-check",
           "source_semantic_hash": "a803f1d90b4b52f9fcd0219a970ac9c3676160b89f3e5321ddeced65ba33a6d5",
@@ -21761,7 +21761,7 @@
         },
         {
           "key": "uv-stack-size",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-stack-size",
           "source_semantic_hash": "a2bd65ceb9817f3b31e22f7db24da598564f908788d19d6c83e28274a4109da6",
@@ -21789,7 +21789,7 @@
         },
         {
           "key": "uv-system-certs",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-system-certs",
           "source_semantic_hash": "e7a12ea5707dd2eace99934e0b699beb53fbbfa91d5f384cbdf03a2878f6cffd",
@@ -21809,7 +21809,7 @@
         },
         {
           "key": "uv-system-python",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-system-python",
           "source_semantic_hash": "134c4506f01e0fc777bdc77e98c46e94fb1287fd26b3e1b799b1ef3723f34b62",
@@ -21833,7 +21833,7 @@
         },
         {
           "key": "uv-test-no-http-retry-delay",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-test-no-http-retry-delay",
           "source_semantic_hash": "556f8fe1f215a073a3628b3a768207fc8e4d4ffec35946a8773a3da6cb0e9877",
@@ -21853,7 +21853,7 @@
         },
         {
           "key": "uv-tool-bin-dir",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-tool-bin-dir",
           "source_semantic_hash": "8e2bc12e262f3cead415483748a26b169a3b140e05269d43b3b3216caff6b733",
@@ -21873,7 +21873,7 @@
         },
         {
           "key": "uv-tool-dir",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-tool-dir",
           "source_semantic_hash": "0f23f0e54c95a009c6425d32ac9c1be9273791da9ed9e7a1375a66b50f5d1a55",
@@ -21893,7 +21893,7 @@
         },
         {
           "key": "uv-torch-backend",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-torch-backend",
           "source_semantic_hash": "470bdbcb3bf24de63791d27841b7b4943f2f55ffbcc6892caa77ba8f5bc5c036",
@@ -21913,7 +21913,7 @@
         },
         {
           "key": "uv-unmanaged-install",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-unmanaged-install",
           "source_semantic_hash": "c211de7b1910b1104458b760b77ec8b139101b1b88a94477f76a56b4c7ab0288",
@@ -21933,7 +21933,7 @@
         },
         {
           "key": "uv-upload-http-timeout",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-upload-http-timeout",
           "source_semantic_hash": "fc333d60b22545708d6862867aa00f6ff690490d51f31361bd89a4549c26b908",
@@ -21953,7 +21953,7 @@
         },
         {
           "key": "uv-venv-clear",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-venv-clear",
           "source_semantic_hash": "dd058d31fd33badf7fed0e9d9eaf4f38fdef0181b4ffd5c1b080fd9617dbecf7",
@@ -21973,7 +21973,7 @@
         },
         {
           "key": "uv-venv-relocatable",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-venv-relocatable",
           "source_semantic_hash": "e218a01fde2cf05b9d94547876d9f339c748c6bdf4e2b2693e56bce45d35bbdb",
@@ -21993,7 +21993,7 @@
         },
         {
           "key": "uv-venv-seed",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-venv-seed",
           "source_semantic_hash": "ca20668e7d18c28be848ccdfa0bffe90db200acc2df62b485818108595ce6cbc",
@@ -22017,7 +22017,7 @@
         },
         {
           "key": "uv-working-dir",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv-working-dir",
           "source_semantic_hash": "f0dd071119343d1ac669fddc8ac940747b7ddc8274214670770c476befc1e75c",
@@ -22053,7 +22053,7 @@
         },
         {
           "key": "all-proxy",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "all-proxy",
           "source_semantic_hash": "ec7dbc178ac21be01ba7da7691bb122da2646e204552c867aa65c466ea015671",
@@ -22073,7 +22073,7 @@
         },
         {
           "key": "android-api-level",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "android-api-level",
           "source_semantic_hash": "11a68959c71f8c89267ce5f5c14b04552e5f5d62d8e78ba38200b932a3afa296",
@@ -22097,7 +22097,7 @@
         },
         {
           "key": "appdata",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "appdata",
           "source_semantic_hash": "87a1194c51e3915352dac3e781bf6066b80d7e42125e9591c975fa7ff4e17316",
@@ -22117,7 +22117,7 @@
         },
         {
           "key": "aws-access-key-id",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "aws-access-key-id",
           "source_semantic_hash": "6e7227b5b03ba558bd7eedeed6678f79222b7bb330591a9034f75298ef804007",
@@ -22137,7 +22137,7 @@
         },
         {
           "key": "aws-config-file",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "aws-config-file",
           "source_semantic_hash": "e4a8417776705b6a26a857a6eb2eb609352531699db7d9b80b63717b11123eb1",
@@ -22157,7 +22157,7 @@
         },
         {
           "key": "aws-default-region",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "aws-default-region",
           "source_semantic_hash": "3bd813f56a1acf4992e19a2f5a42909b947fe7e668478779a6807a082f9b61e7",
@@ -22177,7 +22177,7 @@
         },
         {
           "key": "aws-profile",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "aws-profile",
           "source_semantic_hash": "3797877a6bb3c78959f5ebe9257214237da7243e8f0281627bb5e9af69dffb46",
@@ -22197,7 +22197,7 @@
         },
         {
           "key": "aws-region",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "aws-region",
           "source_semantic_hash": "7516e12b1460b4c375020192ef8db6107a0d1d76af635afd18e860656b0b6aa4",
@@ -22217,7 +22217,7 @@
         },
         {
           "key": "aws-secret-access-key",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "aws-secret-access-key",
           "source_semantic_hash": "a9bad510856456557b218bdaa8ac49be37415b49fdc4b2a60e344805f308e46e",
@@ -22237,7 +22237,7 @@
         },
         {
           "key": "aws-session-token",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "aws-session-token",
           "source_semantic_hash": "f6b73e63921b5895467b0901e1066e8089bf8a7eef98160f3a2a184ea01c60e3",
@@ -22257,7 +22257,7 @@
         },
         {
           "key": "aws-shared-credentials-file",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "aws-shared-credentials-file",
           "source_semantic_hash": "b719641804d7e521972e46cfe81dc87f69f7ed5addd748f40d8052e1f1bd8d44",
@@ -22277,7 +22277,7 @@
         },
         {
           "key": "bash-version",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "bash-version",
           "source_semantic_hash": "9e33e18293a9432a331694de87799fe42a2b1ab6e421c987568801f4fd75b8ff",
@@ -22297,7 +22297,7 @@
         },
         {
           "key": "clicolor-force",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "clicolor-force",
           "source_semantic_hash": "ebd9ef30c128aef8b776a29aa5b5c092d3e728c3b4232cb4f4692aa753290ac9",
@@ -22317,7 +22317,7 @@
         },
         {
           "key": "columns",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "columns",
           "source_semantic_hash": "413bd5cb1ec012dcf2f9acfdeb6915455ccf0f93076b690d9bb0e8e14ec46cab",
@@ -22341,7 +22341,7 @@
         },
         {
           "key": "conda-default-env",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "conda-default-env",
           "source_semantic_hash": "9ec0a5cbf035c0a3aebddd3c768d5a613d2dbb34b51b48c24cd371af780f9a27",
@@ -22361,7 +22361,7 @@
         },
         {
           "key": "conda-prefix",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "conda-prefix",
           "source_semantic_hash": "f953bd560e404ade81b9079e72c133c926ec9f863cbd4b79952cebf2b64f093c",
@@ -22381,7 +22381,7 @@
         },
         {
           "key": "dependabot",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "dependabot",
           "source_semantic_hash": "ba11e528a3eefbd401435bef99038f74feb4237b11c031dca6fcffd4081b0900",
@@ -22401,7 +22401,7 @@
         },
         {
           "key": "fish-version",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "fish-version",
           "source_semantic_hash": "db3af1551a5585e1ba227c40e0dc1011f5eaa440195ae7121024e7943649c19b",
@@ -22421,7 +22421,7 @@
         },
         {
           "key": "force-color",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "force-color",
           "source_semantic_hash": "534b4820d4b6668def045cf0431dbbe8f75be3921acf21b6f92168963175ff58",
@@ -22445,7 +22445,7 @@
         },
         {
           "key": "github-actions",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "github-actions",
           "source_semantic_hash": "7455553f2ba9ce2a3c50bdc605da7f9e3a2cc735eac12712c5be2a708f39c963",
@@ -22469,7 +22469,7 @@
         },
         {
           "key": "gitlab-ci",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "gitlab-ci",
           "source_semantic_hash": "1ca4f4e5a0a0583dc1305d9bb0bfe10e03aac62a1ca6bb1255fd4131a1c259c4",
@@ -22493,7 +22493,7 @@
         },
         {
           "key": "hf-token",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "hf-token",
           "source_semantic_hash": "3ab285fa0891118883858fd738d6327d907559896d630e275989e2491734321a",
@@ -22513,7 +22513,7 @@
         },
         {
           "key": "home",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "home",
           "source_semantic_hash": "db5fd4fd9b8cf665f422c63cf76f713100d92bc068a962c20798ff4aa733febe",
@@ -22533,7 +22533,7 @@
         },
         {
           "key": "https-proxy",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "https-proxy",
           "source_semantic_hash": "f5ddbac4cbaa4b521e171d219e1df8bb4bc0714b3bebc622d6a76f5beb97d280",
@@ -22553,7 +22553,7 @@
         },
         {
           "key": "http-proxy",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "http-proxy",
           "source_semantic_hash": "d8002a49bb20dacc9f61333db6c37f01da75547359e6a098bf6ae1b1742f2354",
@@ -22573,7 +22573,7 @@
         },
         {
           "key": "http-timeout",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "http-timeout",
           "source_semantic_hash": "ca1553ec00d0e75aafc72b329bcf256ad4ef65f417a7ac5d758eab735a34d9e4",
@@ -22593,7 +22593,7 @@
         },
         {
           "key": "iphoneos-deployment-target",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "iphoneos-deployment-target",
           "source_semantic_hash": "9eec2f8eb89902277cf590aa3e175d2bb6f7c993a94710bd6c19eece7813f07e",
@@ -22617,7 +22617,7 @@
         },
         {
           "key": "jpy-session-name",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "jpy-session-name",
           "source_semantic_hash": "17978a85b5e74e04859260feeefb19e7d911d8ab48684a431b0b2a146ca33900",
@@ -22637,7 +22637,7 @@
         },
         {
           "key": "ksh-version",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "ksh-version",
           "source_semantic_hash": "2690a9525b434c42015b39e75a755d74a91f21eb12d632078c9ded8c77463fca",
@@ -22657,7 +22657,7 @@
         },
         {
           "key": "localappdata",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "localappdata",
           "source_semantic_hash": "870fb2fe3bc0e925b7d3777ed7be4d2d305b6193a683d033d6a3d4abf139322d",
@@ -22677,7 +22677,7 @@
         },
         {
           "key": "macosx-deployment-target",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "macosx-deployment-target",
           "source_semantic_hash": "979da6416478036a740fd0bb444074fe5d4a6290e6b4356d55666ff5a11ecf90",
@@ -22701,7 +22701,7 @@
         },
         {
           "key": "netrc",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "netrc",
           "source_semantic_hash": "f4fc74a6bd09bd6950a3e8573e1a1c300e6d0b16fd948b4145a656a91416b769",
@@ -22721,7 +22721,7 @@
         },
         {
           "key": "no-color",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "no-color",
           "source_semantic_hash": "3d854ae6a8166a362fe578d597b6e5276a96a7c93478005b7a5baba1e8c905cf",
@@ -22745,7 +22745,7 @@
         },
         {
           "key": "no-proxy",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "no-proxy",
           "source_semantic_hash": "9691ba10b476dc6e824baa5973cb9c14005c0c6d791742117077999c6b7134e3",
@@ -22765,7 +22765,7 @@
         },
         {
           "key": "nu-version",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "nu-version",
           "source_semantic_hash": "24c99a7b9cfbe896b6cab73a857ef0962397fdb8154067b659def0025df002a3",
@@ -22785,7 +22785,7 @@
         },
         {
           "key": "pager",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "pager",
           "source_semantic_hash": "fe341f5a73c60fb845f10df64875d831b1cdb35961a9506680970a9d2d701eef",
@@ -22805,7 +22805,7 @@
         },
         {
           "key": "path",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "path",
           "source_semantic_hash": "31e22d662ee96804506b2c970922fb6839d063a8d384dc3b2b4c4f42f0ab1d92",
@@ -22825,7 +22825,7 @@
         },
         {
           "key": "prompt",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "prompt",
           "source_semantic_hash": "9d083a25f6d9825d15b97f279a3e079cc307a98f072d65d1f830f94e16219da3",
@@ -22845,7 +22845,7 @@
         },
         {
           "key": "psmodulepath",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "psmodulepath",
           "source_semantic_hash": "c56e82ae9e8aa8b1a257f12b26b38a6895e017534bb5336636214446140bc5a4",
@@ -22865,7 +22865,7 @@
         },
         {
           "key": "pwd",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "pwd",
           "source_semantic_hash": "37a3b4671cd65459b75263b6d42d02ca7d6f0d2bea57a7b5076b2e4a8cab78ff",
@@ -22885,7 +22885,7 @@
         },
         {
           "key": "pyc-invalidation-mode",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "pyc-invalidation-mode",
           "source_semantic_hash": "8fda0c0f8e52c86851b820f36c593764b721bfa498500f6bd1a079d09810c491",
@@ -22909,7 +22909,7 @@
         },
         {
           "key": "pythonpath",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "pythonpath",
           "source_semantic_hash": "f316e6805e91264a1bbe486d33a053116497d712c57ad63ffae9f3a5e2588645",
@@ -22929,7 +22929,7 @@
         },
         {
           "key": "pyx-api-key",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "pyx-api-key",
           "source_semantic_hash": "e4949f09c15cc7f5160d260b4ddf0420720b18845457ce160c953e24a5146f51",
@@ -22949,7 +22949,7 @@
         },
         {
           "key": "pyx-api-url",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "pyx-api-url",
           "source_semantic_hash": "0f3910d289a6a97e0f3f59872fe4e79f5eef033366fa7d2cecf8f7cfc264071f",
@@ -22969,7 +22969,7 @@
         },
         {
           "key": "pyx-auth-token",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "pyx-auth-token",
           "source_semantic_hash": "3b97b2169e129e90bbdbbda1fcabd4b7f6ab4d068495a6b7cd26c9cc5cf9d4b5",
@@ -22989,7 +22989,7 @@
         },
         {
           "key": "pyx-cdn-domain",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "pyx-cdn-domain",
           "source_semantic_hash": "745f715eebd8ab20a3377a781a7df6fb6a19101de1b14447a80f13d817b3b49f",
@@ -23009,7 +23009,7 @@
         },
         {
           "key": "pyx-credentials-dir",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "pyx-credentials-dir",
           "source_semantic_hash": "d29b48f51f8bd56d89a90da85ec0a60f9cc46945cdeb728ff78e103ed770438c",
@@ -23029,7 +23029,7 @@
         },
         {
           "key": "ruff",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "ruff",
           "source_semantic_hash": "d5354528847f93936d2eac81edae5b8a35c582ebfa64405c440e037a926d71e2",
@@ -23049,7 +23049,7 @@
         },
         {
           "key": "rust-backtrace",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "rust-backtrace",
           "source_semantic_hash": "1f7592694211d7924000497a9ad0b84039b5719f2ae3e5eb44f79239b6b9aa5c",
@@ -23081,7 +23081,7 @@
         },
         {
           "key": "rust-log",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "rust-log",
           "source_semantic_hash": "63006e54b6a85d5cbee9da9751877b232996a409df8dfda14073e324b934f06b",
@@ -23113,7 +23113,7 @@
         },
         {
           "key": "rust-min-stack",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "rust-min-stack",
           "source_semantic_hash": "c7a2ebc9ba98b059a882dcfb996db243f166f2bebe9efc6018ce99734df27fd1",
@@ -23145,7 +23145,7 @@
         },
         {
           "key": "shell",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "shell",
           "source_semantic_hash": "dd873851d27fac4a05ee6056449640ed4fedbef67d570940fae5ffe349f4e8ba",
@@ -23165,7 +23165,7 @@
         },
         {
           "key": "ssl-cert-dir",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "ssl-cert-dir",
           "source_semantic_hash": "d404471afbcee1c4de6951ef23e3efbb44be4783a5ffd1ba57811a37733b7885",
@@ -23205,7 +23205,7 @@
         },
         {
           "key": "ssl-cert-file",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "ssl-cert-file",
           "source_semantic_hash": "3a5ccc57b925a0d5c86df56c50d7105f5ab0da11a6583c9755a3987bdb958131",
@@ -23233,7 +23233,7 @@
         },
         {
           "key": "ssl-client-cert",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "ssl-client-cert",
           "source_semantic_hash": "260ad56fc6f5710b69a0cd5ee8035b013fc987b8f6ce9a4ea77a44bcb4256ee0",
@@ -23253,7 +23253,7 @@
         },
         {
           "key": "systemdrive",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "systemdrive",
           "source_semantic_hash": "18ed1f8a3aaa49d55f499a941aa54e4bc74def9067215d308702eb600686ca67",
@@ -23273,7 +23273,7 @@
         },
         {
           "key": "tracing-durations-file",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "tracing-durations-file",
           "source_semantic_hash": "97149bd846f3bf3e7fbdb803a49a1a31c12bfdb4e24a18e811919a93c332999f",
@@ -23293,7 +23293,7 @@
         },
         {
           "key": "ty",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "ty",
           "source_semantic_hash": "e2e20d6db3b19477293d5226987e28de713dad51624a5c94d5d8740dcf1c3789",
@@ -23313,7 +23313,7 @@
         },
         {
           "key": "userprofile",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "userprofile",
           "source_semantic_hash": "0eaa6d88536c50b212e5c299b83a2d74c350325502e8b37de46b15f82baa18c0",
@@ -23333,7 +23333,7 @@
         },
         {
           "key": "uv",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "uv",
           "source_semantic_hash": "c96fd06c75984986d7fb05003fd177fc3723b6680e14e6614e90d21ec12456bb",
@@ -23365,7 +23365,7 @@
         },
         {
           "key": "virtual-env",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "virtual-env",
           "source_semantic_hash": "c9cd42d78d8fc0e8410000ff2d079cc25054fb548463af2a657096c1056b945a",
@@ -23385,7 +23385,7 @@
         },
         {
           "key": "virtual-env-disable-prompt",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "virtual-env-disable-prompt",
           "source_semantic_hash": "5fcdbc6834be37b4d2ed032c7212e692c56636c2dd4b33a7a1ddf22730316dac",
@@ -23405,7 +23405,7 @@
         },
         {
           "key": "xdg-bin-home",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "xdg-bin-home",
           "source_semantic_hash": "f4685acb0c3b1d1d76d974330de36fdc3d460b9ceafc851df22214efcde8c980",
@@ -23425,7 +23425,7 @@
         },
         {
           "key": "xdg-cache-home",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "xdg-cache-home",
           "source_semantic_hash": "d2cd773cee8effe42585cf304cd9b70afc26f427ffd823f5eb8e6cefd0941669",
@@ -23445,7 +23445,7 @@
         },
         {
           "key": "xdg-config-dirs",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "xdg-config-dirs",
           "source_semantic_hash": "8fc8e4767cf8b5e36842cc15147874924aed4f1dbc7eda57bd5b268ebd66ec65",
@@ -23465,7 +23465,7 @@
         },
         {
           "key": "xdg-config-home",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "xdg-config-home",
           "source_semantic_hash": "1c95c54f39ba2a3aab52ab0796692cfa6c17e6a6868b6c7bf75b19a7096c9e13",
@@ -23485,7 +23485,7 @@
         },
         {
           "key": "xdg-data-home",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "xdg-data-home",
           "source_semantic_hash": "2db703b168a6193b2da5789ba51769b17db2eb14bef0049bce4ae94303f532d5",
@@ -23505,7 +23505,7 @@
         },
         {
           "key": "zdotdir",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "zdotdir",
           "source_semantic_hash": "9850d8b54528c34c4b6c88fb55617db38f575d83273fd0822fa85912b270d34b",
@@ -23525,7 +23525,7 @@
         },
         {
           "key": "zsh-version",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "zsh-version",
           "source_semantic_hash": "9e8a8d5915240f4c117d6a7b1e0873be4e1f65270a1bc978485c3b1870e1b3ed",
@@ -23545,7 +23545,7 @@
         },
         {
           "key": "conda-root",
-          "source_level": 2,
+          "source_level": 3,
           "target_level": 3,
           "target_key": "conda-root",
           "source_semantic_hash": "da12edf3685ce4e916f7be59abe714468aa94cf1577c2361c1e21592e8172739",
