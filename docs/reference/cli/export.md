@@ -15,13 +15,13 @@ uv 会在当前目录或任意父目录中搜索项目。如果找不到项目�
 
 如果在工作区（workspace）中操作，默认会导出根项目；但可以使用 `--package` 选项选择特定的成员。
 
-<h3 class="cli-reference">用法（Usage）</h3>
+<h3 class="cli-reference">用法</h3>
 
 ```
 uv export [OPTIONS]
 ```
 
-<h3 class="cli-reference">选项（Options）</h3>
+<h3 class="cli-reference">选项</h3>
 
 <dl class="cli-reference"><dt id="uv-export--all-extras"><a href="#uv-export--all-extras"><code>--all-extras</code></a></dt><dd><p>包含所有可选依赖</p>
 </dd><dt id="uv-export--all-groups"><a href="#uv-export--all-groups"><code>--all-groups</code></a></dt><dd><p>包含所有依赖组中的依赖。</p>

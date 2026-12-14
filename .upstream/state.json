@@ -1,0 +1,5358 @@
+{
+  "schema_version": 1,
+  "ref": "0.11.23",
+  "commit": null,
+  "resolved_at": "2026-12-14T05:30:16.312394+00:00",
+  "normalization": {
+    "line_endings": "lf",
+    "trailing_newline": true,
+    "snippets": "expanded-v1"
+  },
+  "providers": {
+    "github": {
+      "kind": "tarball",
+      "repo": "astral-sh/uv"
+    },
+    "generated": {
+      "kind": "pending",
+      "artifact_dir": ".upstream/generated"
+    }
+  },
+  "files": {
+    "concepts/authentication/certificates.md": {
+      "provider": "github",
+      "sha256": "5558da46ae915dfc9ce74e142c433cf86c0529c1d15c0cae9a085ac445dca374",
+      "sections": [
+        {
+          "key": "tls-certificates",
+          "level": 1,
+          "semantic_hash": "b22d29529417c31ff79c0af3d3b670320d651bf89f692dd3739fafaaf945a72c"
+        },
+        {
+          "key": "tls-backend",
+          "level": 2,
+          "semantic_hash": "cec325c4f59c2e9dbc41afaa3d1d555780936be98fd7221f502250067bacc5d6"
+        },
+        {
+          "key": "system-certificates",
+          "level": 2,
+          "semantic_hash": "d444c3cf68f62c8a45e77dc5f2f96cd4c09d1914eca0299f8bd68fa61f8b4eab"
+        },
+        {
+          "key": "custom-certificates",
+          "level": 2,
+          "semantic_hash": "d6eb0d6709240ff32d1aa69043f7481d64c25295773346af83eaab4bc7bb2a2f"
+        },
+        {
+          "key": "insecure-hosts",
+          "level": 2,
+          "semantic_hash": "e061f8c90bd7dce70d1d3ab49845134096575722dab9c7d1d5f901d33da5b66b"
+        }
+      ]
+    },
+    "concepts/authentication/cli.md": {
+      "provider": "github",
+      "sha256": "38e51ebbe8c0191b074fc8f9db5838c81c55028e16118343441f6ca3a9a43182",
+      "sections": [
+        {
+          "key": "the-uv-auth-cli",
+          "level": 1,
+          "semantic_hash": "b33ce6137b09910e9af7c00f0fe002bd9f0ebdad81a017189010896d82d00bf8"
+        },
+        {
+          "key": "logging-in-to-a-service",
+          "level": 2,
+          "semantic_hash": "7d98c5a5df75288d8c677f8d5713184590baaaa8dbd221081e1ee65b6cecb6ca"
+        },
+        {
+          "key": "logging-out-of-a-service",
+          "level": 2,
+          "semantic_hash": "6e1a963be60f7856e6015d95ea16bd66856a3df2e01204cf24a56401b8622428"
+        },
+        {
+          "key": "showing-credentials-for-a-service",
+          "level": 2,
+          "semantic_hash": "4bc0bb1868484ce5d1cee903d6e4d537b6072c6b5cc8c18b3d10a5c3a7d6c40b"
+        },
+        {
+          "key": "using-credentials-with-external-tools",
+          "level": 2,
+          "semantic_hash": "52c36e8e356db9075482670c9324900a0ccbe907930959cdf7d30cf1e69d728f"
+        },
+        {
+          "key": "configuring-the-storage-backend",
+          "level": 2,
+          "semantic_hash": "7043eb656657bbb0d95d4e251452c2e82604bed5be8f6595ffdba89654b173f1"
+        }
+      ]
+    },
+    "concepts/authentication/git.md": {
+      "provider": "github",
+      "sha256": "fcb882e24185dbc717cd97a12e60cbbea3555f91748284e68a82486840b7446c",
+      "sections": [
+        {
+          "key": "git-credentials",
+          "level": 1,
+          "semantic_hash": "aae902ccb6eac3cdd3ea36d7aa676d9ff432b7158cb263d6b93619faaf475a81"
+        },
+        {
+          "key": "ssh-authentication",
+          "level": 2,
+          "semantic_hash": "dcff48b237c19344604af015d6ed5753a55d53ece7a748405e4c1d882f9cab0e"
+        },
+        {
+          "key": "http-authentication",
+          "level": 3,
+          "semantic_hash": "7e1845b99e225fedd77d03fc9e67aee7941610fb13b40fa60fa6828fde4560dc"
+        },
+        {
+          "key": "persistence-of-credentials",
+          "level": 2,
+          "semantic_hash": "ec1c5fe07542f3cfeba88bfe61520b6bb474ff82ed86433366e3783ceffa1113"
+        },
+        {
+          "key": "git-credential-helpers",
+          "level": 2,
+          "semantic_hash": "f7faa1a7011897a25a688b158f9859bf083e057926dbe64864147886c85051f6"
+        }
+      ]
+    },
+    "concepts/authentication/http.md": {
+      "provider": "github",
+      "sha256": "a57f0ef087bcd2ba706ab26896d826214d834ec8b152e189f2012821c7a64ac8",
+      "sections": [
+        {
+          "key": "http-credentials",
+          "level": 1,
+          "semantic_hash": "e4e2cf52e1ffca39dc63afdc3e986d66a9f44de09ac2918c3121e2dc55f1604c"
+        },
+        {
+          "key": "netrc-files",
+          "level": 2,
+          "semantic_hash": "45090a575bf0bc01e605956089c21f56c52d0e91144a9f51a5824d676435794f"
+        },
+        {
+          "key": "the-uv-credentials-store",
+          "level": 2,
+          "semantic_hash": "5f26ae4736c184db4100e779b088944e0bfbd6599e566aeb45ee5a25f7b5035d"
+        },
+        {
+          "key": "keyring-providers",
+          "level": 2,
+          "semantic_hash": "cd734f8c2e930a2ab794361a195f83247a4e7c6d609235beea8903a126b08816"
+        },
+        {
+          "key": "persistence-of-credentials",
+          "level": 2,
+          "semantic_hash": "dff0d70ebe80b9588566f919d2237334c64815c511207a5bb1160a02926bc0e3"
+        },
+        {
+          "key": "learn-more",
+          "level": 2,
+          "semantic_hash": "65cfc4cf60aca6ba80b578972cfc6d06b7e9c901baf9fb2e08d15152d3730209"
+        }
+      ]
+    },
+    "concepts/authentication/index.md": {
+      "provider": "github",
+      "sha256": "2655d86e26a56a77790498cc8a963108a90a44fb074201007faf53a6b0e12036",
+      "sections": [
+        {
+          "key": "authentication",
+          "level": 1,
+          "semantic_hash": "834d8d9649f9c3f1b24daf784dd3e9dcda4cac3f755859e3540c91c05d4e0563"
+        }
+      ]
+    },
+    "concepts/authentication/third-party.md": {
+      "provider": "github",
+      "sha256": "216413948bee0129ea8f3d7bd5dec6a059e5e444e1acc2e916b74bf9b2566aa2",
+      "sections": [
+        {
+          "key": "third-party-services",
+          "level": 1,
+          "semantic_hash": "170ec0542fabfd9985211e6627441dc14be58093af4b341dd8da259fce0d5f1b"
+        },
+        {
+          "key": "authentication-with-alternative-package-indexes",
+          "level": 2,
+          "semantic_hash": "7e62a0d5805fb864ed88bb269c1787152b28df0dba732b5a6d49c7d602ad309c"
+        },
+        {
+          "key": "hugging-face-support",
+          "level": 2,
+          "semantic_hash": "7c832c4ddfe46ea20268112ad59332b80524e899103375a5bf48534fe6636a00"
+        }
+      ]
+    },
+    "concepts/build-backend.md": {
+      "provider": "github",
+      "sha256": "800fb73139a27870baaf25fd624bea50ba78d1ca2e588f150621028142240e7f",
+      "sections": [
+        {
+          "key": "the-uv-build-backend",
+          "level": 1,
+          "semantic_hash": "4228188b84148805c83155f7611ee9ad147ab3e12abfcb507e8cdff08afd71e8"
+        },
+        {
+          "key": "choosing-a-build-backend",
+          "level": 2,
+          "semantic_hash": "44a81d8fb566a6e3f03408025d23a6a89dd0a23e1a89a8bf7237e140ed297876"
+        },
+        {
+          "key": "using-the-uv-build-backend",
+          "level": 2,
+          "semantic_hash": "4f6b17dbf125d1d48305e310e06aa2e8ddc5aa450a5b581aff5c445ecb1a2ccc"
+        },
+        {
+          "key": "bundled-build-backend",
+          "level": 2,
+          "semantic_hash": "193d419ae24722c9e62ad01ccb16d48ac8cebc3279bf8251873fba6b319ea43e"
+        },
+        {
+          "key": "modules",
+          "level": 2,
+          "semantic_hash": "4a541a114fbf3f306586808ac9a64c83effbf9facd8bae197268cb93b80a8bd2"
+        },
+        {
+          "key": "namespace-packages",
+          "level": 2,
+          "semantic_hash": "c992f59103d854672a59555749c05fab92a0a0d10076c0181f0b88bafe0ac53c"
+        },
+        {
+          "key": "stub-packages",
+          "level": 2,
+          "semantic_hash": "a13be588f8eab40a2ebc2db9ac3c700ba0e5d7764abdac7aab2cec23686d3275"
+        },
+        {
+          "key": "file-inclusion-and-exclusion",
+          "level": 2,
+          "semantic_hash": "aa6c5c5d9ea25a90b37e6c52ae1af9a15c82c96054fce99a4f7192a04696fd6d"
+        },
+        {
+          "key": "include-and-exclude-syntax",
+          "level": 3,
+          "semantic_hash": "e6d38e41b0e6791397238f9e0ff4d4e6492855d8f990bcddca960c6130774a9b"
+        }
+      ]
+    },
+    "concepts/cache.md": {
+      "provider": "github",
+      "sha256": "972b711feaac69a8dd4340843c593034fab38271eb960dae02cfe3427c6387fb",
+      "sections": [
+        {
+          "key": "caching",
+          "level": 1,
+          "semantic_hash": "21ced63a701b9b2b85c163b526429c1284816ed3fbd3bfff13046291e29931f5"
+        },
+        {
+          "key": "dependency-caching",
+          "level": 2,
+          "semantic_hash": "3fd5689f7f2eeaa80cb3bc658760fbec8dcdac2a1fde590119179b384edb402a"
+        },
+        {
+          "key": "dynamic-metadata",
+          "level": 2,
+          "semantic_hash": "0eeb7385e8e567c8acc51cb57d3b5391fafa419d2dff89868b9e423aed1e765e"
+        },
+        {
+          "key": "cache-safety",
+          "level": 2,
+          "semantic_hash": "ff5b027a67d95b1553ae706a2b6685cafb164b1b007e04d444920b9a3a9883a3"
+        },
+        {
+          "key": "clearing-the-cache",
+          "level": 2,
+          "semantic_hash": "deda549c28d57f98016b4b33615419c41453ab9f38e7dfb20f365cf4588dd50a"
+        },
+        {
+          "key": "caching-in-continuous-integration",
+          "level": 2,
+          "semantic_hash": "a46af1b79ae72cc3ddfca59e0c5586850c6cf7ebcfb2e0c6910bc6aa71d104df"
+        },
+        {
+          "key": "cache-directory",
+          "level": 2,
+          "semantic_hash": "ef9eb3faae0f30ed099a800fc5db62952fd164010c07e681c0bee852e7ac4a38"
+        },
+        {
+          "key": "cache-versioning",
+          "level": 2,
+          "semantic_hash": "efe0db18273490c3bd991f274ea54a4cf9339a82792ea9f8a98f5d1432fd72df"
+        }
+      ]
+    },
+    "concepts/configuration-files.md": {
+      "provider": "github",
+      "sha256": "e026002bb6cdb2c2c575fca5ceb29b82981874016d67162baf27693c0e335e91",
+      "sections": [
+        {
+          "key": "configuration-files",
+          "level": 1,
+          "semantic_hash": "b6628337681ad3596692285715f3b624f9f83780185b6fca9f7aa6c1ee216174"
+        },
+        {
+          "key": "settings",
+          "level": 2,
+          "semantic_hash": "5ba73c51fa36803f69aaa932dfebf32c1c4416f46d60ba8c69868685d6b61505"
+        },
+        {
+          "key": "environment-variable-files",
+          "level": 2,
+          "semantic_hash": "d0ef12470619fb2905b6ab179813cb1f8f8b6a333e2e64c647bf92a60ad8c5af"
+        },
+        {
+          "key": "configuring-the-pip-interface",
+          "level": 2,
+          "semantic_hash": "aef3bf879b707b945012d6c4d5d9cb9fbf09749464c631b0686e7e7e3eef8a9a"
+        }
+      ]
+    },
+    "concepts/index.md": {
+      "provider": "github",
+      "sha256": "fe858e73a4689319231baf9d108c1da9e93a5270b9164ed1d82cda2661b49d03",
+      "sections": [
+        {
+          "key": "concepts-overview",
+          "level": 1,
+          "semantic_hash": "1476de3ee4e0df2407044514379741286f72cf205c12e77298fb8ce2cc20b8d9"
+        }
+      ]
+    },
+    "concepts/indexes.md": {
+      "provider": "github",
+      "sha256": "306d8a5fc9ed8b44602e5db07247532e3bf8561fbcbf0762d3404ed56cfb1291",
+      "sections": [
+        {
+          "key": "package-indexes",
+          "level": 1,
+          "semantic_hash": "c167ff7ee0a78954661a776ed437e012a23064b8d87e48976093c074e19c235e"
+        },
+        {
+          "key": "defining-an-index",
+          "level": 2,
+          "semantic_hash": "f3cc96ede40da72f2985f670d9375dc5f17746e72450d0af0d24b60c78884b88"
+        },
+        {
+          "key": "pinning-a-package-to-an-index",
+          "level": 2,
+          "semantic_hash": "a7bc962f7359637d3ee1c51aae51bc467a3efeb658eec892e3ad638fb80fa785"
+        },
+        {
+          "key": "searching-across-multiple-indexes",
+          "level": 2,
+          "semantic_hash": "b38fb75ca39ec879ad20082939deb9e7b67899c4c3c145b839442efaf8325ba8"
+        },
+        {
+          "key": "authentication",
+          "level": 2,
+          "semantic_hash": "2f7eee4be1794918a19867e80ed0c2d4e89b99d8d808889e4c74c32d4aa4b66d"
+        },
+        {
+          "key": "providing-credentials-directly",
+          "level": 3,
+          "semantic_hash": "6bc3bc599f58b900a8deebb2cd03024966bef471fe88d85487bc800dec4d7078"
+        },
+        {
+          "key": "using-credential-providers",
+          "level": 3,
+          "semantic_hash": "285dbebfb18e5252a93ce3d6ead9edbe25dc9a6a1f02694ddfea14489c5676d5"
+        },
+        {
+          "key": "ignoring-error-codes-when-searching-across-indexes",
+          "level": 3,
+          "semantic_hash": "e55e01e38a87055433293df1f99e23395a114fa19e04142d5fc94f7eef7c0a0b"
+        },
+        {
+          "key": "disabling-authentication",
+          "level": 3,
+          "semantic_hash": "37d8b6d03147e5667020c2163fa5234c89e44513140b574c23d2fcf1333872a1"
+        },
+        {
+          "key": "customizing-cache-control-headers",
+          "level": 3,
+          "semantic_hash": "97d2e6bdeecad2f60decf8f38985bdc2675d809712c39c72a76daf7fe4cb5ea9"
+        },
+        {
+          "key": "configuring-exclude-newer-for-an-index",
+          "level": 3,
+          "semantic_hash": "85c88b12b953ad0ce60499121ef5d5e4097afcf2a4d2c3f8eee0e2881e6e1947"
+        },
+        {
+          "key": "flat-indexes",
+          "level": 2,
+          "semantic_hash": "c25e52dfb66be43ad958a687fd7b3ee9d2fbe2ab1d085199fec7a6fe342351c1"
+        },
+        {
+          "key": "index-url-and-extra-index-url",
+          "level": 2,
+          "semantic_hash": "4a4d9b2b45daf306ed2f056d5efc84857b21e95f7498c559b91d731039eed336"
+        }
+      ]
+    },
+    "concepts/preview.md": {
+      "provider": "github",
+      "sha256": "e031fb62c2b3c895c5eced42c06c03b76a87b49917b264e3c7ee729ae9afda01",
+      "sections": [
+        {
+          "key": "preview-features",
+          "level": 1,
+          "semantic_hash": "1b10afd73e4bd6a3777f63e26cf0b7e9df07f28874134f18321f649ee1af3e8f"
+        },
+        {
+          "key": "enabling-preview-features",
+          "level": 2,
+          "semantic_hash": "4c772549476fa488b6f8faff0117b7644db3c62e5513555c313255df77f342db"
+        },
+        {
+          "key": "using-preview-features",
+          "level": 2,
+          "semantic_hash": "1584b79c51c49a9acb38338e2949b2475acedf2bd32260c4ac05d397beca4e9d"
+        },
+        {
+          "key": "available-preview-features",
+          "level": 2,
+          "semantic_hash": "d2485bc1b7275519f288ccf177eae8cd4a9430484983d00a0fda85db1442eb5e"
+        },
+        {
+          "key": "disabling-preview-features",
+          "level": 2,
+          "semantic_hash": "5c377385c621abc000ea65bf277955e1e3cb5ec80f02843f356c468d384421ec"
+        }
+      ]
+    },
+    "concepts/projects/build.md": {
+      "provider": "github",
+      "sha256": "c38a8e6fd4b02dc2df6b325002c1bd9e6dca2fd50aa8536fe5a176b5edb89282",
+      "sections": [
+        {
+          "key": "building-distributions",
+          "level": 1,
+          "semantic_hash": "5511caef00245eb70696c83e3cafe92dfaa32f8a811f64cc17df5e1ecd91fab8"
+        },
+        {
+          "key": "using-uv-build",
+          "level": 2,
+          "semantic_hash": "49fed8054ffdf3a6220deb7e0667fe5dbcac4c6623592c18710d53087843fc14"
+        },
+        {
+          "key": "build-constraints",
+          "level": 2,
+          "semantic_hash": "07d45a0e4626604d02a2a3c80b0a7b1daba5184d6c872101b88786ff2b40a5a2"
+        },
+        {
+          "key": "preventing-publish-to-pypi",
+          "level": 2,
+          "semantic_hash": "cabe5c7c0f27a981d1404e0a6d010bbf0688464f1d42e39399468567b319c964"
+        }
+      ]
+    },
+    "concepts/projects/config.md": {
+      "provider": "github",
+      "sha256": "1833dbbf093d8d85c7125836cfc58eba76e8f2cd3b27c4664f21ab5055e96425",
+      "sections": [
+        {
+          "key": "configuring-projects",
+          "level": 1,
+          "semantic_hash": "3ee51a6c8b74554bc20eda339b984538c8f4f8ef6ea3fb64568fcf7ac1b70ffa"
+        },
+        {
+          "key": "python-version-requirement",
+          "level": 2,
+          "semantic_hash": "848083c3dee9a30b07db0c55f1b90a9900c75824734760059ccb989b5f4d8f8d"
+        },
+        {
+          "key": "entry-points",
+          "level": 2,
+          "semantic_hash": "8da07ce60f3797566c95d30ce5a06d9ead10a9217de50e31ffa59dbd0e5768cc"
+        },
+        {
+          "key": "command-line-interfaces",
+          "level": 3,
+          "semantic_hash": "c09b7e462a5c7d1c557188f992f47db89ce590ec0f7e3cf3cd261d34ccba00fd"
+        },
+        {
+          "key": "graphical-user-interfaces",
+          "level": 3,
+          "semantic_hash": "b05624bae2e9e4972c61af990840be16b3e8f262330a44a8cfdb92ffc58ff3cc"
+        },
+        {
+          "key": "plugin-entry-points",
+          "level": 3,
+          "semantic_hash": "dd5e41dece87a094f1ced9843deb639b71fe237e799ad0a28770449dd93a95d6"
+        },
+        {
+          "key": "build-systems",
+          "level": 2,
+          "semantic_hash": "da37eb76253a699f6c11de96923144924a0ef3824bda4076e24263ba4e12d649"
+        },
+        {
+          "key": "project-packaging",
+          "level": 2,
+          "semantic_hash": "c9acfc516fcc349288aa6035db1b3112786e36484d4bf129ebd81d80f36deedb"
+        },
+        {
+          "key": "project-environment-path",
+          "level": 2,
+          "semantic_hash": "3a0b488470bfbfe6c0696342fc39e4fe907a64f63a721db3275204a8704369ae"
+        },
+        {
+          "key": "build-isolation",
+          "level": 2,
+          "semantic_hash": "0394e6e393047777efbefb54adfa701cfd4185e910f4af34cd8baf9550630eb2"
+        },
+        {
+          "key": "augmenting-build-dependencies",
+          "level": 3,
+          "semantic_hash": "9ecce9c9e1c370a5fa1306beadcdb1326615dc22d88c5b205295405cadbdf080"
+        },
+        {
+          "key": "dynamic-metadata",
+          "level": 4,
+          "semantic_hash": "b19406075cfea83a3af0fac55cc02388d04b49113cdf01ef728d4adf2cc5d1e9"
+        },
+        {
+          "key": "disabling-build-isolation",
+          "level": 3,
+          "semantic_hash": "bc833929c6b1841c2deb1098ce80f2adf2b841b3cfe1467bcd81b8f3b741542d"
+        },
+        {
+          "key": "editable-mode",
+          "level": 2,
+          "semantic_hash": "264375caebd3ef6621dd386b9e5503a39371eae45990d79d0be311e970039c1f"
+        },
+        {
+          "key": "conflicting-dependencies",
+          "level": 2,
+          "semantic_hash": "f4eebaeefe2675b0ceaecef02b7a1b573efada20bedb0e7ae0da9d4ab929d9ac"
+        },
+        {
+          "key": "limited-resolution-environments",
+          "level": 2,
+          "semantic_hash": "609c6542b06dc693fbee0dd651cb8cc97ac431212fc05a04eda3a0d7ee2d321a"
+        },
+        {
+          "key": "required-environments",
+          "level": 2,
+          "semantic_hash": "183c6ccf353bf304366a40f9670521cf33033ec8747a8408e98569acad2b8a98"
+        }
+      ]
+    },
+    "concepts/projects/dependencies.md": {
+      "provider": "github",
+      "sha256": "35372b2144ea185c0ea34a0a4a6823bc60ec3d0874be356a107d268d63081915",
+      "sections": [
+        {
+          "key": "managing-dependencies",
+          "level": 1,
+          "semantic_hash": "d8676217c3c409ca9fd887447405fdb8df073efa203f719c04dd9a336fa0ef19"
+        },
+        {
+          "key": "dependency-fields",
+          "level": 2,
+          "semantic_hash": "3a2690b413678f39ebed329a08328d3550e90de5014eef4fc0e7bdffe264327f"
+        },
+        {
+          "key": "adding-dependencies",
+          "level": 2,
+          "semantic_hash": "998cb2edf698e1d3d64ca02ffcc4ed09a5fc9e0c865d01a8d21cb0fe2f19b7aa"
+        },
+        {
+          "key": "importing-dependencies-from-requirements-files",
+          "level": 3,
+          "semantic_hash": "0e8cc764a541e14df4d408d0c79cb95f25d3f7ca23617fdf002051067a932166"
+        },
+        {
+          "key": "removing-dependencies",
+          "level": 2,
+          "semantic_hash": "42bcef06065436e3bd00411f90fc33b4171202bb70e91c9aeed91d41284e2c7c"
+        },
+        {
+          "key": "changing-dependencies",
+          "level": 2,
+          "semantic_hash": "fdb3a356cf7c01c5916e29e0f3b1756d8db68b86f5784aee78de9b37ae3e3fff"
+        },
+        {
+          "key": "platform-specific-dependencies",
+          "level": 2,
+          "semantic_hash": "bb2c2ba534ff94d770637331b1d1779511bec617d8012b6cbd18a6927a2bb432"
+        },
+        {
+          "key": "project-dependencies",
+          "level": 2,
+          "semantic_hash": "e738f639a8b9aed41d95fa532c6b7aa162b69e2295aa8264a0a434cae9591487"
+        },
+        {
+          "key": "dependency-sources",
+          "level": 2,
+          "semantic_hash": "9e87ca84807756b4413ee340ee24ec34ab6c9292df5d00bd87b1b52d702bda5d"
+        },
+        {
+          "key": "index",
+          "level": 3,
+          "semantic_hash": "0ad2056053b21b0547bf8f7c8681681d914b84e2dee7c619ab9a0771701f44a2"
+        },
+        {
+          "key": "git",
+          "level": 3,
+          "semantic_hash": "4ae7aae02d37c03a3cbfc1827f158edfe98dd2436f162753f3e7ad62c2ba6e7b"
+        },
+        {
+          "key": "url",
+          "level": 3,
+          "semantic_hash": "2e4554283fe3b94a893c3801a8918312a941996fa63c34fedb6d22af4707901d"
+        },
+        {
+          "key": "path",
+          "level": 3,
+          "semantic_hash": "db69f6e784006d449ad2d79ee17d38ab788a71f3316e8629d8ca6524d8421402"
+        },
+        {
+          "key": "workspace-member",
+          "level": 3,
+          "semantic_hash": "4a241ed23d7dd14275f81e5c4d0de309b5030de58054cea5934216b013612dba"
+        },
+        {
+          "key": "platform-specific-sources",
+          "level": 3,
+          "semantic_hash": "c98f4168e51d7b096d46a903da57ec9e7a7d628b303452ad7fa813c1ac39c41b"
+        },
+        {
+          "key": "multiple-sources",
+          "level": 3,
+          "semantic_hash": "af6485642f4a94962bbd38b9efe17a68e3830fb5fb3ef1a1f6b6fa83e96dbaf3"
+        },
+        {
+          "key": "disabling-sources",
+          "level": 3,
+          "semantic_hash": "6b717e0eabfe0b528979c8b14993a5ef14878682e545529b41246f7de56e9954"
+        },
+        {
+          "key": "optional-dependencies",
+          "level": 2,
+          "semantic_hash": "cb01d91a79a657b98eac7dc73036c7b75e8acf17b5742a1ed3f441ac28fd1bbf"
+        },
+        {
+          "key": "development-dependencies",
+          "level": 2,
+          "semantic_hash": "24cf74f66c3e5363085ea92473a4125de7a6b6f2fec7d87c96bafa72626d1ba3"
+        },
+        {
+          "key": "dependency-groups",
+          "level": 3,
+          "semantic_hash": "a07cc72c79b53f5775eb39d9a2b2b7a923d122f2fa923339bb83dbf234ce98e8"
+        },
+        {
+          "key": "nesting-groups",
+          "level": 3,
+          "semantic_hash": "d43ab4e93b0798a9684c396c7b169afcfc0428ee624f2bd18cceb4abd1c76190"
+        },
+        {
+          "key": "default-groups",
+          "level": 3,
+          "semantic_hash": "f6063f49bc343155b912f27e4ef369a331f468cc46ac8f96b20323679e8aca12"
+        },
+        {
+          "key": "group-requires-python",
+          "level": 3,
+          "semantic_hash": "2177714ef14cfa8b61739f2d0818ef0f61233a6684f14bca54830932d9c955b0"
+        },
+        {
+          "key": "legacy-dev-dependencies",
+          "level": 3,
+          "semantic_hash": "31e94e36a49e773077cd5ce164119f1c205f27a12fd64291a1efae9cd09bd609"
+        },
+        {
+          "key": "build-dependencies",
+          "level": 2,
+          "semantic_hash": "4d7e3021a61e1b44452e818a62bb1a8112d0b77c706c7aeecc6340e6b9b7d0e2"
+        },
+        {
+          "key": "editable-dependencies",
+          "level": 2,
+          "semantic_hash": "7786dca691e112543eaa950371c61071264ad0fa2ebd7bd775a4a5455442c24d"
+        },
+        {
+          "key": "virtual-dependencies",
+          "level": 2,
+          "semantic_hash": "c25c45469d37a69469db6bc341733ad95ebafd63550a0452ebaf97536acd0881"
+        },
+        {
+          "key": "dependency-specifiers",
+          "level": 2,
+          "semantic_hash": "e21f554fcff6596e8432828e1b8097a0d54ab65c477dd367ce07f06c9f955dc1"
+        }
+      ]
+    },
+    "concepts/projects/export.md": {
+      "provider": "github",
+      "sha256": "583961d099f754972e360c645c74dd494e94c83cca80e8c47eefbcbba8a739c0",
+      "sections": [
+        {
+          "key": "exporting-a-lockfile",
+          "level": 1,
+          "semantic_hash": "1ec736eafa5e7fcc13ab584f30c50ba566a1db96597720e064d00b9ed1b12d49"
+        },
+        {
+          "key": "overview-of-export-formats",
+          "level": 2,
+          "semantic_hash": "0ac3f3451c064d07a117bdaa6cd1db803dbb2e91b9c5556d1a7079433ab176d6"
+        },
+        {
+          "key": "requirements.txt-format",
+          "level": 2,
+          "semantic_hash": "57912edfa6b83332951ebf6bdc95174c391cb362fe6ee2d830b5736d6ac64f41"
+        },
+        {
+          "key": "basic-usage",
+          "level": 3,
+          "semantic_hash": "3583c50172eb36a299e13d642ae5aa0ddca46626bfdb45438b1d587116ea4c6f"
+        },
+        {
+          "key": "pylock.toml-format",
+          "level": 2,
+          "semantic_hash": "b6fd6bd8c7248fa63fa1ab3be9f4da21914cd6746c0138e38eb365b99533ba72"
+        },
+        {
+          "key": "basic-usage",
+          "level": 3,
+          "semantic_hash": "ae9c3a8a5882898a07db75c915677e197fa0fed18ef2fd3b625333f5e62cd9fa"
+        },
+        {
+          "key": "cyclonedx-sbom-format",
+          "level": 2,
+          "semantic_hash": "210522c500881da15e9c3d450bd27fd1deb7070419f44c907ac18890c9e9cc9c"
+        },
+        {
+          "key": "what-is-cyclonedx",
+          "level": 3,
+          "semantic_hash": "48e8826e8874ce38244cc76a5dc4a3a97dfbd9861e69db299fcde59d5e352df2"
+        },
+        {
+          "key": "basic-usage",
+          "level": 3,
+          "semantic_hash": "0a5cbb0d8051cd0c8e58277bdbee35debce7387722bc0e725a2169b5b856de17"
+        },
+        {
+          "key": "sbom-structure",
+          "level": 3,
+          "semantic_hash": "55516fe9815da6916671028c041a6cb55726aa1e0ed80cfeb26daedb8f790fcf"
+        },
+        {
+          "key": "next-steps",
+          "level": 2,
+          "semantic_hash": "fedf503bd1609b93ec447dd0d17d553a1540f0db34a13f672e09cb140e279338"
+        }
+      ]
+    },
+    "concepts/projects/index.md": {
+      "provider": "github",
+      "sha256": "1f479134613d6051b7ef7cf9b6f56e6a49d201e3d676d9a7b505a71e44a2686c",
+      "sections": [
+        {
+          "key": "projects",
+          "level": 1,
+          "semantic_hash": "30794d85948b24988fdffffa0a84371f701042a2a1f32f0faba68fed4e4e5861"
+        }
+      ]
+    },
+    "concepts/projects/init.md": {
+      "provider": "github",
+      "sha256": "9fbe081b34c7973c8e8205e91c8a33d1498ff18c64a6ba2c2d0dac4dae10eec1",
+      "sections": [
+        {
+          "key": "creating-projects",
+          "level": 1,
+          "semantic_hash": "6beec6286cb6b58aeb6433bffa432b88c7ffd237d2026f8d90cbde64dbd03d16"
+        },
+        {
+          "key": "target-directory",
+          "level": 2,
+          "semantic_hash": "467afc154f03b6bca4c72653018c7d66f5d3d7b7c2301e2e78e7f8a081ef8aa5"
+        },
+        {
+          "key": "applications",
+          "level": 2,
+          "semantic_hash": "5d306bfb05dda5d827c043c999f49605bbb06a7fc348bcf89756778b68b4ed0e"
+        },
+        {
+          "key": "packaged-applications",
+          "level": 2,
+          "semantic_hash": "49fa4fc68a96546dbb5e09213350f0a577f6a737b2fc501b45fb616cec399663"
+        },
+        {
+          "key": "libraries",
+          "level": 2,
+          "semantic_hash": "05db1e10160320f850ec51d913101ce508de5fd55bbe866ee3cd6e6f1783cd58"
+        },
+        {
+          "key": "projects-with-extension-modules",
+          "level": 2,
+          "semantic_hash": "25af61165f8c8e1e02612f9f3b85dfd7db1b4cc086dcea0a24947e3232fedd1b"
+        },
+        {
+          "key": "creating-a-minimal-project",
+          "level": 2,
+          "semantic_hash": "561a1fd74107b752b978633ec110cb539333b36f7b304bececc526f6d609bdbd"
+        }
+      ]
+    },
+    "concepts/projects/layout.md": {
+      "provider": "github",
+      "sha256": "8394909baae493919268ebd8994e276fe9b920026bbf5a6221a9131f1720b4cb",
+      "sections": [
+        {
+          "key": "project-structure-and-files",
+          "level": 1,
+          "semantic_hash": "8112f215e4e44f210cf850d9159f43693fe64fbb6e1ca3fad8e6a0cc56df221f"
+        },
+        {
+          "key": "the-pyproject.toml",
+          "level": 2,
+          "semantic_hash": "acbccb91ea370143b14d63aa67d5cf96bdd11ecf0e9e68ce45850f729573ab83"
+        },
+        {
+          "key": "the-project-environment",
+          "level": 2,
+          "semantic_hash": "c13545c45e2f56cf0c37b99036e23f710356d6e800ba3a914841f8841f0e821e"
+        },
+        {
+          "key": "the-lockfile",
+          "level": 2,
+          "semantic_hash": "ba418d95171ce2d7ae507cdcb2caa94619784877a609f9862e555e09d278e447"
+        },
+        {
+          "key": "relationship-to-pylock.toml",
+          "level": 3,
+          "semantic_hash": "26574e2f46297bfacba297cbc4c2ae63a9f12b62a620674fef219217339249bb"
+        }
+      ]
+    },
+    "concepts/projects/run.md": {
+      "provider": "github",
+      "sha256": "b9c64e077a69916da739204486e6d47505b3919ac5581072a3f41d7e9da24a8e",
+      "sections": [
+        {
+          "key": "running-commands-in-projects",
+          "level": 1,
+          "semantic_hash": "cc66ae4b2dc4829561a2a581cfc79f1d7c8de8d2c552b3c82ee12a8467ff383b"
+        },
+        {
+          "key": "requesting-additional-dependencies",
+          "level": 2,
+          "semantic_hash": "2e0d7fa64a78b86fcb6e7a7558f73d116468975a35c3aeae4993683a39bdd3c8"
+        },
+        {
+          "key": "running-scripts",
+          "level": 2,
+          "semantic_hash": "1307469935520ac417d3a4bfa4cf03f22c2c01913d22dab5793c525cd92d4571"
+        },
+        {
+          "key": "legacy-scripts-on-windows",
+          "level": 2,
+          "semantic_hash": "8ac081dce846870aacd3b0627b701161d2414c1dac6f4222c62e9d80adf46b6d"
+        },
+        {
+          "key": "signal-handling",
+          "level": 2,
+          "semantic_hash": "0d0e758d4fc9129b33969f1d757b82efa6b4c45053dd3d07622d1985485666b1"
+        }
+      ]
+    },
+    "concepts/projects/sync.md": {
+      "provider": "github",
+      "sha256": "635b291e3af15fe872cc29beb2ae91e311a5b6f3549af8e26c872b1607831560",
+      "sections": [
+        {
+          "key": "locking-and-syncing",
+          "level": 1,
+          "semantic_hash": "8751ed7a4c9e79bd118ff00680a59a1dc45b1663250c15a0720191b79fc079f8"
+        },
+        {
+          "key": "automatic-lock-and-sync",
+          "level": 2,
+          "semantic_hash": "ad062c7db119c0a82efaf5f88d16b4e5e9cf2aa9cbe7567f5075d5f31e8fd63d"
+        },
+        {
+          "key": "checking-the-lockfile",
+          "level": 2,
+          "semantic_hash": "54edd08acd544fba157237a611397351b810737342c231dd310626d5dee41dac"
+        },
+        {
+          "key": "creating-the-lockfile",
+          "level": 2,
+          "semantic_hash": "23ce6651392a958fd4647b84c12c2aefe350987256c996472b1df0c41c55e75e"
+        },
+        {
+          "key": "syncing-the-environment",
+          "level": 2,
+          "semantic_hash": "1a769c587211c3d1dfa65b7ee47e5cbe3b81140f988f2938e782a22acdd33d6b"
+        },
+        {
+          "key": "editable-installation",
+          "level": 3,
+          "semantic_hash": "dcd39374de6336419f65a889782f954376e887960c054a2d70cbec5c390a2ab4"
+        },
+        {
+          "key": "handling-of-extraneous-packages",
+          "level": 3,
+          "semantic_hash": "ffca574a5483a5a4dce57d134b43142d6528bdcd6081a45c3f138d188b60b4ce"
+        },
+        {
+          "key": "syncing-optional-dependencies",
+          "level": 3,
+          "semantic_hash": "bd657d256f913c4ce540032e768903db93e04c0b413241c1468aabb88659f92e"
+        },
+        {
+          "key": "syncing-development-dependencies",
+          "level": 3,
+          "semantic_hash": "5f1f8e093705db5bd2f6cd3c921ce649b7e12943237aa0d2e9c0bb1b0dd39393"
+        },
+        {
+          "key": "upgrading-locked-package-versions",
+          "level": 2,
+          "semantic_hash": "2c8ef37b01603233e19372500ff3abe931ccc2bb2b97b376f1304ee756523176"
+        },
+        {
+          "key": "exporting-the-lockfile",
+          "level": 2,
+          "semantic_hash": "ad41af7dc9b5146540581676aea7784d77acc2111c9aadf7d7d2901ac35ea546"
+        },
+        {
+          "key": "partial-installations",
+          "level": 2,
+          "semantic_hash": "506a9abda0ec00f7c512d60bc36f1603bf411608d08fa6cc736003186b197c42"
+        },
+        {
+          "key": "malware-checks",
+          "level": 2,
+          "semantic_hash": "ec61dfc70b9ead05f2cc480837cf5ae87ee1ec452065f46b87cb81e2fb4365d6"
+        }
+      ]
+    },
+    "concepts/projects/workspaces.md": {
+      "provider": "github",
+      "sha256": "cf1a844545611097fd8e204fdf632ba1f2a53759761ea9ab220ab7b3b653a311",
+      "sections": [
+        {
+          "key": "using-workspaces",
+          "level": 1,
+          "semantic_hash": "28ab8816fe09fc5cc132f0aef1baebff1ff996591229949156eac216c3c4d0c5"
+        },
+        {
+          "key": "getting-started",
+          "level": 2,
+          "semantic_hash": "5da39f45dc7e881711d8efcb032b7b1380820f5a9b2b4853f2ec6677b9c9bfa9"
+        },
+        {
+          "key": "workspace-sources",
+          "level": 2,
+          "semantic_hash": "68f0562a860953ed7b4f2bb7c6f106581d51d4a0d102dd5cb4de02d182d5c501"
+        },
+        {
+          "key": "workspace-layouts",
+          "level": 2,
+          "semantic_hash": "3d555f990c2127324198d0f0988fd55308427f6b797696c87d5e749fcb476ec3"
+        },
+        {
+          "key": "when-not-to-use-workspaces",
+          "level": 2,
+          "semantic_hash": "bfbf71bc6badb0984d26dc7fcf6ddb81d101bd1b09fa847575d08162bed70ec4"
+        }
+      ]
+    },
+    "concepts/python-versions.md": {
+      "provider": "github",
+      "sha256": "84f08f416982f1033c2fff53e23f35f5cd6a947096f2c14dc334da2002a9d284",
+      "sections": [
+        {
+          "key": "python-versions",
+          "level": 1,
+          "semantic_hash": "db8c027c2e1d48f0c9af131e3df3003e6c94d341e666a9d8ec2f2d0975164182"
+        },
+        {
+          "key": "managed-and-system-python-installations",
+          "level": 2,
+          "semantic_hash": "fce766fdab684e884a599565342f7d14101ae71427b5ce0bf38ab3c8b079a3c2"
+        },
+        {
+          "key": "requesting-a-version",
+          "level": 2,
+          "semantic_hash": "e93b2846a7570ee0b5c43c65d3f6b11469fe9454dda49cdc8d9226ce64a9af5a"
+        },
+        {
+          "key": "python-version-files",
+          "level": 3,
+          "semantic_hash": "1de1cf4918335af8fe7e20540b4d790aa4aa11957d066e65c0b035e527969e2f"
+        },
+        {
+          "key": "installing-a-python-version",
+          "level": 2,
+          "semantic_hash": "487a2e0cf272db8045fa902c5c14997ec8d3523f3d54e24d1e82b8ca1a702c87"
+        },
+        {
+          "key": "installing-python-executables",
+          "level": 3,
+          "semantic_hash": "63a0f3fd40c1e20201d4bfd2e9c681f03b2e3f1cd56874db244a33cb81ff5696"
+        },
+        {
+          "key": "upgrading-python-versions",
+          "level": 2,
+          "semantic_hash": "9160a27833a3e9d4f73a26616ac8537246db26b9f03031b2ab13655a644d6b27"
+        },
+        {
+          "key": "minor-version-directories",
+          "level": 3,
+          "semantic_hash": "ef621b725c309703c0695b73bd9bec4baf6170779590774509ae203b85c74ddc"
+        },
+        {
+          "key": "project-python-versions",
+          "level": 2,
+          "semantic_hash": "6fab8d9e83dd565287df2bc3a14abd72fd582b8a7ba435c6931b8ee9d3ef2787"
+        },
+        {
+          "key": "viewing-available-python-versions",
+          "level": 2,
+          "semantic_hash": "e3bbe8c088db9cd8bad7feb2532fedee94e599d122b5e6d5190c5557bc64907d"
+        },
+        {
+          "key": "finding-a-python-executable",
+          "level": 2,
+          "semantic_hash": "cf4c4609214c5838e54593b01f202254e87a913e2b957be83755d0d3e2e75d97"
+        },
+        {
+          "key": "discovery-of-python-versions",
+          "level": 2,
+          "semantic_hash": "684c6b5759880b768e8a070c9d7f71cfa361ad213b6c0665d821d5429dfcf6d4"
+        },
+        {
+          "key": "python-pre-releases",
+          "level": 2,
+          "semantic_hash": "b596463e1402c65b7ebc38be7497874ac203c8b3c434a64b7446bca3aaeca88f"
+        },
+        {
+          "key": "free-threaded-python",
+          "level": 2,
+          "semantic_hash": "e75b0813684bb2b94ae4d7f6691f1bcfe768dfdf609b4b4e3cddb66155aa4a43"
+        },
+        {
+          "key": "debug-python-variants",
+          "level": 2,
+          "semantic_hash": "65bc1ffad1233e19042d892badd69de2d27b9dc1ad517eed818d7a026ed7f871"
+        },
+        {
+          "key": "disabling-automatic-python-downloads",
+          "level": 2,
+          "semantic_hash": "d10581347ef182d02350dd07d5b2add7c2f7cc3d823ac0c325351df5da342da1"
+        },
+        {
+          "key": "requiring-or-disabling-managed-python-versions",
+          "level": 2,
+          "semantic_hash": "26cd5247d280f4996eccc57f70e83d7a27a9dee023bf96d4a9e42d0f25d922af"
+        },
+        {
+          "key": "adjusting-python-version-preferences",
+          "level": 2,
+          "semantic_hash": "9caea57ae440b9254612c107d367946cf31f449ec592616aa560499dafb652ac"
+        },
+        {
+          "key": "python-implementation-support",
+          "level": 2,
+          "semantic_hash": "224a930217306746aa5e34a13598d6071dbf9fbe327d32e659d8aa69d897e0fc"
+        },
+        {
+          "key": "managed-python-distributions",
+          "level": 2,
+          "semantic_hash": "85d6f64fe8306953f3f178586d39f14a754e2c43ded15921fa9f0d9e473ed9c9"
+        },
+        {
+          "key": "cpython-distributions",
+          "level": 3,
+          "semantic_hash": "ed31d2b2af2c502ed37f2f4a8887b518d0e6e1118bc4b139d2382c2d50dc32b7"
+        },
+        {
+          "key": "pypy-distributions",
+          "level": 3,
+          "semantic_hash": "80a371f3edf2d57e809a971163155dcd06946a0a13af654311e63d1adaa1f752"
+        },
+        {
+          "key": "pyodide-distributions",
+          "level": 3,
+          "semantic_hash": "7c98efc7aa986353cde17573e46a9de16d963bec27812bdb8e9c0880e34e4f94"
+        },
+        {
+          "key": "transparent-x86-64-emulation-on-aarch64",
+          "level": 2,
+          "semantic_hash": "dfaca1c1666b5911faac9d17dbae79f276616c44deae02bf3d5b75a8a289d982"
+        },
+        {
+          "key": "registration-in-the-windows-registry",
+          "level": 2,
+          "semantic_hash": "3aff020ae9d70e836e984e5ba4a75e974270590a893dc6f12eade385da387bc0"
+        }
+      ]
+    },
+    "concepts/resolution.md": {
+      "provider": "github",
+      "sha256": "e33b63142aa6a2d9634a28133bd047359d16501e5c422d65bee1c8b726e4e583",
+      "sections": [
+        {
+          "key": "resolution",
+          "level": 1,
+          "semantic_hash": "c0ec06fb522ec11c7cb54d279ef27e6fa6534ad44e2f8d1c17da2993f9378b0e"
+        },
+        {
+          "key": "dependencies",
+          "level": 2,
+          "semantic_hash": "143b81522ff6ff03e918116eef65c00ef3100fcfee2c6142977740dbb40041bd"
+        },
+        {
+          "key": "basic-examples",
+          "level": 2,
+          "semantic_hash": "7863760d871cae567686dcaf39b17440b040b0ccac4b47e11a65ad308d8730cb"
+        },
+        {
+          "key": "platform-markers",
+          "level": 2,
+          "semantic_hash": "0d9724c1773066a8e54c91ba1c5625473fc25369ea7597ee1bf6c65acad5a036"
+        },
+        {
+          "key": "platform-specific-resolution",
+          "level": 2,
+          "semantic_hash": "c429524f4d9d0e20fb34294ea53f93feb362f1686667a96f1ea85868481d18a9"
+        },
+        {
+          "key": "universal-resolution",
+          "level": 2,
+          "semantic_hash": "8bf58b90717cb75e16fd33c368976344d4d18a43886e46ba64576c79ec0d5a9d"
+        },
+        {
+          "key": "limited-resolution-environments",
+          "level": 2,
+          "semantic_hash": "230b8357bf603da6992241ef47d18234eafeb2567d9344359f54c18a4439497a"
+        },
+        {
+          "key": "required-environments",
+          "level": 2,
+          "semantic_hash": "c7a9412ac9690780867b11c017a6969b529867c5e2ea8cc73b5e9909396b3052"
+        },
+        {
+          "key": "common-marker-values",
+          "level": 2,
+          "semantic_hash": "67cf88aac03d77bc1edba21d961a0508d07e38ce4b1debfc4991680c1c6e71df"
+        },
+        {
+          "key": "dependency-preferences",
+          "level": 2,
+          "semantic_hash": "ee77afb44787a8e47d4562a416b02b5a5d3075cf9c79b290a99c929fa554e521"
+        },
+        {
+          "key": "resolution-strategy",
+          "level": 2,
+          "semantic_hash": "c169730ce9855123ef85ad58f256b06679b798d7059c376322148f773392c174"
+        },
+        {
+          "key": "pre-release-handling",
+          "level": 2,
+          "semantic_hash": "f6a25c513315148a9b21708a92305153737b3982b585b2865b5de117c6649a86"
+        },
+        {
+          "key": "multi-version-resolution",
+          "level": 2,
+          "semantic_hash": "5995f049398e3721e7054f84a0618553e91e9fe145c799bcd7cbc73716d37031"
+        },
+        {
+          "key": "dependency-constraints",
+          "level": 2,
+          "semantic_hash": "1e7c75d2e3899210565d80d8deb3838e38c36212f897d6db31a618bc2df77f88"
+        },
+        {
+          "key": "dependency-overrides",
+          "level": 2,
+          "semantic_hash": "c25040e67f35ad16840cc003b6991157d52be9dfb40516532bff58596a4865aa"
+        },
+        {
+          "key": "dependency-metadata",
+          "level": 2,
+          "semantic_hash": "a8f4bda4544b6a95f07c95020370b08c667cc71da5c9b2e23e2c3da2f04b4835"
+        },
+        {
+          "key": "conflicting-dependencies",
+          "level": 2,
+          "semantic_hash": "381bcf287f64312f08583daafd8983b592bd2be91bb43cfa02d29da992f226ef"
+        },
+        {
+          "key": "lower-bounds",
+          "level": 2,
+          "semantic_hash": "32d46c8a0a58aad541329d26d3c434b2e1c7824092ebd003f9dcdeebd08d4637"
+        },
+        {
+          "key": "reproducible-resolutions",
+          "level": 2,
+          "semantic_hash": "b9e5005f52d708eece3b4a1c330d287c440fe759ae6f061d6edfbcb8678cdf01"
+        },
+        {
+          "key": "dependency-cooldowns",
+          "level": 2,
+          "semantic_hash": "300edfcdc979f5ad130cb7ba75629292597f4e856023ecdc11b89cee7fe8359a"
+        },
+        {
+          "key": "source-distribution",
+          "level": 2,
+          "semantic_hash": "4fdfd05c9c8636f94d78aaca1061ff4c2875efa0fefa0033b2eac9ef6980cd49"
+        },
+        {
+          "key": "lockfile-versioning",
+          "level": 2,
+          "semantic_hash": "8e50edfcf203d37c38a0a91ceeeb5fd0b5f52fcd5e8fd26f078ef9480d6af7a1"
+        },
+        {
+          "key": "learn-more",
+          "level": 2,
+          "semantic_hash": "3eebfc49c3c151c05ee62dc5d317414194b1a70ea33d9237bc6b6a2972728d4c"
+        }
+      ]
+    },
+    "concepts/tools.md": {
+      "provider": "github",
+      "sha256": "144bacf899273ef35251a4488a1f083c16d4d9ae12efd62c6616ab44ad7eff5f",
+      "sections": [
+        {
+          "key": "tools",
+          "level": 1,
+          "semantic_hash": "0f23ee541b6451ecd32bca0f3929b5b679dd736fff8eff0fc427cb5c718b8c03"
+        },
+        {
+          "key": "the-uv-tool-interface",
+          "level": 2,
+          "semantic_hash": "bdf090767357d9b59178324bd2aae94d88079ffe1a268597299420709aa622dd"
+        },
+        {
+          "key": "execution-vs-installation",
+          "level": 2,
+          "semantic_hash": "cca170cc58f00010169ce58c691ba76db67150346281e07ed34123981a9b96b8"
+        },
+        {
+          "key": "tool-environments",
+          "level": 2,
+          "semantic_hash": "81b03fb53897a81e60bd6108b4f49ff318ed210f0708bea2ad42e3ce71c9d3bc"
+        },
+        {
+          "key": "tool-versions",
+          "level": 2,
+          "semantic_hash": "76704676163b3dfbd6a8e6cd6a05f01ee370e1f17da2c10771d9fcc98741068c"
+        },
+        {
+          "key": "upgrading-tools",
+          "level": 2,
+          "semantic_hash": "608f0cc3fc3b68e210346bf840aa281dc41cf9767c98ed9ec0372a0f13622a15"
+        },
+        {
+          "key": "including-additional-dependencies",
+          "level": 2,
+          "semantic_hash": "712410e14a39c338fcff01078804813291e206f628fe9cb8c7ccf14ff9a76c5c"
+        },
+        {
+          "key": "installing-executables-from-additional-packages",
+          "level": 2,
+          "semantic_hash": "2b26617b68f4f60ff7e37a183f04a7da7dd334baeece813de25ac2168048567c"
+        },
+        {
+          "key": "python-versions",
+          "level": 2,
+          "semantic_hash": "41958d2aa8950c9b0b69adebf007629a2869b2687dcb6d831f7e684ce560f5dd"
+        },
+        {
+          "key": "tool-executables",
+          "level": 2,
+          "semantic_hash": "a811be3280fb29adb63d299827deb5c49765df32e7e5f01ded86d801fea72232"
+        },
+        {
+          "key": "overwriting-executables",
+          "level": 3,
+          "semantic_hash": "5fc38422e938733f62b9521c70d350120b1acff042e152742166b61d35fe713e"
+        },
+        {
+          "key": "relationship-to-uv-run",
+          "level": 2,
+          "semantic_hash": "3a804b8593be309f4fb1aab684bcf814cc69a35155fe26dc14c133f9625c1496"
+        }
+      ]
+    },
+    "getting-started/features.md": {
+      "provider": "github",
+      "sha256": "054cea65fcc1b93d8db80a8871447e97ae5f54ee92c38f3df459e8f465e0ed1b",
+      "sections": [
+        {
+          "key": "features",
+          "level": 1,
+          "semantic_hash": "7683409b83b220cb01bff52ac0d8f26ad6ff638dd006effb2fa19a06f93e2179"
+        },
+        {
+          "key": "python-versions",
+          "level": 2,
+          "semantic_hash": "93d1fb6c70710633f52d61b8b3aa2b02922aa0fce65fbefd8b3a498c55406993"
+        },
+        {
+          "key": "scripts",
+          "level": 2,
+          "semantic_hash": "7dcfcf6fba11c170632e56e92820e60486d06e174ba0eda7d78a9a1382ef7e41"
+        },
+        {
+          "key": "projects",
+          "level": 2,
+          "semantic_hash": "7296f228b04ef159af6a811c6e6526bc69ef59e2c255f40e9cdc35f4bbb72b89"
+        },
+        {
+          "key": "tools",
+          "level": 2,
+          "semantic_hash": "8d2bd09f453fc6a6754706a843f395ca0507c7bbe6e4d765e5e453a64eaa5825"
+        },
+        {
+          "key": "the-pip-interface",
+          "level": 2,
+          "semantic_hash": "50da6d7f0c045a8b91fad72cca3da70e973cf3f75de94ae3654d93dfcd0e55a4"
+        },
+        {
+          "key": "utility",
+          "level": 2,
+          "semantic_hash": "db955b9162ed604094d713a3b6dd0585e16f68ec752d19b920f865022b99a963"
+        },
+        {
+          "key": "next-steps",
+          "level": 2,
+          "semantic_hash": "b07604a49e360fb7c688244fe9e0c1cf51c49290104d39c90dcdd35f156fe78a"
+        }
+      ]
+    },
+    "getting-started/first-steps.md": {
+      "provider": "github",
+      "sha256": "71ccc31832388ea19cdfe98bdfd8a2a7652a8d10a8f208b0c73f60910e55394f",
+      "sections": [
+        {
+          "key": "first-steps-with-uv",
+          "level": 1,
+          "semantic_hash": "f61f10a831772b6b06f5178f4e8cbd2b742229e689b60aab4374ceea9f131b34"
+        },
+        {
+          "key": "next-steps",
+          "level": 2,
+          "semantic_hash": "48a7aaa481c666914b9c575c30674fed3f16275a355e58869aa8ec2b0a35211a"
+        }
+      ]
+    },
+    "getting-started/help.md": {
+      "provider": "github",
+      "sha256": "19708f72711b34fa7706451ba208eba4478ce393ab870cc51819a0346a7eb225",
+      "sections": [
+        {
+          "key": "getting-help",
+          "level": 1,
+          "semantic_hash": "6357088ab5e9c3926797f8c6c366f72c37fdd2628a3b507af75985f0a3e2e3f9"
+        },
+        {
+          "key": "help-menus",
+          "level": 2,
+          "semantic_hash": "5649a82e1c2987b58c88d4a6b2436a12f78211d0bbc6ca3076543081669f6dce"
+        },
+        {
+          "key": "displaying-verbose-output",
+          "level": 2,
+          "semantic_hash": "21e19414d964252739766f7afc0d108d894ed7fcf08edf39039bc3c7f3cd3639"
+        },
+        {
+          "key": "viewing-the-version",
+          "level": 2,
+          "semantic_hash": "090b169d6ba1543177bb980f4db3317b13f792912bfdd05374d4a1df828cc091"
+        },
+        {
+          "key": "troubleshooting-issues",
+          "level": 2,
+          "semantic_hash": "21e66c0198fd32072044278e8abd6e53bd636c64166002bc7a1f7bb2f29eec2a"
+        },
+        {
+          "key": "open-an-issue-on-github",
+          "level": 2,
+          "semantic_hash": "3453c38f1bca19c5570ad9b0bb71bb75cf1b97386500b843dba65c6d07c06e57"
+        },
+        {
+          "key": "chat-on-discord",
+          "level": 2,
+          "semantic_hash": "9445f7fcf62c07447483c7b894d667018ee28e4268d46bcd518b6c3b47fc744b"
+        }
+      ]
+    },
+    "getting-started/index.md": {
+      "provider": "github",
+      "sha256": "04e39dc5fe9695abb6b82637f2b57a8cf61ab74c612aad82ff88653e89276597",
+      "sections": [
+        {
+          "key": "getting-started",
+          "level": 1,
+          "semantic_hash": "78b8aa40687a787cabcbe88e836c81c9882ee1ac68d5e218698a6300c771bb13"
+        }
+      ]
+    },
+    "getting-started/installation.md": {
+      "provider": "github",
+      "sha256": "5928d5af5942deb39b86f4b0ee505bd3ab53d543f56e5b00561f17baebdcac04",
+      "sections": [
+        {
+          "key": "installing-uv",
+          "level": 1,
+          "semantic_hash": "ac1bc1bcef2152189386165fec6e3bb7465c5d923f840ea2badf1ef52ce6075b"
+        },
+        {
+          "key": "installation-methods",
+          "level": 2,
+          "semantic_hash": "c5a1c00a1228909630b9bdfa1fd65c46e04f78f80be349fca6fb450470ddab58"
+        },
+        {
+          "key": "standalone-installer",
+          "level": 3,
+          "semantic_hash": "94e66eab57b1f33e7ee520d2f762efbd72d9ae3e51a2880a0a557c9f0480f0f6"
+        },
+        {
+          "key": "pypi",
+          "level": 3,
+          "semantic_hash": "133e809a1aba62a553cc456a6538bb623678a9774d499f3bb6b90fc57a4a7392"
+        },
+        {
+          "key": "homebrew",
+          "level": 3,
+          "semantic_hash": "52e112b1571dd51177308ee3d23e5bc5d1d476e16a7890963977528ae07bffa0"
+        },
+        {
+          "key": "macports",
+          "level": 3,
+          "semantic_hash": "78b758c6fe9033bd91553fb8b7ded1b4c151f6c5d48cb26eabd218882f13d117"
+        },
+        {
+          "key": "winget",
+          "level": 3,
+          "semantic_hash": "d035343541f3f32d29fadaffd8445920305ff12f99de1768f189efca5e42a212"
+        },
+        {
+          "key": "scoop",
+          "level": 3,
+          "semantic_hash": "8f39fa9becd11b737236f6f88386b7aa2072a73b84c92cf3a4bdf57e0e33f442"
+        },
+        {
+          "key": "docker",
+          "level": 3,
+          "semantic_hash": "e9d5db6b6a0611eab29007e6a6a3a66dc994ec460827815cc0a15d7739e67c71"
+        },
+        {
+          "key": "github-releases",
+          "level": 3,
+          "semantic_hash": "e04e124ef695f001416d4e57fa5a759e35e35ff5797fbb0c3e5686fbdf00943b"
+        },
+        {
+          "key": "cargo",
+          "level": 3,
+          "semantic_hash": "e31100dfabe0fd8ad1afaab284ad6400536371d514653824b256d364f44489b3"
+        },
+        {
+          "key": "upgrading-uv",
+          "level": 2,
+          "semantic_hash": "c4cc4ed85ec43ce24da5b583324497c46f1c84e1acd76c94868ccc4e34bdeae9"
+        },
+        {
+          "key": "shell-autocompletion",
+          "level": 2,
+          "semantic_hash": "baf0b637af72fd7f23f1a3bdce4e0d26ce710d7cb0a2834982698d197401536a"
+        },
+        {
+          "key": "uninstallation",
+          "level": 2,
+          "semantic_hash": "5b928f64c2840215e09cf5b865c042ed567671eea158f016cd83dbb03b2805d7"
+        },
+        {
+          "key": "next-steps",
+          "level": 2,
+          "semantic_hash": "c28b9e158118b3549f85eaa46add35b7c5d1b3ab634d328e5e219bd013d2b815"
+        }
+      ]
+    },
+    "guides/index.md": {
+      "provider": "github",
+      "sha256": "1cbbe6aea4beeb2a96170ea383a9b14434b4b703a5cf642aa61c5f9200e5d2fe",
+      "sections": [
+        {
+          "key": "guides-overview",
+          "level": 1,
+          "semantic_hash": "f6626aaab939324ea2d9ee4a14976713f21d8ac68940591ae8e2ce5ab9d7e5c6"
+        }
+      ]
+    },
+    "guides/install-python.md": {
+      "provider": "github",
+      "sha256": "6d7dab576e446959b91686c871a2538aa527e00eb91416dc691ef2579196ea48",
+      "sections": [
+        {
+          "key": "installing-python",
+          "level": 1,
+          "semantic_hash": "27cf0984c6b189efcd02da085da8d12cd44a8978b7895fd5a8e22423af5ae36b"
+        },
+        {
+          "key": "getting-started",
+          "level": 2,
+          "semantic_hash": "b843721f2250c1c33c51786e4dd0cf89cd916fcae429334b1bb7f82fb1331758"
+        },
+        {
+          "key": "installing-a-specific-version",
+          "level": 2,
+          "semantic_hash": "68103428acf2f9324e515dd2722c63957366f9f4697abbd814c9fc72b8e232fd"
+        },
+        {
+          "key": "reinstalling-python",
+          "level": 2,
+          "semantic_hash": "126246118ca098cbee79699ddecd94260ddbf451b475fd8036e1547cb35e3cfc"
+        },
+        {
+          "key": "viewing-python-installations",
+          "level": 2,
+          "semantic_hash": "1445c54b3909018d82221e14fc9a2a91760351a0af61af06acf2ba95d03ff7d5"
+        },
+        {
+          "key": "automatic-python-downloads",
+          "level": 2,
+          "semantic_hash": "b5a20ab5201d479762e43529ee906bd45be33bbd3ef2c5810900e54f17928ec2"
+        },
+        {
+          "key": "using-existing-python-versions",
+          "level": 2,
+          "semantic_hash": "49de9e78fc77ab549b8df95fb89e8adb36a9cb5e29f71e1b3f28e80be75f8aae"
+        },
+        {
+          "key": "upgrading-python-versions",
+          "level": 2,
+          "semantic_hash": "19949d76dbe4801c4266479f109355bae1572dd594ff581c059f20bd509b192e"
+        },
+        {
+          "key": "next-steps",
+          "level": 2,
+          "semantic_hash": "a040a12f82b102208d69b55cd3dc8b7cd97c3d824930f6a0629467d17048cbc0"
+        }
+      ]
+    },
+    "guides/integration/aws-lambda.md": {
+      "provider": "github",
+      "sha256": "6f155585fedc91902aa016e43e23da02e9807df6c98a4db60916b4c6dd024448",
+      "sections": [
+        {
+          "key": "using-uv-with-aws-lambda",
+          "level": 1,
+          "semantic_hash": "a53984109791d12c6b2620f770c71c589be515c5463ae2d97b0ed8dedc7096a4"
+        },
+        {
+          "key": "getting-started",
+          "level": 2,
+          "semantic_hash": "61a82e347043e80ce61813822dfd9274685c71fe7288b86191a139b1394e1abc"
+        },
+        {
+          "key": "deploying-a-docker-image",
+          "level": 2,
+          "semantic_hash": "4198fd5eae32296604ea3af17a3df98de6b7f4bfe1efee7e84e01b57be55a896"
+        },
+        {
+          "key": "workspace-support",
+          "level": 3,
+          "semantic_hash": "b8c6dccaf998ea6827e6cf374de4bc835c2a88f86928719b366bead1be825214"
+        },
+        {
+          "key": "deploying-a-zip-archive",
+          "level": 2,
+          "semantic_hash": "e99f5e88d96b512ca14013a1d123164db63dfe0f9cfc0967cc3d323f751457e4"
+        },
+        {
+          "key": "using-a-lambda-layer",
+          "level": 3,
+          "semantic_hash": "131535a79fc7de43d818dd4971e88ebe5745dab3b63d03e6d43b269ef37d9737"
+        }
+      ]
+    },
+    "guides/integration/aws.md": {
+      "provider": "github",
+      "sha256": "f9abff7e71d4bf1b47102d9c262944f9458222d940a9b9b84294fc13bf5bb2d7",
+      "sections": [
+        {
+          "key": "aws-codeartifact",
+          "level": 1,
+          "semantic_hash": "1b57bb247b1efaa96e9e15ebe6127bd8f3bcd7ce4f1b2cd7d1a2b3f356343d75"
+        },
+        {
+          "key": "authenticate-with-an-aws-access-token",
+          "level": 2,
+          "semantic_hash": "ff272876f53d5a42d42cc6bea7e6d21013cb47b3c97fcb7d4dcd4bdfb7b4ffda"
+        },
+        {
+          "key": "authenticate-with-keyring-and-keyrings.codeartifact",
+          "level": 2,
+          "semantic_hash": "2496e30a09375f6571befe165e60c95b81381bb3de673210b96a0fc601273f26"
+        },
+        {
+          "key": "publishing-packages",
+          "level": 2,
+          "semantic_hash": "b1cb6f937c88ae5dcd8851de20f3f84525752de23d77443a37a3b3e40699b97c"
+        }
+      ]
+    },
+    "guides/integration/azure.md": {
+      "provider": "github",
+      "sha256": "81b8e0a544c9e1b973182127c0f60a6b644ab6edf03080c3629f75e9f0583c3a",
+      "sections": [
+        {
+          "key": "azure-artifacts",
+          "level": 1,
+          "semantic_hash": "b27216adbc20456e8a313f431f04ef5cfc616ecfccb1f028aa600ce8e2fcbf6a"
+        },
+        {
+          "key": "authenticate-with-an-azure-access-token",
+          "level": 2,
+          "semantic_hash": "95497382b74177885047c1212280fe47544de90d56feadd908448e0a9c2583cc"
+        },
+        {
+          "key": "authenticate-with-keyring-and-artifacts-keyring",
+          "level": 2,
+          "semantic_hash": "07895f31156340529ba74f2490ea22cfa2ced4a8ca0ddb397681647b0f43a478"
+        },
+        {
+          "key": "publishing-packages",
+          "level": 2,
+          "semantic_hash": "0757e9199425e7d5e47bf94ba036e158034483958d31d0ebdc90d673c749d8c1"
+        }
+      ]
+    },
+    "guides/integration/bazel.md": {
+      "provider": "github",
+      "sha256": "853d9934ce1e0b7b6ec2fa579c986fcd804afb62ea63c79fe32c897ff84ecfe2",
+      "sections": [
+        {
+          "key": "using-uv-with-bazel",
+          "level": 1,
+          "semantic_hash": "0cd71c234eee242e5e19c44d8b4edaeb25b7eb65481a2430436da32b8189d650"
+        },
+        {
+          "key": "authentication",
+          "level": 2,
+          "semantic_hash": "1dbe7135e52d9160fd594ca4f9680df21cbf3963cd037a94d2df1a917aae1107"
+        }
+      ]
+    },
+    "guides/integration/coiled.md": {
+      "provider": "github",
+      "sha256": "d2ed0c13b87c12c472ff06f119c8fbc0258aae6a8541f533d8dcb8fbfad62eb9",
+      "sections": [
+        {
+          "key": "using-uv-with-coiled",
+          "level": 1,
+          "semantic_hash": "fa715ff8cb8749f5c0fbf5e7ca112e62d9c96fc021ad729497d7d70d750c8cec"
+        },
+        {
+          "key": "managing-script-dependencies-with-uv",
+          "level": 2,
+          "semantic_hash": "3377094269176886a3fea9fd1dbf881f51effdb0f353c5ca759bc9642866841c"
+        },
+        {
+          "key": "running-scripts-on-the-cloud-with-coiled",
+          "level": 2,
+          "semantic_hash": "078b1eea0e49dec772682e8cc708647b01dc18ad392f5ba5c0d109938f4259e8"
+        }
+      ]
+    },
+    "guides/integration/dependabot.md": {
+      "provider": "github",
+      "sha256": "c44ac766acba762134a7ad00cc5b3f40c4466e71904806918e92dfb83e74f790",
+      "sections": [
+        {
+          "key": "dependabot",
+          "level": 1,
+          "semantic_hash": "db8bb473f8b40db9c6b29b60fae323c2fc944e356891724e5b589494bd020197"
+        },
+        {
+          "key": "dependency-cooldown",
+          "level": 2,
+          "semantic_hash": "035bc1bb79010006e242aa5b0f0d6a64efe9240fae3ca1bd8a81f76e25f899aa"
+        }
+      ]
+    },
+    "guides/integration/docker.md": {
+      "provider": "github",
+      "sha256": "1279dae92d0c347d924e79011d0aab91386ca22852cdca18f133272598f3925f",
+      "sections": [
+        {
+          "key": "using-uv-in-docker",
+          "level": 1,
+          "semantic_hash": "1d6b756d7bd66ea9e44d6e891f958498695fe9809ee20f9eb3405c1a6cfe35d6"
+        },
+        {
+          "key": "getting-started",
+          "level": 2,
+          "semantic_hash": "aede05f785964167ab9b988962ee1cf42cd08f2cb9608a153ea23a9d9068d7e9"
+        },
+        {
+          "key": "available-images",
+          "level": 3,
+          "semantic_hash": "09fefb999547225bb505496ac32e119ef61263c05d78199a4153bddc6de34859"
+        },
+        {
+          "key": "installing-uv",
+          "level": 3,
+          "semantic_hash": "2bbd5dd49969c8f202a0867a2b9d87a69234299a2a44f1db8efcdc64c8942f8f"
+        },
+        {
+          "key": "installing-a-project",
+          "level": 3,
+          "semantic_hash": "fe6c42dbc23e1e95280b17ee358d185c73477d61aecc1494e7934832ecefd6cb"
+        },
+        {
+          "key": "using-the-environment",
+          "level": 3,
+          "semantic_hash": "81752e59d944c48f751d86870571460ac2d429c2497d56339d3fd6da5e324037"
+        },
+        {
+          "key": "using-installed-tools",
+          "level": 3,
+          "semantic_hash": "340be7de1420b3cb89f315e5754021dafbf4c5d2aec280c63ed4d10bd82dd37c"
+        },
+        {
+          "key": "developing-in-a-container",
+          "level": 2,
+          "semantic_hash": "e52f487895bd7656083faa5e70e8e86d11381b31f22ad8e470abbfc1aab7e49a"
+        },
+        {
+          "key": "mounting-the-project-with-docker-run",
+          "level": 3,
+          "semantic_hash": "c4287ee9dbddb5dc91bc32f6ea0c5b87b27f0523672984e3f35cfca652f88f54"
+        },
+        {
+          "key": "configuring-watch-with-docker-compose",
+          "level": 3,
+          "semantic_hash": "7238899cccb30d9e37f37e57de35de791968168807db344647d2647d6f9d01a9"
+        },
+        {
+          "key": "optimizations",
+          "level": 2,
+          "semantic_hash": "c6a03dbea1c8ac95bd37ecb2681bbeb3e8d8ff2ca36ae541004489625b86b181"
+        },
+        {
+          "key": "compiling-bytecode",
+          "level": 3,
+          "semantic_hash": "7b249dc712568c604f171c6ad671a057f215000b5e0c623af56605e28b6cace5"
+        },
+        {
+          "key": "caching",
+          "level": 3,
+          "semantic_hash": "328a8587c76dfee0edb3c9033b5678896eb6967c668d75216f8f0e3fad9c7491"
+        },
+        {
+          "key": "intermediate-layers",
+          "level": 3,
+          "semantic_hash": "bf4a16a5386d4abce2de13f3e1e3b4a2be479229c05f76a3a0ae6ff9776a8dcc"
+        },
+        {
+          "key": "intermediate-layers-in-workspaces",
+          "level": 4,
+          "semantic_hash": "b910d28d8ea19e74fab0654612e723116bd9653598e4ee1f5a676b588a1951f2"
+        },
+        {
+          "key": "non-editable-installs",
+          "level": 3,
+          "semantic_hash": "6cb0f9133c05887c6dc8f6a536c2db3e4190a2c95b8ece5914b440a43b97cf67"
+        },
+        {
+          "key": "using-uv-temporarily",
+          "level": 3,
+          "semantic_hash": "18d4c9c26e650f1bd9dfc28dbbd44db954f4416d40df97a09d60e0b2ccd361c1"
+        },
+        {
+          "key": "using-the-pip-interface",
+          "level": 2,
+          "semantic_hash": "de5d1dc22a1bd512c2eeda8c8e8b5121b14c89f6f6af902702b2a61a07d99474"
+        },
+        {
+          "key": "installing-a-package",
+          "level": 3,
+          "semantic_hash": "5afb9af1c37b7c141619d0dbb4b7a1733dcf76bff1758b2025b039a69772042c"
+        },
+        {
+          "key": "installing-requirements",
+          "level": 3,
+          "semantic_hash": "97dd0f72ca897d58281b00f093f91df6e276c40c407e401b9cb761c5632348b6"
+        },
+        {
+          "key": "installing-a-project",
+          "level": 3,
+          "semantic_hash": "9e76ae056d6e928905d1a2c5d7c7918ad1135939f6d24c5245138e86c4e0bb60"
+        },
+        {
+          "key": "verifying-image-provenance",
+          "level": 2,
+          "semantic_hash": "16747ad8675fba4e450666bb0945950726401c7fd074fbce7a93bb66c9fb0d40"
+        }
+      ]
+    },
+    "guides/integration/fastapi.md": {
+      "provider": "github",
+      "sha256": "b0dcf900f33bd4868031a5673c574ee9141a3f7bf20700e9aedc1a57adaed52e",
+      "sections": [
+        {
+          "key": "using-uv-with-fastapi",
+          "level": 1,
+          "semantic_hash": "58c322f39d5bcb4a48d0cf1385efa8fbc72983cf27cac2a316d83ca9ac7aedd7"
+        },
+        {
+          "key": "migrating-an-existing-fastapi-project",
+          "level": 2,
+          "semantic_hash": "a311fc697cf0f9d3fe45259858abe80af46a82f19756ba5ab6a0e660446e0f33"
+        },
+        {
+          "key": "deployment",
+          "level": 2,
+          "semantic_hash": "76d2284ecb739b260cd0a82dbfe0307f71d83c9311c3f6b73e01e3d13fbdd324"
+        }
+      ]
+    },
+    "guides/integration/github.md": {
+      "provider": "github",
+      "sha256": "097066e445e70f02356ca03c7ad75c3724aeddd4b49e29c0d027a0887040f027",
+      "sections": [
+        {
+          "key": "using-uv-in-github-actions",
+          "level": 1,
+          "semantic_hash": "765ce7f69705f80421925f9243ede65fbca05076c48cd6f9ebfcf2d1b9eeb56c"
+        },
+        {
+          "key": "installation",
+          "level": 2,
+          "semantic_hash": "d12d2ed173189a179dfe73f4964f858953f173edebcff05b6e37b5ded52a2ef3"
+        },
+        {
+          "key": "setting-up-python",
+          "level": 2,
+          "semantic_hash": "83bb159f2cb0f2447301bd40ab66b138b8ced96a7f2968305b8bad35e42b6772"
+        },
+        {
+          "key": "multiple-python-versions",
+          "level": 2,
+          "semantic_hash": "0d26cef45e1ac041b4236304b5688d20e4ae807d5e58e21b6dcf058b2c8eb2a6"
+        },
+        {
+          "key": "syncing-and-running",
+          "level": 2,
+          "semantic_hash": "caf8fb271c5b10020e05da5f5b4a81de593c27cb7004d54fbca747f7e8d32c57"
+        },
+        {
+          "key": "caching",
+          "level": 2,
+          "semantic_hash": "b2307f0fd0fc3236d981d12d17eeb3b520e9b589932585ae7be5df6461b27732"
+        },
+        {
+          "key": "using-uv-pip",
+          "level": 2,
+          "semantic_hash": "f3b3a4c24952a4203bc52fb56ee256fed4e823e99b39612253a760fd875cd139"
+        },
+        {
+          "key": "private-repos",
+          "level": 2,
+          "semantic_hash": "9a1e0a911b89d46019cc8c2d7cd6fd7a6feb67a555ba6729025d8c77632b6325"
+        },
+        {
+          "key": "publishing-to-pypi",
+          "level": 2,
+          "semantic_hash": "9ee158a012959c19389f68af3a3555f27971e2a6f0399a14f450c6e372f52bae"
+        }
+      ]
+    },
+    "guides/integration/gitlab.md": {
+      "provider": "github",
+      "sha256": "af5ec21545f2be9ae9e7646d8f96a10064d0dfab3a218c7a0b632e7ad49c5fa9",
+      "sections": [
+        {
+          "key": "using-uv-in-gitlab-cicd",
+          "level": 1,
+          "semantic_hash": "dfc6967476ac81e127740645a820ce550c481aeab9bc8f49d4bebf071418832b"
+        },
+        {
+          "key": "using-the-uv-image",
+          "level": 2,
+          "semantic_hash": "ba86b73e192ef9a9c121ec6bc073fb840ac6500bff8f3a65a4728678726dc139"
+        },
+        {
+          "key": "caching",
+          "level": 2,
+          "semantic_hash": "1bbb5c8cf6b6513997f5826130fbca9dd02f90c8335d61bba5c50cb5420d2294"
+        },
+        {
+          "key": "using-uv-pip",
+          "level": 2,
+          "semantic_hash": "0b1368568fd1464458b108d2fc2f2d236742cbc6017880add2d2436692a55cde"
+        }
+      ]
+    },
+    "guides/integration/google.md": {
+      "provider": "github",
+      "sha256": "4dc9004041990128166835924acd8f0bd1d7220c58a973c5e3347f1b2573c906",
+      "sections": [
+        {
+          "key": "google-artifact-registry",
+          "level": 1,
+          "semantic_hash": "35ed68aeb965b71fec61770fe9b7de12bfd036153360b339b57a95f4022c9588"
+        },
+        {
+          "key": "authenticate-with-a-google-access-token",
+          "level": 2,
+          "semantic_hash": "d8798b101051d5e1ebafb7e5025308a48073829117755d71c0c02e993c67727a"
+        },
+        {
+          "key": "authenticate-with-keyring-and-keyrings.google-artifactregistry-auth",
+          "level": 2,
+          "semantic_hash": "8c8e703bdd4bac61e5b1730aae834909d177187a98c46749c88069e59251c5f2"
+        },
+        {
+          "key": "publishing-packages",
+          "level": 2,
+          "semantic_hash": "897deb3487c3515fe2c6bd234c6875d222f5f8cf1a9335659a48412f6be3da09"
+        }
+      ]
+    },
+    "guides/integration/index.md": {
+      "provider": "github",
+      "sha256": "dc9333d1299ca5f5f221009d973863cd5caca17a28a5c296e304079aa0787dc0",
+      "sections": [
+        {
+          "key": "integration-guides",
+          "level": 1,
+          "semantic_hash": "b95b5b7dc6e98e417e0b0d1653bd7db8453ec301efc90265aff36a06d6e25a4d"
+        }
+      ]
+    },
+    "guides/integration/jfrog.md": {
+      "provider": "github",
+      "sha256": "23113cb48b0572db892009027e8aa98b19002bad898c628477d40efc4a7f8ba8",
+      "sections": [
+        {
+          "key": "jfrog-artifactory",
+          "level": 1,
+          "semantic_hash": "b91ee3fac1b2d5c0abeb925232b310051cb2b6bc59da5bfdc33a6d40fc30b52b"
+        },
+        {
+          "key": "authenticate-with-username-and-password",
+          "level": 2,
+          "semantic_hash": "6e7b30c5153c7dd7a7ba5cb94c643e86e0c17a380249b807f52457851a7916b1"
+        },
+        {
+          "key": "authenticate-with-jwt-token",
+          "level": 2,
+          "semantic_hash": "c24f518e85afaf6af5720ae597b86cb23147624adca53ad1a6a359552cdec751"
+        },
+        {
+          "key": "publishing-packages",
+          "level": 2,
+          "semantic_hash": "fb2ecaec0495fb58a04c6910f6e616268bcd8abe22dd3d010fa7381385f69639"
+        }
+      ]
+    },
+    "guides/integration/jupyter.md": {
+      "provider": "github",
+      "sha256": "4b964789b9dd79a9bc0b5afb0e71d762731723f7b1e036df4eb8c91e53245824",
+      "sections": [
+        {
+          "key": "using-uv-with-jupyter",
+          "level": 1,
+          "semantic_hash": "69e17d2ec611dc04f190b7666d664e08b7c44740b06e39f7b9fea59bc424f946"
+        },
+        {
+          "key": "using-jupyter-within-a-project",
+          "level": 2,
+          "semantic_hash": "937e379e6b7ffab1573bfb854d737bfad0d3b8a851c40a67ce6dbde201986da7"
+        },
+        {
+          "key": "creating-a-kernel",
+          "level": 3,
+          "semantic_hash": "6f0e05afc47ea420f1f9259cd1adb8ba6ca255b55edcd7a24210039348712b8d"
+        },
+        {
+          "key": "installing-packages-without-a-kernel",
+          "level": 3,
+          "semantic_hash": "8e46804faff0e46518b9f06cdc9bc76559c7607d44a7e79ddc4074ca383745e1"
+        },
+        {
+          "key": "using-jupyter-as-a-standalone-tool",
+          "level": 2,
+          "semantic_hash": "68494775c80e729b655db7d4c4eea84166d58190c21995c9209f27d59e95ab58"
+        },
+        {
+          "key": "using-jupyter-with-a-non-project-environment",
+          "level": 2,
+          "semantic_hash": "f1c815eebc25e3f0fb1484648d3419c2c15b02dd21c5333d20b4840084664c97"
+        },
+        {
+          "key": "using-jupyter-from-vs-code",
+          "level": 2,
+          "semantic_hash": "ff75e8cd2de1d3cf21af8106501c2369dbdab6838944a846350e0855e641d025"
+        }
+      ]
+    },
+    "guides/integration/marimo.md": {
+      "provider": "github",
+      "sha256": "7db3d1b2cd324a92db92fde88592db0d203e5c92d1ae5ac7a364440fcd268522",
+      "sections": [
+        {
+          "key": "using-uv-with-marimo",
+          "level": 1,
+          "semantic_hash": "a6143af2cf0d713408caf129134a34538317b91b6b7b7beed0bb59323c508a6e"
+        },
+        {
+          "key": "using-marimo-as-a-standalone-tool",
+          "level": 2,
+          "semantic_hash": "3fe70d2c65c1f72e1d92cb145f60b9a1f37f622cb6160927055d5bf42b81342c"
+        },
+        {
+          "key": "using-marimo-with-inline-script-metadata",
+          "level": 2,
+          "semantic_hash": "bcab51fa02235192bc2ea9f39768f06ef2018048a2923c2379b6804372ae4542"
+        },
+        {
+          "key": "using-marimo-within-a-project",
+          "level": 2,
+          "semantic_hash": "645b7420a01fdb06682333ea4aedee530fd96ea23681c33c27e64b63afce70f2"
+        },
+        {
+          "key": "using-marimo-in-a-non-project-environment",
+          "level": 2,
+          "semantic_hash": "caa204aa2863a2f674159270d46a6fb3082083b2ef8129dddfdaaf4cbc996573"
+        },
+        {
+          "key": "running-marimo-notebooks-as-scripts",
+          "level": 2,
+          "semantic_hash": "fe708b948c20778176cab24ea1377fb2b2fa0d388d6e8298db6910b928a01bd1"
+        }
+      ]
+    },
+    "guides/integration/pre-commit.md": {
+      "provider": "github",
+      "sha256": "3c08c390f16a88aa93c190e859b9ed9d293a140d9cf3339430c2e69c6a6e1953",
+      "sections": [
+        {
+          "key": "using-uv-in-pre-commit",
+          "level": 1,
+          "semantic_hash": "b168bc2b1c16f51e6c29fb100865aa238ca85c85e3e40a23295296bcc19681c8"
+        }
+      ]
+    },
+    "guides/integration/pytorch.md": {
+      "provider": "github",
+      "sha256": "535877423834f1b2e7bee401d69ae6d6f1f976435a9f5db361d68b1f55362d03",
+      "sections": [
+        {
+          "key": "using-uv-with-pytorch",
+          "level": 1,
+          "semantic_hash": "16e5cfda935b9e6d20cb80cc7faad8a6e776a66e38559026ecd1fdcd788901f8"
+        },
+        {
+          "key": "installing-pytorch",
+          "level": 2,
+          "semantic_hash": "cae47090ea3f77922b65f806d7ab07a7945d01094b9490b8c14a66ef8417b3e7"
+        },
+        {
+          "key": "using-a-pytorch-index",
+          "level": 2,
+          "semantic_hash": "9a52241586784b7a9547810a329c60935ba4a5e3f14ee40818ab83deb455e12f"
+        },
+        {
+          "key": "configuring-accelerators-with-environment-markers",
+          "level": 2,
+          "semantic_hash": "a7833e197db7896d033bc905c0a23c4eab1bb4f24f98e9c8118c21ec9cc41d41"
+        },
+        {
+          "key": "configuring-accelerators-with-optional-dependencies",
+          "level": 2,
+          "semantic_hash": "e053dc4e547612db4fadc1745e8aea36d0cd654fc30b11dace8118763329359d"
+        },
+        {
+          "key": "the-uv-pip-interface",
+          "level": 2,
+          "semantic_hash": "2a5b429975977123aa9030e94bd34fd18c20b54948fba32fb87ee1ba905e017e"
+        },
+        {
+          "key": "automatic-backend-selection",
+          "level": 2,
+          "semantic_hash": "f6010563070fa2a3e96daeb027bc6cbc5cebdb76a38cbc6ef1501fc2c9393476"
+        }
+      ]
+    },
+    "guides/integration/renovate.md": {
+      "provider": "github",
+      "sha256": "cf4994af01ddd12002310dbd7be5defcfb884fb14bf4e217b9d5be9f34423a2d",
+      "sections": [
+        {
+          "key": "renovate",
+          "level": 1,
+          "semantic_hash": "1a4257ff695ed0921d95e05ce3c4c5113103c54f3b91b2e107e4aa2bc719a46c"
+        },
+        {
+          "key": "uv.lock-output",
+          "level": 2,
+          "semantic_hash": "05bf03e2023e1f25ae9e8d4cee14b152d8262cdfd49d452bca7b9cf90f7defa1"
+        },
+        {
+          "key": "inline-script-metadata",
+          "level": 2,
+          "semantic_hash": "fff637b06b849fac4cf140a0bdb86fa5299ed80b1307c65e510978c30835de49"
+        },
+        {
+          "key": "dependency-cooldown",
+          "level": 2,
+          "semantic_hash": "8eeba44323ed150676c8c085ad22ca35362b32a5949470e06cc064510df0bdeb"
+        }
+      ]
+    },
+    "guides/migration/index.md": {
+      "provider": "github",
+      "sha256": "57ca37adacbd9dd86198cf9a7bf2e30605ce22eae88499c1d8bf9da1e86ea278",
+      "sections": [
+        {
+          "key": "migration-guides",
+          "level": 1,
+          "semantic_hash": "69e7bdd14f1aea75518cd32e7adadd3e24d1c877e39cd95a27fc183700e2b96b"
+        }
+      ]
+    },
+    "guides/migration/pip-to-project.md": {
+      "provider": "github",
+      "sha256": "cfb752dec8dcb0c3c5c4b41a765e457d892ca836e676ced29ed4527c34b44dd0",
+      "sections": [
+        {
+          "key": "migrating-from-pip-to-a-uv-project",
+          "level": 1,
+          "semantic_hash": "6e8e58a900e79ec9444ee827e66b4b48dedcce250d01f5f6115435414793ed2f"
+        },
+        {
+          "key": "understanding-pip-workflows",
+          "level": 2,
+          "semantic_hash": "1518564d44d7640fdcb2db93e54244e841093a4c466518b426e3aecae29b6ffd"
+        },
+        {
+          "key": "project-dependencies",
+          "level": 3,
+          "semantic_hash": "d32cd9eef39265167883a70ec6d868ec97e281be35f0ef021e47b2b5e14b01fc"
+        },
+        {
+          "key": "requirements-files",
+          "level": 3,
+          "semantic_hash": "52cfb73be2a514939f1854778ea4b42fc4dbe945f5f6bb249647d27c5afc04ad"
+        },
+        {
+          "key": "development-dependencies",
+          "level": 3,
+          "semantic_hash": "2bf36beb625eb56cf4c067708bdec7233774ceab22310b3ed571bd64e9444435"
+        },
+        {
+          "key": "platform-specific-dependencies",
+          "level": 3,
+          "semantic_hash": "8f4eb87a71ff4fcdff0b5ef0aa2f446d584b168110174aef02deeb3e8cb0e457"
+        },
+        {
+          "key": "migrating-to-a-uv-project",
+          "level": 2,
+          "semantic_hash": "e5b86b1785664fd993a660af1ac35c2b1cde80b5bd99c5d20015955e83b51c0b"
+        },
+        {
+          "key": "the-pyproject.toml",
+          "level": 3,
+          "semantic_hash": "49ba1b0f5f2128caf86588db9a19ccb23be664513cb5aa62e72be3cb25c6a940"
+        },
+        {
+          "key": "the-uv-lockfile",
+          "level": 3,
+          "semantic_hash": "944d571d0ca7102dd9d6ce1d01e44acc4f6efa2223b69b35fb9215127cbd83b3"
+        },
+        {
+          "key": "importing-requirements-files",
+          "level": 3,
+          "semantic_hash": "452559d555b62d0de124f39bda71a4c4fbaa56c192cc0b2c0326d1f014b33e74"
+        },
+        {
+          "key": "importing-platform-specific-constraints",
+          "level": 4,
+          "semantic_hash": "3b539c43c1fe019fac62368ab8c92538e2d1b879e0e5390e636832248890b4e0"
+        },
+        {
+          "key": "importing-development-dependency-files",
+          "level": 4,
+          "semantic_hash": "f0a907aac4d71c3c50c562ae89850e2e0575209f9a3c3002340e1f6816ae62d9"
+        },
+        {
+          "key": "importing-dependency-sources",
+          "level": 4,
+          "semantic_hash": "823e1ae8c90df04797bc4a7232735218533484339ad07f761419f991cb260255"
+        },
+        {
+          "key": "project-environments",
+          "level": 3,
+          "semantic_hash": "384bcf4574680057b106105beb716a712f27b8795aef89dd4055a429e7dae99c"
+        },
+        {
+          "key": "next-steps",
+          "level": 2,
+          "semantic_hash": "08e3a3d7a164d74ff71e29f6af8552c53dd619f6cac391abc1cd6789b62d9d70"
+        }
+      ]
+    },
+    "guides/package.md": {
+      "provider": "github",
+      "sha256": "b89e600c715d3e2f5ead8a84701c5988ea9dc0d4a63249112392a20fd83a8b90",
+      "sections": [
+        {
+          "key": "building-and-publishing-a-package",
+          "level": 1,
+          "semantic_hash": "aa09313930493d08244cd981f13bf1f91db5b2c721e0be711d3c84474a92163e"
+        },
+        {
+          "key": "preparing-your-project",
+          "level": 2,
+          "semantic_hash": "ef1e0780ab83482167ce4d52606fd9b86f16066cd3849f6951ddd996a7e9bd23"
+        },
+        {
+          "key": "building-your-package",
+          "level": 2,
+          "semantic_hash": "b813be556814403dced9d3f29e765622bce663aa0da7aa271c039529aaf251ed"
+        },
+        {
+          "key": "updating-your-version",
+          "level": 2,
+          "semantic_hash": "467be79bc83ef867d2a365c5baa079426c874a5c93f8f5ef31a579ae413c30e9"
+        },
+        {
+          "key": "publishing-your-package",
+          "level": 2,
+          "semantic_hash": "1c53b901787dd7c597594f7226e6c9bc7065e7d91640318f154e9f67531b6008"
+        },
+        {
+          "key": "uploading-attestations-with-your-package",
+          "level": 3,
+          "semantic_hash": "aaef2a0aa414eed59061ab2a35d5f26bc67fb0e35e8fd1bbba6cbd410339fa5d"
+        },
+        {
+          "key": "installing-your-package",
+          "level": 2,
+          "semantic_hash": "bea6dfca297e4bc1a0203de705b2775fbc4cbc506435fc0ffd809208f0e2d178"
+        },
+        {
+          "key": "next-steps",
+          "level": 2,
+          "semantic_hash": "20f22789601169574f2675428028f47c2ff5f7a6343497938e3082624adb89e8"
+        }
+      ]
+    },
+    "guides/projects.md": {
+      "provider": "github",
+      "sha256": "e9cb80b016201895e0d0cc883304ae869bce4e46200c8c823186ab6eaef87da1",
+      "sections": [
+        {
+          "key": "working-on-projects",
+          "level": 1,
+          "semantic_hash": "7af46d89203e3f950a768c9fd7c847b4b7d4d22a15d89ab2fd9f22b49f4a5897"
+        },
+        {
+          "key": "creating-a-new-project",
+          "level": 2,
+          "semantic_hash": "3aae5b2e12ebfcfe5b990381d5083bbc0efdb66bdb30ec08347f14dfb6f28293"
+        },
+        {
+          "key": "project-structure",
+          "level": 2,
+          "semantic_hash": "ab783446b3400b4cdf0eb2ff3bfe66d1ec0df05629702af33a62557dae310e52"
+        },
+        {
+          "key": "pyproject.toml",
+          "level": 3,
+          "semantic_hash": "8f6e553cda39be710e58f8ad8d8fb7734c7a46c51628b6034229cae4467187a9"
+        },
+        {
+          "key": "python-version",
+          "level": 3,
+          "semantic_hash": "d53f3033094ba0a08b61bf0c0333f0d403974ae88782f3505af1da5e45dd6f49"
+        },
+        {
+          "key": "venv",
+          "level": 3,
+          "semantic_hash": "8bb07caaa1d203e349c57eae7b19a2cf3e519ef0f67192d02c438e902c1ec334"
+        },
+        {
+          "key": "uv.lock",
+          "level": 3,
+          "semantic_hash": "d5a5236d5bac88e59c1be9eac92b054e9035f39f8f078354be03284a00fbabaf"
+        },
+        {
+          "key": "managing-dependencies",
+          "level": 2,
+          "semantic_hash": "a1c3a8234b01faed0e84fb8d25744b2c6fe7caa781c196036668de1bcb3c2d54"
+        },
+        {
+          "key": "viewing-your-version",
+          "level": 2,
+          "semantic_hash": "8341da4d89d54a983f984b95c43760a4b1596a7d40ba2e12d750d41317103a90"
+        },
+        {
+          "key": "running-commands",
+          "level": 2,
+          "semantic_hash": "03a60944b31e68b306a4783d46f4ea83cfec15683b4686a2818afbdef51616c0"
+        },
+        {
+          "key": "building-distributions",
+          "level": 2,
+          "semantic_hash": "b9ed8fb2a2b588656302c4037ca207a16086828aa7892d65739a59da107d56a1"
+        },
+        {
+          "key": "next-steps",
+          "level": 2,
+          "semantic_hash": "dd962452fbbfc942915c73626441242f786cafe67065f5a0dd03beafd04d1c79"
+        }
+      ]
+    },
+    "guides/scripts.md": {
+      "provider": "github",
+      "sha256": "a2d8f384fc9ab1245ac486a84a8373646d4034c3d87848cc2b9b600714eb78ff",
+      "sections": [
+        {
+          "key": "running-scripts",
+          "level": 1,
+          "semantic_hash": "3f9285ef4201dfc45a09ae4996659e9d70abbc5869bf20412835295e37361ae8"
+        },
+        {
+          "key": "running-a-script-without-dependencies",
+          "level": 2,
+          "semantic_hash": "bde50f7cab54fb94110a84a6f13ba4e5a193930f312e5dbab4f46933f5ffaaa2"
+        },
+        {
+          "key": "running-a-script-with-dependencies",
+          "level": 2,
+          "semantic_hash": "547d0b78383f4276c568b96b265872e1982fc1e24c412db2cc036e82a7fd528b"
+        },
+        {
+          "key": "creating-a-python-script",
+          "level": 2,
+          "semantic_hash": "3bdd0fe8b849033cd32193e05abbe59365676eb5e4962c0da1ce4a69dad504d5"
+        },
+        {
+          "key": "declaring-script-dependencies",
+          "level": 2,
+          "semantic_hash": "d1fe8d3d15920f5d97bb20a24b4d4e80215736cedc76bcccc42080276d15d996"
+        },
+        {
+          "key": "using-a-shebang-to-create-an-executable-file",
+          "level": 2,
+          "semantic_hash": "4aacbf69382be5c18959466c80e66c19b6735cd569ba7f485d7730e037f69208"
+        },
+        {
+          "key": "using-alternative-package-indexes",
+          "level": 2,
+          "semantic_hash": "31b25ccd827d51b3ac63b00c39f8289da7cf1f2c2f5d6bc8014be7d3094c6b88"
+        },
+        {
+          "key": "locking-dependencies",
+          "level": 2,
+          "semantic_hash": "6cf28edcab57d4fa9e002cb26d8ecc46c3d2ac1307aca78fd2b342d625b9543d"
+        },
+        {
+          "key": "improving-reproducibility",
+          "level": 2,
+          "semantic_hash": "3c9232548987e00716f658b3ae1edd8adf3e6aaf8721a5312ac5f25d7d5fdd79"
+        },
+        {
+          "key": "using-different-python-versions",
+          "level": 2,
+          "semantic_hash": "4fe0a5f60d7b518a2272414d08c99bade2600e5b2e7960919b12415c1f2a5f32"
+        },
+        {
+          "key": "using-gui-scripts",
+          "level": 2,
+          "semantic_hash": "90cd1c0c5cfa24c565344b9f4e75d39b9b44ed01081b7f42d87ba67e98f890dd"
+        },
+        {
+          "key": "next-steps",
+          "level": 2,
+          "semantic_hash": "499c2a5c033f426e50a4430521ecb20261fe7d1be3428df51e7362134d3da19b"
+        }
+      ]
+    },
+    "guides/tools.md": {
+      "provider": "github",
+      "sha256": "387315d5b32394f44a9a1a97c49cca1624bdbde41be21ab62cac952ae5e1efc9",
+      "sections": [
+        {
+          "key": "using-tools",
+          "level": 1,
+          "semantic_hash": "1dcafcc80fbf1980cffb3c8dd5ce5f6154791715948df16e4c456053678a47ba"
+        },
+        {
+          "key": "running-tools",
+          "level": 2,
+          "semantic_hash": "7188dde3719a74f30e230fd59e478540155b09cce83c5c480e3561b429912621"
+        },
+        {
+          "key": "commands-with-different-package-names",
+          "level": 2,
+          "semantic_hash": "17654871c55248bbbfcca9fdd2d7709c4ed07ba7f040dab24b118b482592b115"
+        },
+        {
+          "key": "requesting-specific-versions",
+          "level": 2,
+          "semantic_hash": "4f217c9f393d63ac9434a43044f0ce65b1950992ed678daf70c6edac84a0500e"
+        },
+        {
+          "key": "requesting-extras",
+          "level": 2,
+          "semantic_hash": "0d7735a86db1e97ff14830fa5f2950c3a3b4c2220e69fdfa8fdfaf8c9d6053fc"
+        },
+        {
+          "key": "requesting-different-sources",
+          "level": 2,
+          "semantic_hash": "b1b397b27f25fbc573901b15e35ad25e148dd8b75cb27a9e6838d1e983aa6823"
+        },
+        {
+          "key": "commands-with-plugins",
+          "level": 2,
+          "semantic_hash": "e998e14189b10c63d7d18c01f86d84976669dc25c6792320470c75c555139ece"
+        },
+        {
+          "key": "installing-tools",
+          "level": 2,
+          "semantic_hash": "a174014de40e675559087f490d7b9709fce152d2fffb06f3943175eba33531aa"
+        },
+        {
+          "key": "upgrading-tools",
+          "level": 2,
+          "semantic_hash": "4fa8b0f7709a68e8a795ac750e0e8051134cb2a1229b524ad7fff1903c17b3a4"
+        },
+        {
+          "key": "requesting-python-versions",
+          "level": 2,
+          "semantic_hash": "70a4090d4b6083917d2f2baf307b3e92660b9ac95f2d2db6c79cac9395804893"
+        },
+        {
+          "key": "legacy-windows-scripts",
+          "level": 2,
+          "semantic_hash": "ec3a6da5f7c179e675e15506dae1ff88c20c2e8c33c6eff42e95a64befc98c86"
+        },
+        {
+          "key": "next-steps",
+          "level": 2,
+          "semantic_hash": "cb87c9d073f8d6da64595b6cb0b8e9453f2ab8ec62dde5c8463dd2bd93857ffe"
+        }
+      ]
+    },
+    "index.md": {
+      "provider": "github",
+      "sha256": "ec5621ac4593267c2032bcdc178004cc183ea1dc2cfb49d768a752e0c8c3ba38",
+      "sections": [
+        {
+          "key": "uv",
+          "level": 1,
+          "semantic_hash": "2508f571dd0105f6ce5ad746bdcc5bdf478e1d5a40dfd6af01370ac1a619ee30"
+        },
+        {
+          "key": "highlights",
+          "level": 2,
+          "semantic_hash": "4d9318973c4092b58a59478943982d2cfd685185206e4f3ee3901f4e26ccc458"
+        },
+        {
+          "key": "installation",
+          "level": 2,
+          "semantic_hash": "b814eb3056715c77e1cc6e71968eeacad1f783c87de1cb666c72f1c04129fad7"
+        },
+        {
+          "key": "projects",
+          "level": 2,
+          "semantic_hash": "04446b760817fb6e81429d27e4f7ad48dd8eb7ad376dfa24a7cfd75c43bcb43d"
+        },
+        {
+          "key": "scripts",
+          "level": 2,
+          "semantic_hash": "32c9e5689759e5ff8747d56f295a4d28ffe61f3075cb0428d175cc4218cc4b99"
+        },
+        {
+          "key": "tools",
+          "level": 2,
+          "semantic_hash": "77be7ca29c8c73525fef0bd385ccfefee0bec32997bf2983e03fbd1ae305983a"
+        },
+        {
+          "key": "python-versions",
+          "level": 2,
+          "semantic_hash": "3243608c00ac7899114c9ea92a3fd14c314be47bc208940250ad1cca728308d8"
+        },
+        {
+          "key": "the-pip-interface",
+          "level": 2,
+          "semantic_hash": "1b7b941996e3235dd532afcda65a806edaca177959a098181f4e59beca1c668e"
+        },
+        {
+          "key": "learn-more",
+          "level": 2,
+          "semantic_hash": "4e21f7ad10eb3ba6556265f3a9ba952e9247da54ebedc3a002fdfd644d83643b"
+        }
+      ]
+    },
+    "pip/compatibility.md": {
+      "provider": "github",
+      "sha256": "57a77f134d78b907aef890cd7696d6e5764189071c91bf9c77c0c12f7e056dfc",
+      "sections": [
+        {
+          "key": "compatibility-with-pip-and-pip-tools",
+          "level": 1,
+          "semantic_hash": "cb5826bca9bfc6c4a1662268e4898b080abdbd6850223f3513f0aab75d9fed28"
+        },
+        {
+          "key": "configuration-files-and-environment-variables",
+          "level": 2,
+          "semantic_hash": "ff5c9acd087160117171522b560eeab6d09441c5be535ddac25102fbe6c7e048"
+        },
+        {
+          "key": "pre-release-compatibility",
+          "level": 2,
+          "semantic_hash": "224a914e7862802f81c3d1ccad80d45032f1d4ea9479e986ad5934cc5584fc85"
+        },
+        {
+          "key": "packages-that-exist-on-multiple-indexes",
+          "level": 2,
+          "semantic_hash": "b5ff7733ddfefc6abd26f36f053f6523257804918af6497094d6a7a6925fad65"
+        },
+        {
+          "key": "pep-517-build-isolation",
+          "level": 2,
+          "semantic_hash": "a422d34693c6169ca4bcd2fb3bbe4fc8af26a5b444e33462574a533f8c07fea0"
+        },
+        {
+          "key": "transitive-url-dependencies",
+          "level": 2,
+          "semantic_hash": "c31962c41aa898529e88263914a7cb1cc453777ce0aa3ef43e9b1fb9fdde8c92"
+        },
+        {
+          "key": "virtual-environments-by-default",
+          "level": 2,
+          "semantic_hash": "da2cd795346671912bc4e927f6822198cf70e9acc3cac180df06b7c781f97372"
+        },
+        {
+          "key": "resolution-strategy",
+          "level": 2,
+          "semantic_hash": "c36b99a6c4605ad10e42ddf8a661a3cc976dbe4761fc0fb8f289d1d9d096fb2e"
+        },
+        {
+          "key": "pip-check",
+          "level": 2,
+          "semantic_hash": "d2c812e619588bd3105fa526f5da89eb9af2edf56af72f290b221af2f007664d"
+        },
+        {
+          "key": "user-and-the-user-install-scheme",
+          "level": 2,
+          "semantic_hash": "758c745148afbe43cb5c196dc9be765753932a142086c3329c8ec86da0ab2205"
+        },
+        {
+          "key": "only-binary-enforcement",
+          "level": 2,
+          "semantic_hash": "5a04869a3e2c21fdc1a76721226b4b10de76fa4b108caf6bcc74a0b13e4fcffd"
+        },
+        {
+          "key": "no-binary-enforcement",
+          "level": 2,
+          "semantic_hash": "25229cc82327d5416844b42131511b234f9a3e484ebf2ae7941479dd17637bd5"
+        },
+        {
+          "key": "manylinux-compatible-enforcement",
+          "level": 2,
+          "semantic_hash": "93afec42494a863f6ad70e7825a8cb443d8857e23b01c2683d103f84102e401b"
+        },
+        {
+          "key": "bytecode-compilation",
+          "level": 2,
+          "semantic_hash": "1073f0dd498f47bb1f480cd94490ecfa66414ca983e4f4d03c230266e5c9ada6"
+        },
+        {
+          "key": "strictness-and-spec-enforcement",
+          "level": 2,
+          "semantic_hash": "1584163693373798708fd90f5cad201a2a629820af993115cb9759cce0fe884b"
+        },
+        {
+          "key": "pip-command-line-options-and-subcommands",
+          "level": 2,
+          "semantic_hash": "b9ed819d54da4c1cde8d75e7fc84363cb6ffcb3309d600ee5af29444c0d9d731"
+        },
+        {
+          "key": "registry-authentication",
+          "level": 2,
+          "semantic_hash": "f4a77e70eb37dced1a11a94d90bf681478a3ecf981be32576015219bc739f7ad"
+        },
+        {
+          "key": "egg-support",
+          "level": 2,
+          "semantic_hash": "7aa53c6cbd8cb558e8e309f1c785dbc33c1565d569e881d596120b0a0a60c529"
+        },
+        {
+          "key": "build-constraints",
+          "level": 2,
+          "semantic_hash": "4e348b1eab9d5b5e7865f5e396d4eb2eec5bbab364d6f99a90282d9a63f3f82a"
+        },
+        {
+          "key": "pip-compile-defaults",
+          "level": 2,
+          "semantic_hash": "7f043c9c42d5837a94fc5b4cf3bd795cdaf2c483300de4c613027bdd8f72b7b4"
+        },
+        {
+          "key": "requires-python-upper-bounds",
+          "level": 2,
+          "semantic_hash": "ce19d879760ca92a8c31c6ffda93c11e179a931ee6e59784cdea979720e7b2e2"
+        },
+        {
+          "key": "requires-python-specifiers",
+          "level": 2,
+          "semantic_hash": "f4bdcb02af5a6f9916a5762649b7c50bef19cec5590a173d77df758166e40782"
+        },
+        {
+          "key": "package-priority",
+          "level": 2,
+          "semantic_hash": "4e847ac045be5f78cfde54db324c11cb393c15659bc5e19ee0a3ff1b566d5bde"
+        },
+        {
+          "key": "wheel-filename-and-metadata-validation",
+          "level": 2,
+          "semantic_hash": "761dcaafcd2cf0edc273f82364e8b6cacfdce8048c3f3dbe871ec0d0b016793f"
+        },
+        {
+          "key": "package-name-normalization",
+          "level": 2,
+          "semantic_hash": "db5a9f946d397b5bc04d563f679b427206c5e8f9042f4bec1960cd5fbba9913b"
+        }
+      ]
+    },
+    "pip/compile.md": {
+      "provider": "github",
+      "sha256": "c85989ed665587bb8971f148788147d018e3006e4d1286b8ff368c041f60626e",
+      "sections": [
+        {
+          "key": "locking-environments",
+          "level": 1,
+          "semantic_hash": "515e41edd6f497fe43faf85368e3ced172643965a9c1aea292bd75197b7b4baa"
+        },
+        {
+          "key": "locking-requirements",
+          "level": 2,
+          "semantic_hash": "1cc87951b385d847b9355f39ccf62d34548f014550562ccc85f5a11617cfbca8"
+        },
+        {
+          "key": "upgrading-requirements",
+          "level": 2,
+          "semantic_hash": "423fcb7ae0c040ac4f679e71d13e51b6a79411bf0d61087304dcc1aefa6ff275"
+        },
+        {
+          "key": "syncing-an-environment",
+          "level": 2,
+          "semantic_hash": "e44dc0173aa42c0d75ea9132768e2267c3699f98fc8c70031681b3ecef533821"
+        },
+        {
+          "key": "adding-constraints",
+          "level": 2,
+          "semantic_hash": "fd27b97ae3fe1a0e406605b4f051af738a180ce9cbc48964af904e31a93fc587"
+        },
+        {
+          "key": "adding-build-constraints",
+          "level": 2,
+          "semantic_hash": "74e3900f30db197cfafe6bd0973bb22fd11f333b6eb065aa1fc33bbb17e2aa37"
+        },
+        {
+          "key": "overriding-dependency-versions",
+          "level": 2,
+          "semantic_hash": "983bf019738c2219b1887cfd2a0e6cb29fc1698d865319278751e243d87c3955"
+        }
+      ]
+    },
+    "pip/dependencies.md": {
+      "provider": "github",
+      "sha256": "50ab304dc66f9a89bf19b3ca1b36d991ee26a9d8a5a6c9a206fffd35d558fc69",
+      "sections": [
+        {
+          "key": "declaring-dependencies",
+          "level": 1,
+          "semantic_hash": "707a6f62182beccfc9b34f908875a3e5e6218ff3ba2c4a8e560e4a6c30cf8d02"
+        },
+        {
+          "key": "using-pyproject.toml",
+          "level": 2,
+          "semantic_hash": "a2d1afb19b0d31e1dde2077f3360aae924dce10501df077b1cb25cfb6191b84f"
+        },
+        {
+          "key": "using-requirements.in",
+          "level": 2,
+          "semantic_hash": "cdce1fb44d32f37d76c1e5003abe139b59f9fbee6ca353b13f332c955d3ba8c7"
+        }
+      ]
+    },
+    "pip/environments.md": {
+      "provider": "github",
+      "sha256": "1ae64cb659cc39e5e96beafc2dc749e2f64acf2a064173f11bedfa55cf0d66c5",
+      "sections": [
+        {
+          "key": "using-python-environments",
+          "level": 1,
+          "semantic_hash": "90f6a348184aad29c177bba275a486513090bb4aa45df91bd26db63b3038ec96"
+        },
+        {
+          "key": "creating-a-virtual-environment",
+          "level": 2,
+          "semantic_hash": "9af727d89b829765fe44f8650ab51e0b527e473d4ffc7e7f9bf21521384a9c34"
+        },
+        {
+          "key": "using-a-virtual-environment",
+          "level": 2,
+          "semantic_hash": "b795b271f6dcde6972e0061b47c82a487c472e5be46e0f9ccd718adaea22f6c1"
+        },
+        {
+          "key": "deactivating-an-environment",
+          "level": 2,
+          "semantic_hash": "b93fe45d5b36fd2ce08264bc246699704f8408e57dadf4cfd9ac3a5a91d5f6d6"
+        },
+        {
+          "key": "using-arbitrary-python-environments",
+          "level": 2,
+          "semantic_hash": "1ba1fa17b91b242f4ca47f6cb054905759d58e620a9a23fe0541d2d51a5c99db"
+        },
+        {
+          "key": "discovery-of-python-environments",
+          "level": 2,
+          "semantic_hash": "74aa0dd66907e31930d4629864d1c7df74dd34faa8ca6e5f7468ba03c97d31b1"
+        }
+      ]
+    },
+    "pip/index.md": {
+      "provider": "github",
+      "sha256": "d8402b8ea57ee63c0c66c2f2a83df79f834c440ce1124f4694db735c435bde14",
+      "sections": [
+        {
+          "key": "the-pip-interface",
+          "level": 1,
+          "semantic_hash": "ba7f0be9a020fc9e125fde63f792e8b5aa289875b896497ae39ab1ccbbb5c9d0"
+        }
+      ]
+    },
+    "pip/inspection.md": {
+      "provider": "github",
+      "sha256": "bb0c0b59b9847a31eb3f967c574ae8470e671b4373aaa378f87e97707ba3f53b",
+      "sections": [
+        {
+          "key": "inspecting-environments",
+          "level": 1,
+          "semantic_hash": "18c71290fd4d2053c1304eef28af6191c7bdcf15e891d37f01f8f79e3b0abf39"
+        },
+        {
+          "key": "listing-installed-packages",
+          "level": 2,
+          "semantic_hash": "e4d99e5d5bd1bbdb59b37e3910f68840883116b1aa2f64354ea0ca24e0891b1c"
+        },
+        {
+          "key": "inspecting-a-package",
+          "level": 2,
+          "semantic_hash": "51f85cb73c0471944b9fce8d0b3eebeae0c728ec28ebcb513e24f9caffd58cfe"
+        },
+        {
+          "key": "verifying-an-environment",
+          "level": 2,
+          "semantic_hash": "aeee9649ffebf8472e49208700be7bf9ec5aef348f4ed6a81111c639988d4624"
+        }
+      ]
+    },
+    "pip/packages.md": {
+      "provider": "github",
+      "sha256": "49a163db73e14708eff30ab9bcc55d6e4efc458e673e5535564c27d8b3e9c4d9",
+      "sections": [
+        {
+          "key": "managing-packages",
+          "level": 1,
+          "semantic_hash": "2c835de812b9f5bc4a75657fc3e0fe40d601fbef5490468457b6fc8cc582926e"
+        },
+        {
+          "key": "installing-a-package",
+          "level": 2,
+          "semantic_hash": "b96783662c2df0f428ebd43cabc889f2a9b062c8aefcafa50acc0f2dc6c8df02"
+        },
+        {
+          "key": "editable-packages",
+          "level": 2,
+          "semantic_hash": "bdaad5f1b9f1bff4ca746f15967c3c6708323ab05dfdfa1ed18493d4ee4a818b"
+        },
+        {
+          "key": "installing-packages-from-files",
+          "level": 2,
+          "semantic_hash": "fd44bd4888332b3c9572721fbfb32747611516cb130da10a19db217e185ccd6a"
+        },
+        {
+          "key": "uninstalling-a-package",
+          "level": 2,
+          "semantic_hash": "2472ac2e1d801ec79ffd5f1b0171271ed59b4c26b26db009e974fd399c7c154e"
+        }
+      ]
+    },
+    "reference/benchmarks.md": {
+      "provider": "github",
+      "sha256": "bc7584ccb1fd7c976f69b6aab7effcf6d354816817dcb8e4cbeeaf96c00ab8aa",
+      "sections": [
+        {
+          "key": "benchmarks",
+          "level": 1,
+          "semantic_hash": "6e29944c8a1a29a91146685ac4e0b42a6dde8008702859e0ecc71580ac42b077"
+        }
+      ]
+    },
+    "reference/cli.md": {
+      "provider": "generated",
+      "sha256": "507f6cb7c5ddb84fca3bb2b49c4c5f060fba5bca33dcff91d4da114eaffb6baf",
+      "sections": [
+        {
+          "key": "cli-reference",
+          "level": 1,
+          "semantic_hash": "cc0eaad6f6ec3000e83cc51ff6de5c333cdcd8d15cce83a8680f710a12e1d376"
+        },
+        {
+          "key": "uv",
+          "level": 2,
+          "semantic_hash": "86c561eeff1a4fbe289f4259df0f1c5e5d1bf2e59e6003260cc4df7e2321ca26"
+        },
+        {
+          "key": "uv-auth",
+          "level": 2,
+          "semantic_hash": "909a9396f51308e4e9729d6561f45402995c95e0d9adcdf2411ded5ecf8dc596"
+        },
+        {
+          "key": "uv-auth-login",
+          "level": 3,
+          "semantic_hash": "c513ad586aa910f72bcf14d8cb9270a5ca5d7a377e0c67bd60b131c49db61f5d"
+        },
+        {
+          "key": "uv-auth-logout",
+          "level": 3,
+          "semantic_hash": "ac2ab0b99bf8dabb55bf808b132d28a0c092bf9114047ac3c8a4e3e110090e4d"
+        },
+        {
+          "key": "uv-auth-token",
+          "level": 3,
+          "semantic_hash": "1a0e29a47e0dbe64da3feffe0eb7e6e26d5b8d0c34d197514e306a9ebffc5f50"
+        },
+        {
+          "key": "uv-auth-dir",
+          "level": 3,
+          "semantic_hash": "c1e2fcda893a961512603a2caa6575cc12bfa516a6005eb91c883b87c5ad0161"
+        },
+        {
+          "key": "uv-run",
+          "level": 2,
+          "semantic_hash": "4b676c147fd4e9f092a70a51cc9e30423ebe358d7e833c5e2c7d96a4e5d79513"
+        },
+        {
+          "key": "uv-init",
+          "level": 2,
+          "semantic_hash": "fe501ced3c6940a70dd6960d79c0b3d91d53d81a89311c382953fc5f7f27bdf8"
+        },
+        {
+          "key": "uv-add",
+          "level": 2,
+          "semantic_hash": "2682e4ee27c70091f27371ea35e923568d54ea925ae566a522e0691c61cc85ee"
+        },
+        {
+          "key": "uv-remove",
+          "level": 2,
+          "semantic_hash": "733258870155f615e2b379401001b0a9c322603d36f79800de92724f9a4149f4"
+        },
+        {
+          "key": "uv-version",
+          "level": 2,
+          "semantic_hash": "07ff8eb30f74945484f9a6825878931f0b4bf6f68a0befcd9dda93e6a2153be9"
+        },
+        {
+          "key": "uv-sync",
+          "level": 2,
+          "semantic_hash": "fa2a9033f38245a446edf1c7ba21396bc3689e0646bd0b5a136ae06a4ea2fe00"
+        },
+        {
+          "key": "uv-lock",
+          "level": 2,
+          "semantic_hash": "590bac20a259618c701efc1a359c83142fd0d0c8cd8c16210b961e047b82d0b4"
+        },
+        {
+          "key": "uv-export",
+          "level": 2,
+          "semantic_hash": "d8be72a2d609eed3d97861f2d7163e78790531ea0eeba11223254c73097994c4"
+        },
+        {
+          "key": "uv-tree",
+          "level": 2,
+          "semantic_hash": "0e3be77bb43021df700f91ac9965d69c1b92b925d5521a295adeefb726fa0d73"
+        },
+        {
+          "key": "uv-format",
+          "level": 2,
+          "semantic_hash": "ae7457ba20c56b65b471f166d6eaf6952ed31c72f4e0f0ac6dcfaefc7ef072ef"
+        },
+        {
+          "key": "uv-check",
+          "level": 2,
+          "semantic_hash": "5a72dd23709a46e641aed7ff5cc26596569c4944b75adf09bc227afe1489268a"
+        },
+        {
+          "key": "uv-audit",
+          "level": 2,
+          "semantic_hash": "7308a416bfc32aca1627418255664ed869241f68172a4714bf183f356cbb498e"
+        },
+        {
+          "key": "uv-tool",
+          "level": 2,
+          "semantic_hash": "e4b829880e6b1724d436598329686854f4efa04a27f5a9508c598981f9d36da9"
+        },
+        {
+          "key": "uv-tool-run",
+          "level": 3,
+          "semantic_hash": "63617a18e06f828b13f6d1cf911a1093922902897c18650f64f2fc64ccff968b"
+        },
+        {
+          "key": "uv-tool-install",
+          "level": 3,
+          "semantic_hash": "94995a594bbe718059939a22ef613a4132a9b2b12b0929428cad16beef6433b3"
+        },
+        {
+          "key": "uv-tool-upgrade",
+          "level": 3,
+          "semantic_hash": "e1dc08380438a42a40a1557b8491afeaf8c11179842ee38aada32e5cfe53e44f"
+        },
+        {
+          "key": "uv-tool-list",
+          "level": 3,
+          "semantic_hash": "16eac920ac10e2d7807316c863e35b9470827173cf500c1889510d05185daf67"
+        },
+        {
+          "key": "uv-tool-uninstall",
+          "level": 3,
+          "semantic_hash": "3cd26dce75471870e7238acb4ed666153a128504b12df5511489c05211f70b19"
+        },
+        {
+          "key": "uv-tool-update-shell",
+          "level": 3,
+          "semantic_hash": "b99bb33b3a2db7884c85f14ee47b11f99c52d01ff3ec4624097363b173f17500"
+        },
+        {
+          "key": "uv-tool-dir",
+          "level": 3,
+          "semantic_hash": "12afb1fa0851a3e5e7ca70454fa96f85fdc53d19efb000479c7ae0925c344088"
+        },
+        {
+          "key": "uv-python",
+          "level": 2,
+          "semantic_hash": "47b387279869034f0efc5c28b6978679d34ab6b976d5fd01ff359dec2544f4bd"
+        },
+        {
+          "key": "uv-python-list",
+          "level": 3,
+          "semantic_hash": "fd1a96cbfcceb08eb267018b3baca9bac3194daed1069621d43d9ef8cfe2333f"
+        },
+        {
+          "key": "uv-python-install",
+          "level": 3,
+          "semantic_hash": "43a2845803cc23c0c356b0eae884dbdaf85e399bb611b32e1f8777ccf90bd901"
+        },
+        {
+          "key": "uv-python-upgrade",
+          "level": 3,
+          "semantic_hash": "9a6364c5734db45c91064fcfadffc440e6b533361f45379137950d969ed62fdc"
+        },
+        {
+          "key": "uv-python-find",
+          "level": 3,
+          "semantic_hash": "79d1709c86ecb0fdbd3e056c0d6e3cfc8d7be233a5f7a5849ef16e169374c262"
+        },
+        {
+          "key": "uv-python-pin",
+          "level": 3,
+          "semantic_hash": "c8870e2af795e942479b3f667a5204201f0ffb87c44fde40062943a986b8f550"
+        },
+        {
+          "key": "uv-python-dir",
+          "level": 3,
+          "semantic_hash": "2ae4512f6f3789f5ec4f2d893e71ef88f85e4966b467ba8def43363f6c248e36"
+        },
+        {
+          "key": "uv-python-uninstall",
+          "level": 3,
+          "semantic_hash": "8867985c7ecb16701205c27c27802459829e11d431d2c314d241a0f62cc7eda7"
+        },
+        {
+          "key": "uv-python-update-shell",
+          "level": 3,
+          "semantic_hash": "0d1adecf7bef99f0eeed2548632663865ad70d7730a295e0a9e0ec8898d65562"
+        },
+        {
+          "key": "uv-pip",
+          "level": 2,
+          "semantic_hash": "868139bd143eca57c7e3b6cf5e040c36c7200d8476524db352e6d6c66a145a83"
+        },
+        {
+          "key": "uv-pip-compile",
+          "level": 3,
+          "semantic_hash": "ddccdc0cc291010c10814797fa8a7574a750e9b0ad3691e2bdd2e9e04a666c32"
+        },
+        {
+          "key": "uv-pip-sync",
+          "level": 3,
+          "semantic_hash": "a2b48a86de80831e49cea7d21fc043337dd822b196105a0da2a6928535e52e90"
+        },
+        {
+          "key": "uv-pip-install",
+          "level": 3,
+          "semantic_hash": "55902897e2fede09df59ac28a53735fce48ec987f416d71446d2eb53e7b504d8"
+        },
+        {
+          "key": "uv-pip-uninstall",
+          "level": 3,
+          "semantic_hash": "3b451dad5d768b1c5b702b97c00a695c7b59583d4c9e064ccefe7edeeb87a417"
+        },
+        {
+          "key": "uv-pip-freeze",
+          "level": 3,
+          "semantic_hash": "e2bde9b2c403267a9397217bc54fea517b98cfdec417a0dd8f7c4678017af577"
+        },
+        {
+          "key": "uv-pip-list",
+          "level": 3,
+          "semantic_hash": "8498da04937790f67c6294a206a620696eff75b2bcff75e176ae508416840d1f"
+        },
+        {
+          "key": "uv-pip-show",
+          "level": 3,
+          "semantic_hash": "b9b7e019f33f0ca14e43c47ddefa35ad974321f991568dcaa39ce809eeb5f84e"
+        },
+        {
+          "key": "uv-pip-tree",
+          "level": 3,
+          "semantic_hash": "2a5dea7b03d755d83a98a8e4f867f449063e36225189f290fe4b65b6ce6db176"
+        },
+        {
+          "key": "uv-pip-check",
+          "level": 3,
+          "semantic_hash": "5494b0d9657fb6d78a463976ef69bf5a2c66584cf77df323c111dc2d47377db9"
+        },
+        {
+          "key": "uv-venv",
+          "level": 2,
+          "semantic_hash": "1aae516cdc8e8ee3c3ecdb1594ef9f9d9a36ce10148f9708796a6090d9aa9369"
+        },
+        {
+          "key": "uv-build",
+          "level": 2,
+          "semantic_hash": "fc170ae3ad6591a9129aa63327316fbf131b8f00200569eec736f35d7d167201"
+        },
+        {
+          "key": "uv-publish",
+          "level": 2,
+          "semantic_hash": "9af9395f1df785d19d5c0cb65f7d819e6792b3d5f9f097254acdfeefd4974d64"
+        },
+        {
+          "key": "uv-workspace",
+          "level": 2,
+          "semantic_hash": "c1f8428636c951d824fb5bcbc26c1fb83377554ca093811602478812ad7a5791"
+        },
+        {
+          "key": "uv-workspace-metadata",
+          "level": 3,
+          "semantic_hash": "766f4d16a46453d3041f47ea340c37d3a352b7fdf4114b431cf20f74d7899878"
+        },
+        {
+          "key": "uv-workspace-dir",
+          "level": 3,
+          "semantic_hash": "307e16a84681e9cf363b6a1b8c55e98944b9fc04ab5b7b924f056b318e71c06a"
+        },
+        {
+          "key": "uv-workspace-list",
+          "level": 3,
+          "semantic_hash": "82889ad85b87a3fa40ca3dc43a6be25a0a2914db3f51569e9e4029c820925a4e"
+        },
+        {
+          "key": "uv-cache",
+          "level": 2,
+          "semantic_hash": "a41092a2b59f175c9ce245ac3a2ad13c58208595a4a0a113221f326f3d9de20f"
+        },
+        {
+          "key": "uv-cache-clean",
+          "level": 3,
+          "semantic_hash": "71c6dca0aca7635ddb82710086bad3a2f1d127173bcf9b2c4fd44b4425113c9a"
+        },
+        {
+          "key": "uv-cache-prune",
+          "level": 3,
+          "semantic_hash": "3b8730ad0c678574119d450763ebcbe153cda867f6a0eeb03318dfdfb81aff30"
+        },
+        {
+          "key": "uv-cache-dir",
+          "level": 3,
+          "semantic_hash": "a975168e3f8446c82291b8abe3232b6470e4db924ea29cb9b4bb77978da7b0cf"
+        },
+        {
+          "key": "uv-cache-size",
+          "level": 3,
+          "semantic_hash": "df2bfb54b5d03bca2cdeb217d94f31e97a8b258c5e1db4831a34f0107735b72b"
+        },
+        {
+          "key": "uv-self",
+          "level": 2,
+          "semantic_hash": "90f69c51a614e2171ce8b2bd69643da572335ef20aaa08c26df249f7fa428457"
+        },
+        {
+          "key": "uv-self-update",
+          "level": 3,
+          "semantic_hash": "960110ff64079082f47dd38f651dc0d330741fb5d7911d80e28e5f80ca2e1225"
+        },
+        {
+          "key": "uv-self-version",
+          "level": 3,
+          "semantic_hash": "975fcbc14a20912a033bfb5e333841a525b5bc882475d73de5bcb1965c50169b"
+        },
+        {
+          "key": "uv-generate-shell-completion",
+          "level": 2,
+          "semantic_hash": "a9a1abf16ff45989d6854f96ca8e67007a3b4179f597c5bceb24a84346da25e3"
+        },
+        {
+          "key": "uv-help",
+          "level": 2,
+          "semantic_hash": "c88762e25c9b2f54481c395a803a864640e6b77320503a0bd7d2e950fdb6f8ec"
+        }
+      ]
+    },
+    "reference/environment.md": {
+      "provider": "generated",
+      "sha256": "cff3e2c38fbddccf814bbcff02279f8192bc352ac0f8f0db2622b5c47a7e57cc",
+      "sections": [
+        {
+          "key": "environment-variables",
+          "level": 1,
+          "semantic_hash": "ac912cc207f85a684112eccc90782bf616cc40c19eac67be8f2d0aac2c4f66ae"
+        },
+        {
+          "key": "uv-astral-mirror-url",
+          "level": 2,
+          "semantic_hash": "c5c31c2f6fd71da4bc13499057e4d6ed64a945e505ba97fcdcd837e00259ea15"
+        },
+        {
+          "key": "uv-azure-endpoint-url",
+          "level": 2,
+          "semantic_hash": "a285b12a497a13ac62f0744a40122b0f491d5e2f5457da1f77d117ce792cf9d3"
+        },
+        {
+          "key": "uv-break-system-packages",
+          "level": 2,
+          "semantic_hash": "4008d90d7884d8118394641a8d69dd4ba6cc4b7a7318365cb653cbc0de274807"
+        },
+        {
+          "key": "uv-build-constraint",
+          "level": 2,
+          "semantic_hash": "29f04b9c5569f6b3282deefee51f65402d65bc767381fb532b638401c17d583c"
+        },
+        {
+          "key": "uv-cache-dir",
+          "level": 2,
+          "semantic_hash": "af2dcea725be3984dfbf2e075c4b30afbf62e9b6df9994006ce6560dc83e0dc5"
+        },
+        {
+          "key": "uv-compile-bytecode",
+          "level": 2,
+          "semantic_hash": "e5f82df65b4f978dffb970a8df12b871238cd477cfec1423ce1b40194253a417"
+        },
+        {
+          "key": "uv-compile-bytecode-timeout",
+          "level": 2,
+          "semantic_hash": "29d8dfb1c993900759f0d9bf5d28b19d7ed270c9415e9dd218102d6059fbb461"
+        },
+        {
+          "key": "uv-concurrent-builds",
+          "level": 2,
+          "semantic_hash": "e67887ac577327e40d059e4bb28626c2abfaf27d53a002f0f851a3adab98e3e1"
+        },
+        {
+          "key": "uv-concurrent-downloads",
+          "level": 2,
+          "semantic_hash": "8e56bfefb078df26dd5511c757f761d8684a310fda8903a6e1f8dd8923fc56f0"
+        },
+        {
+          "key": "uv-concurrent-installs",
+          "level": 2,
+          "semantic_hash": "0afe5eed65cc9227456ffc868f997621b4fe82130c59d24a805fbe7b813854f0"
+        },
+        {
+          "key": "uv-config-file",
+          "level": 2,
+          "semantic_hash": "94000f1fe2e176464e4c888cc444cfbac68fd8df6d2fe593acd4d23bc37f29c8"
+        },
+        {
+          "key": "uv-constraint",
+          "level": 2,
+          "semantic_hash": "b8b3c627f0b77a16d66d692ad10283a1c75d4d0ac8028424872ce3c62819ecee"
+        },
+        {
+          "key": "uv-credentials-dir",
+          "level": 2,
+          "semantic_hash": "812d74f9aaf29b83af5ef2682bfaa09a730865ba50b807eaabb811fea6b3b9b2"
+        },
+        {
+          "key": "uv-custom-compile-command",
+          "level": 2,
+          "semantic_hash": "c23d9a5eef39706cc05c5c89e81c494c7a6dd44c2265aa5487fa57fdb6618f6e"
+        },
+        {
+          "key": "uv-default-index",
+          "level": 2,
+          "semantic_hash": "823c2bbaafb04d4adc7dbdd6e8d7e2c51b5e445a45fba15a515d20a99ea3a1bb"
+        },
+        {
+          "key": "uv-dev",
+          "level": 2,
+          "semantic_hash": "6eda4c4aec6c2026d7f2c8c2cf7f641de24c623624b2384e6f91ef3e6392382b"
+        },
+        {
+          "key": "uv-download-url",
+          "level": 2,
+          "semantic_hash": "c68696f3ceeca16ca45ec5551dc3b7a3cff1764f568d4dc00b5b4652e89f03a7"
+        },
+        {
+          "key": "uv-env-file",
+          "level": 2,
+          "semantic_hash": "82856422694f2ac2693237c5c899a6f2c6553a1f17905f4fffec7756e7372e5f"
+        },
+        {
+          "key": "uv-exclude",
+          "level": 2,
+          "semantic_hash": "960c44805384984c8aa349ef34d4efd86e8c4494a8248773b96a91695da730d7"
+        },
+        {
+          "key": "uv-exclude-newer",
+          "level": 2,
+          "semantic_hash": "f2111afed69ed792e11a91376258edfe0e8c8a3e40474bd8409a43bfc8349ec9"
+        },
+        {
+          "key": "uv-extra-index-url",
+          "level": 2,
+          "semantic_hash": "e4ab9fcb277fcd35897a59b2f1eafe42b45af01b77076d3076bf604952145117"
+        },
+        {
+          "key": "uv-find-links",
+          "level": 2,
+          "semantic_hash": "826c25f1c09b0758b988279fa3007cf7bcbaebfba71b0b22aa3ef508758f4e10"
+        },
+        {
+          "key": "uv-fork-strategy",
+          "level": 2,
+          "semantic_hash": "d0d2f58a88b04847e7ce69897654224e23bd9292701cf92fc9c03735301d4a38"
+        },
+        {
+          "key": "uv-frozen",
+          "level": 2,
+          "semantic_hash": "771faf57143931cc935d90345d04ea5261899c7af8e6dfdfa127b66a908f648d"
+        },
+        {
+          "key": "uv-gcs-endpoint-url",
+          "level": 2,
+          "semantic_hash": "9c957e75d0c0e13303bd8b703656171785eb0a2e0cd947d27fb1d4c68d40955c"
+        },
+        {
+          "key": "uv-github-token",
+          "level": 2,
+          "semantic_hash": "0d2cc81a3df77e1fe847ff0d5305df631e5dce5c6bc861799cf714688de299e9"
+        },
+        {
+          "key": "uv-git-lfs",
+          "level": 2,
+          "semantic_hash": "db7513945e46dc1e2ba3f7bba51b10669369ef734ec3cec9d5f9f169499d1f95"
+        },
+        {
+          "key": "uv-hide-build-output",
+          "level": 2,
+          "semantic_hash": "2229b3d72c81fb1dad2b9881d32e9cc9547bf9d2c67189888dd1d11d10946fd2"
+        },
+        {
+          "key": "uv-http-connect-timeout",
+          "level": 2,
+          "semantic_hash": "81ed73095ff1f9879bbb7a08ca8c8b4c944356c588167888438e361ee9a380ce"
+        },
+        {
+          "key": "uv-http-retries",
+          "level": 2,
+          "semantic_hash": "b905206bc97037a782a8710529459160f8d98c7cf579e9da5898596b91a62be2"
+        },
+        {
+          "key": "uv-http-timeout",
+          "level": 2,
+          "semantic_hash": "f60c18c70e4c01232edc524189b6b756c30f8e3e9cf4429301ded773dd5c1564"
+        },
+        {
+          "key": "uv-index",
+          "level": 2,
+          "semantic_hash": "a7a324950aa3c038a7e9917a4f03edb4a2d3a0d23ef165891e132518359254f0"
+        },
+        {
+          "key": "uv-index-strategy",
+          "level": 2,
+          "semantic_hash": "d98254b09a94127aee78a7c10cc193310acae212bedac6dba7da83ee60cf23c6"
+        },
+        {
+          "key": "uv-index-url",
+          "level": 2,
+          "semantic_hash": "40b0eef65d5eb563f514671262d781a119542a33c280c620556a8af57882446b"
+        },
+        {
+          "key": "uv-index-name-password",
+          "level": 2,
+          "semantic_hash": "324647f5a303c31c18e4ecd0d1c98eea8e27895716ea879635ae652a79657196"
+        },
+        {
+          "key": "uv-index-name-username",
+          "level": 2,
+          "semantic_hash": "fa0290ec5f9a991064977a18056dec3b13904fab5d988569c4d0ffb2e1616a00"
+        },
+        {
+          "key": "uv-init-bare",
+          "level": 2,
+          "semantic_hash": "2a1a179a904c13e35f7ef6b9a5a17f2d8e2c275b49797a650734a9ff65e8b5a9"
+        },
+        {
+          "key": "uv-init-build-backend",
+          "level": 2,
+          "semantic_hash": "a0136d98727c7a21f139e93a7af472a3885fc5b2bbdd1c8066607481cbced7dc"
+        },
+        {
+          "key": "uv-insecure-host",
+          "level": 2,
+          "semantic_hash": "e53183d23b5f96db9038ab10fd33ca14af8a07aa9ae75864cf81339b56864174"
+        },
+        {
+          "key": "uv-insecure-no-zip-validation",
+          "level": 2,
+          "semantic_hash": "65fdfabcbac0aa4de04d2ad6c4a20a7ab96a7e1817ff1084d942a9e9c22b7672"
+        },
+        {
+          "key": "uv-installer-ghe-base-url",
+          "level": 2,
+          "semantic_hash": "9b152b9b88218b56c326f613dcf420c4a753f3a843cd04c5d71c1b4f493d61f2"
+        },
+        {
+          "key": "uv-installer-github-base-url",
+          "level": 2,
+          "semantic_hash": "5b3350ab51fdc5ce97fc8c9a37f16a720735c7ead6359ae0e4215377253cb090"
+        },
+        {
+          "key": "uv-install-dir",
+          "level": 2,
+          "semantic_hash": "5da966bd0b7fc9b652ff1efd81edd85ee088a756dbc7602ce9de9df23496df5d"
+        },
+        {
+          "key": "uv-isolated",
+          "level": 2,
+          "semantic_hash": "4105c4aa9c856ebde9c07f01ae7a59c2411b2e0fa6a05374d2722fc60fa0e618"
+        },
+        {
+          "key": "uv-keyring-provider",
+          "level": 2,
+          "semantic_hash": "824f4fc38382d00c840c5b496d3dacedccd6f1fc2d22fccb3ddb2498debdab98"
+        },
+        {
+          "key": "uv-libc",
+          "level": 2,
+          "semantic_hash": "c3bfa26881e47b04c17d7dced929549a737f93c4ed90031a0010c54ef42ca5a7"
+        },
+        {
+          "key": "uv-link-mode",
+          "level": 2,
+          "semantic_hash": "fea956bb6a3f4c058b8c581b023c8598ac83ea689bc48f94520127fb3a2070d7"
+        },
+        {
+          "key": "uv-locked",
+          "level": 2,
+          "semantic_hash": "ea1caecad076eb0cabcab2c5aa37c0bd67cbb1f60da3aabb45d774d98af5f65b"
+        },
+        {
+          "key": "uv-lock-timeout",
+          "level": 2,
+          "semantic_hash": "78033661f6a32b32b0bab1b578b7248a8ab18dccfafb72e8d519c5aa43c04bfb"
+        },
+        {
+          "key": "uv-log-context",
+          "level": 2,
+          "semantic_hash": "846f8b2b661cf6e9f5018b89ae89b14bc057ec19cd04ed5840ccde836c7e2749"
+        },
+        {
+          "key": "uv-malware-check",
+          "level": 2,
+          "semantic_hash": "7e38ab5d391115b8c165577b0520557ea401353be31499f1235591dd4be2e1c7"
+        },
+        {
+          "key": "uv-malware-check-url",
+          "level": 2,
+          "semantic_hash": "25c5d8a2df6e6b34ae4743238af3d0efb2389774ba848e7bc9aa9c7dea399e65"
+        },
+        {
+          "key": "uv-managed-python",
+          "level": 2,
+          "semantic_hash": "ce19e64c510093730161d101cd9643b872242e292270b79ef5003776d9ad3e24"
+        },
+        {
+          "key": "uv-native-tls",
+          "level": 2,
+          "semantic_hash": "2d5efc6cb254205f9a95e4bda7f926a0aa00fe6139eb11208d1951f3dc897758"
+        },
+        {
+          "key": "uv-no-binary",
+          "level": 2,
+          "semantic_hash": "5beb023937142a8f3f1d2e9f4e0b3923c2fe66c6e7ad5162fca9996ab60e7e06"
+        },
+        {
+          "key": "uv-no-binary-package",
+          "level": 2,
+          "semantic_hash": "5a30f7d6170ab918ce6765f2f74fe89040bf6377b2bb6cd166e8eba0be222238"
+        },
+        {
+          "key": "uv-no-build",
+          "level": 2,
+          "semantic_hash": "36ed760a58fb9f2e7519961d301fb01908b518a50b06bd27b418d75ba4bb575f"
+        },
+        {
+          "key": "uv-no-build-isolation",
+          "level": 2,
+          "semantic_hash": "0a96269cd272e0d8ef6d1b0c747bf9bb24e20385da1d7b9ca70b10a543a34a89"
+        },
+        {
+          "key": "uv-no-build-package",
+          "level": 2,
+          "semantic_hash": "8fb62a2444526b1ee7556bf88a3dc7489b957431a359d3071f01ee3a036d1345"
+        },
+        {
+          "key": "uv-no-cache",
+          "level": 2,
+          "semantic_hash": "aa08a1c5a0301d1b639f9f9800a11eb3f3bd09fa544c4dfa7384eded5330fdc7"
+        },
+        {
+          "key": "uv-no-config",
+          "level": 2,
+          "semantic_hash": "5d163c75d6dcfd0b7f3e17541eaeadd16617f49ce42fc99aafe290930b7314e2"
+        },
+        {
+          "key": "uv-no-default-groups",
+          "level": 2,
+          "semantic_hash": "af59ca0a1563b417f149ceebbe7dbaebf848a111b09a427fad7f7a208d3c1355"
+        },
+        {
+          "key": "uv-no-dev",
+          "level": 2,
+          "semantic_hash": "9c8de13f406a968731b0b75ee925593568c75b242b273eacc28319d83493152c"
+        },
+        {
+          "key": "uv-no-editable",
+          "level": 2,
+          "semantic_hash": "00a4b3daf695697680ad520985b1f9438f20c1bdb230aec108067c37d4444d20"
+        },
+        {
+          "key": "uv-no-env-file",
+          "level": 2,
+          "semantic_hash": "663599aece8c555df7430afb4493433fd54d2cbd0b6abef639ab3a86308aa750"
+        },
+        {
+          "key": "uv-no-github-fast-path",
+          "level": 2,
+          "semantic_hash": "824abfd6b375d3556bda80d4bff45e34c372052ba900fe91b7b5dc15bd4d7ef1"
+        },
+        {
+          "key": "uv-no-group",
+          "level": 2,
+          "semantic_hash": "bdcf1b53b847f9cb4a7375e083ce4c615a51ce1726f9f6e0b94bfe11410b9ce2"
+        },
+        {
+          "key": "uv-no-hf-token",
+          "level": 2,
+          "semantic_hash": "b9f9867b8be215e85883d8e9d5cf55151063ac4469acea41e70c360bb9551e37"
+        },
+        {
+          "key": "uv-no-installer-metadata",
+          "level": 2,
+          "semantic_hash": "bc77aebef66500426b3f715ddf41265acc7dd687abbed101014b4d5343786618"
+        },
+        {
+          "key": "uv-no-install-local",
+          "level": 2,
+          "semantic_hash": "dbf4fd0a9b73a202571e47d2c020e75c3cda61578c3e6e603b1aea46346e9331"
+        },
+        {
+          "key": "uv-no-install-project",
+          "level": 2,
+          "semantic_hash": "4a28344e04a6b3a9d78758447aef27fc40acc002f17080902cae13f28daa22b9"
+        },
+        {
+          "key": "uv-no-install-workspace",
+          "level": 2,
+          "semantic_hash": "0ef3b11dba562a71856f1ed8ef12599b00d59a409fc505a57ddd22cc4c29a1e4"
+        },
+        {
+          "key": "uv-no-managed-python",
+          "level": 2,
+          "semantic_hash": "a14069e05bc830c6bb319531c8b2d4f0d2eea67c3b62bec399a3ebe9bcf38d88"
+        },
+        {
+          "key": "uv-no-modify-path",
+          "level": 2,
+          "semantic_hash": "94adcecbe0994bca1f3a215e1ea6df34b23d411a20241b4e300cb50a05bfd25e"
+        },
+        {
+          "key": "uv-no-progress",
+          "level": 2,
+          "semantic_hash": "9ad7b0c9cc9ecac73cd3973c758a2f5b863a1ca1137683ac79e47884d5d9ff90"
+        },
+        {
+          "key": "uv-no-project",
+          "level": 2,
+          "semantic_hash": "c59f29f5178d451217a882f04f7b8623a31773cba2e0131a0ae58c25924f33ee"
+        },
+        {
+          "key": "uv-no-sources",
+          "level": 2,
+          "semantic_hash": "97d6f7a8da46992cb3bdd2dad568fb555cc2f5ccf022815f5fd66f7bb3f408cb"
+        },
+        {
+          "key": "uv-no-sources-package",
+          "level": 2,
+          "semantic_hash": "a74794f486f47e8c0aa8094d4a4ba600ba95d7f802055cabc13c18fc975dbf33"
+        },
+        {
+          "key": "uv-no-sync",
+          "level": 2,
+          "semantic_hash": "6214823c4520154456c084d27a4a896da71d52d385f0fe23852e744cf99d860c"
+        },
+        {
+          "key": "uv-no-system-config",
+          "level": 2,
+          "semantic_hash": "bcf381b94cdc7cbca4f584a7fa00de4716536a0792a800081157fbc5a79e8dda"
+        },
+        {
+          "key": "uv-no-verify-hashes",
+          "level": 2,
+          "semantic_hash": "1f39804b9fcdb4162ed6338ed88ac15f860b5ba86dcede96e62b5dc730b77ed1"
+        },
+        {
+          "key": "uv-no-wrap",
+          "level": 2,
+          "semantic_hash": "373a069394fd690cbbf231a56675906042c45d9102a815c070a7cd214b592389"
+        },
+        {
+          "key": "uv-offline",
+          "level": 2,
+          "semantic_hash": "1cfd677dd466002241908d4719873757b6226940bfb99c74d4596c526d0d1a4e"
+        },
+        {
+          "key": "uv-override",
+          "level": 2,
+          "semantic_hash": "1cf69e411d9f3a5e9a6d8fbf0cde995fb4d43f002ea95d565c07ae282969cfdc"
+        },
+        {
+          "key": "uv-prerelease",
+          "level": 2,
+          "semantic_hash": "a1cc63b355553b5675ae0313502f322c2a92fa9d31fc6bd241a643cdaeb6c2fa"
+        },
+        {
+          "key": "uv-preview",
+          "level": 2,
+          "semantic_hash": "f52349923bd11749c0e8621216fddf2270c11751999e88a4e390cb9f66a09b49"
+        },
+        {
+          "key": "uv-preview-features",
+          "level": 2,
+          "semantic_hash": "6aeb7265bf8460cdfd2e055a11e326b09f09296fffbae3910d64c6008c5b018e"
+        },
+        {
+          "key": "uv-project",
+          "level": 2,
+          "semantic_hash": "ef9f1c8249d61921b9429c6686895f0bb37814951fee819d15b5c6e35184a945"
+        },
+        {
+          "key": "uv-project-environment",
+          "level": 2,
+          "semantic_hash": "5b2d38bb5a502433ce51849134c5bc59eb5a4baaea2357241f6e4bfaeed52cf1"
+        },
+        {
+          "key": "uv-publish-check-url",
+          "level": 2,
+          "semantic_hash": "87aeda36aec2780d7de1eb8a9cec978d6ef97e0801de3d69c15281dd7f84680d"
+        },
+        {
+          "key": "uv-publish-index",
+          "level": 2,
+          "semantic_hash": "8ac5cf79b247b712e4cb7e0e18abe0c61d4e62cfc5179d19d358f36c96087191"
+        },
+        {
+          "key": "uv-publish-no-attestations",
+          "level": 2,
+          "semantic_hash": "06908dd8d22071d9e128c0c75ca0616d6b360c3e8e60ffcff56df77962659c1b"
+        },
+        {
+          "key": "uv-publish-password",
+          "level": 2,
+          "semantic_hash": "85510d7f02266768e27141f1b0832835381b25679bc26aaaccd51d4ff44dc195"
+        },
+        {
+          "key": "uv-publish-token",
+          "level": 2,
+          "semantic_hash": "0c651f8dbb5a1e3b07e516e4c045ae6851b4ad8646f26017e11eb37846fede5f"
+        },
+        {
+          "key": "uv-publish-url",
+          "level": 2,
+          "semantic_hash": "e27a9ff52132298f1ff10cf337b04155b48471a38cfe2f36aa232a39ee7f7208"
+        },
+        {
+          "key": "uv-publish-username",
+          "level": 2,
+          "semantic_hash": "728ec13ae7384449c39d14d5b23c43150b84e0511d2d8c852f3e364547cb5c90"
+        },
+        {
+          "key": "uv-pypy-install-mirror",
+          "level": 2,
+          "semantic_hash": "4f5beb5425aca37ca41e42874976d2f31331045cc53cb79766470483f6b4f0ca"
+        },
+        {
+          "key": "uv-python",
+          "level": 2,
+          "semantic_hash": "058065633323cc83e85b25bb94c044446008145f0f40080c95cb8a9f316349ec"
+        },
+        {
+          "key": "uv-python-bin-dir",
+          "level": 2,
+          "semantic_hash": "6a0635b0c33dd200cd743c23a8746008a88759dad28f1138a9e21a2971dcced6"
+        },
+        {
+          "key": "uv-python-cache-dir",
+          "level": 2,
+          "semantic_hash": "6516d18f149d1296a11a0806ea43afc84159e5c4d3f658a458f62236e08cc065"
+        },
+        {
+          "key": "uv-python-cpython-build",
+          "level": 2,
+          "semantic_hash": "c587eb5eee9a0538c5da85285e65df453985153a2cb38838b9de1a57cf59b9b8"
+        },
+        {
+          "key": "uv-python-downloads",
+          "level": 2,
+          "semantic_hash": "367dd236f9a3ccc80a9ba5136a920bba0a3d16884407dd648b1deb59c38c8bf8"
+        },
+        {
+          "key": "uv-python-downloads-json-url",
+          "level": 2,
+          "semantic_hash": "5a2e23cf3e37eacad916b7ed38a2352ed5fbb7c8abca3bc6a75eb24274bd9cbc"
+        },
+        {
+          "key": "uv-python-graalpy-build",
+          "level": 2,
+          "semantic_hash": "9e6140f40f86415308b8c9b1ef63469db33e893f0c34730962559cb1d0b7cbe9"
+        },
+        {
+          "key": "uv-python-install-bin",
+          "level": 2,
+          "semantic_hash": "d91d8f5481cca873abbb6d73ed7634d1328c43f29e699b87b7cafac7b3b2c816"
+        },
+        {
+          "key": "uv-python-install-dir",
+          "level": 2,
+          "semantic_hash": "a5d08fc1fd7b0cf8508528b1cadc0826a7f0da47b3f6bcd535b423be342cb173"
+        },
+        {
+          "key": "uv-python-install-mirror",
+          "level": 2,
+          "semantic_hash": "47778c39ba45ee4b9e7afe7782f42e714c0cedd51c3bf54e418c872b46679aae"
+        },
+        {
+          "key": "uv-python-install-registry",
+          "level": 2,
+          "semantic_hash": "382c1bd748df8c3e0d324ca7be505ca99d18b478571a8564f11fc7688b707779"
+        },
+        {
+          "key": "uv-python-no-registry",
+          "level": 2,
+          "semantic_hash": "2ebb94e2a623d0976f09d417116789635c7cb752b0bd16c5306b5124a0bd24ad"
+        },
+        {
+          "key": "uv-python-preference",
+          "level": 2,
+          "semantic_hash": "16b7f5f69dc7357431e978d1f688d2f90c20d2fe6ad526a0173c0eb6dd03396b"
+        },
+        {
+          "key": "uv-python-pyodide-build",
+          "level": 2,
+          "semantic_hash": "9e024160925603b97a52b50249fdc174a47344ebb6844dc6362e85d071ccb61c"
+        },
+        {
+          "key": "uv-python-pypy-build",
+          "level": 2,
+          "semantic_hash": "9c78f491bcb4d44a53ef1bb2c58ba7be757a5fa93fde61894c74b95b9aa91144"
+        },
+        {
+          "key": "uv-python-search-path",
+          "level": 2,
+          "semantic_hash": "311b7bf8831bb3d882df2e929e47bc1b780409bd924f57362cfefc5b563a9b52"
+        },
+        {
+          "key": "uv-request-timeout",
+          "level": 2,
+          "semantic_hash": "08ffea033103df81658a2ab8ed90d7177907e7c2a04d65b6eaa9526b562ea4e1"
+        },
+        {
+          "key": "uv-require-hashes",
+          "level": 2,
+          "semantic_hash": "b9b9a4a09db4b8079c94a5d9401169812594343e342ff89f6adbc2877b30f597"
+        },
+        {
+          "key": "uv-resolution",
+          "level": 2,
+          "semantic_hash": "5e5b6bcb30234c533531093f6b5b8d5dcac542fad463b78964c3188dd9dbd446"
+        },
+        {
+          "key": "uv-s3-endpoint-url",
+          "level": 2,
+          "semantic_hash": "03a04c79cec5f15589894a2516581e4f2cbf9da7c157c79f2be0f60035cd267a"
+        },
+        {
+          "key": "uv-skip-wheel-filename-check",
+          "level": 2,
+          "semantic_hash": "a803f1d90b4b52f9fcd0219a970ac9c3676160b89f3e5321ddeced65ba33a6d5"
+        },
+        {
+          "key": "uv-stack-size",
+          "level": 2,
+          "semantic_hash": "a2bd65ceb9817f3b31e22f7db24da598564f908788d19d6c83e28274a4109da6"
+        },
+        {
+          "key": "uv-system-certs",
+          "level": 2,
+          "semantic_hash": "e7a12ea5707dd2eace99934e0b699beb53fbbfa91d5f384cbdf03a2878f6cffd"
+        },
+        {
+          "key": "uv-system-python",
+          "level": 2,
+          "semantic_hash": "134c4506f01e0fc777bdc77e98c46e94fb1287fd26b3e1b799b1ef3723f34b62"
+        },
+        {
+          "key": "uv-test-no-http-retry-delay",
+          "level": 2,
+          "semantic_hash": "556f8fe1f215a073a3628b3a768207fc8e4d4ffec35946a8773a3da6cb0e9877"
+        },
+        {
+          "key": "uv-tool-bin-dir",
+          "level": 2,
+          "semantic_hash": "8e2bc12e262f3cead415483748a26b169a3b140e05269d43b3b3216caff6b733"
+        },
+        {
+          "key": "uv-tool-dir",
+          "level": 2,
+          "semantic_hash": "0f23f0e54c95a009c6425d32ac9c1be9273791da9ed9e7a1375a66b50f5d1a55"
+        },
+        {
+          "key": "uv-torch-backend",
+          "level": 2,
+          "semantic_hash": "470bdbcb3bf24de63791d27841b7b4943f2f55ffbcc6892caa77ba8f5bc5c036"
+        },
+        {
+          "key": "uv-unmanaged-install",
+          "level": 2,
+          "semantic_hash": "c211de7b1910b1104458b760b77ec8b139101b1b88a94477f76a56b4c7ab0288"
+        },
+        {
+          "key": "uv-upload-http-timeout",
+          "level": 2,
+          "semantic_hash": "fc333d60b22545708d6862867aa00f6ff690490d51f31361bd89a4549c26b908"
+        },
+        {
+          "key": "uv-venv-clear",
+          "level": 2,
+          "semantic_hash": "dd058d31fd33badf7fed0e9d9eaf4f38fdef0181b4ffd5c1b080fd9617dbecf7"
+        },
+        {
+          "key": "uv-venv-relocatable",
+          "level": 2,
+          "semantic_hash": "e218a01fde2cf05b9d94547876d9f339c748c6bdf4e2b2693e56bce45d35bbdb"
+        },
+        {
+          "key": "uv-venv-seed",
+          "level": 2,
+          "semantic_hash": "ca20668e7d18c28be848ccdfa0bffe90db200acc2df62b485818108595ce6cbc"
+        },
+        {
+          "key": "uv-working-dir",
+          "level": 2,
+          "semantic_hash": "f0dd071119343d1ac669fddc8ac940747b7ddc8274214670770c476befc1e75c"
+        },
+        {
+          "key": "externally-defined-variables",
+          "level": 2,
+          "semantic_hash": "23c633e8b59b58215ae447eced097a0d1066709b687322284f4a9a3f70b87246"
+        },
+        {
+          "key": "all-proxy",
+          "level": 2,
+          "semantic_hash": "ec7dbc178ac21be01ba7da7691bb122da2646e204552c867aa65c466ea015671"
+        },
+        {
+          "key": "android-api-level",
+          "level": 2,
+          "semantic_hash": "11a68959c71f8c89267ce5f5c14b04552e5f5d62d8e78ba38200b932a3afa296"
+        },
+        {
+          "key": "appdata",
+          "level": 2,
+          "semantic_hash": "87a1194c51e3915352dac3e781bf6066b80d7e42125e9591c975fa7ff4e17316"
+        },
+        {
+          "key": "aws-access-key-id",
+          "level": 2,
+          "semantic_hash": "6e7227b5b03ba558bd7eedeed6678f79222b7bb330591a9034f75298ef804007"
+        },
+        {
+          "key": "aws-config-file",
+          "level": 2,
+          "semantic_hash": "e4a8417776705b6a26a857a6eb2eb609352531699db7d9b80b63717b11123eb1"
+        },
+        {
+          "key": "aws-default-region",
+          "level": 2,
+          "semantic_hash": "3bd813f56a1acf4992e19a2f5a42909b947fe7e668478779a6807a082f9b61e7"
+        },
+        {
+          "key": "aws-profile",
+          "level": 2,
+          "semantic_hash": "3797877a6bb3c78959f5ebe9257214237da7243e8f0281627bb5e9af69dffb46"
+        },
+        {
+          "key": "aws-region",
+          "level": 2,
+          "semantic_hash": "7516e12b1460b4c375020192ef8db6107a0d1d76af635afd18e860656b0b6aa4"
+        },
+        {
+          "key": "aws-secret-access-key",
+          "level": 2,
+          "semantic_hash": "a9bad510856456557b218bdaa8ac49be37415b49fdc4b2a60e344805f308e46e"
+        },
+        {
+          "key": "aws-session-token",
+          "level": 2,
+          "semantic_hash": "f6b73e63921b5895467b0901e1066e8089bf8a7eef98160f3a2a184ea01c60e3"
+        },
+        {
+          "key": "aws-shared-credentials-file",
+          "level": 2,
+          "semantic_hash": "b719641804d7e521972e46cfe81dc87f69f7ed5addd748f40d8052e1f1bd8d44"
+        },
+        {
+          "key": "bash-version",
+          "level": 2,
+          "semantic_hash": "9e33e18293a9432a331694de87799fe42a2b1ab6e421c987568801f4fd75b8ff"
+        },
+        {
+          "key": "clicolor-force",
+          "level": 2,
+          "semantic_hash": "ebd9ef30c128aef8b776a29aa5b5c092d3e728c3b4232cb4f4692aa753290ac9"
+        },
+        {
+          "key": "columns",
+          "level": 2,
+          "semantic_hash": "413bd5cb1ec012dcf2f9acfdeb6915455ccf0f93076b690d9bb0e8e14ec46cab"
+        },
+        {
+          "key": "conda-default-env",
+          "level": 2,
+          "semantic_hash": "9ec0a5cbf035c0a3aebddd3c768d5a613d2dbb34b51b48c24cd371af780f9a27"
+        },
+        {
+          "key": "conda-prefix",
+          "level": 2,
+          "semantic_hash": "f953bd560e404ade81b9079e72c133c926ec9f863cbd4b79952cebf2b64f093c"
+        },
+        {
+          "key": "dependabot",
+          "level": 2,
+          "semantic_hash": "ba11e528a3eefbd401435bef99038f74feb4237b11c031dca6fcffd4081b0900"
+        },
+        {
+          "key": "fish-version",
+          "level": 2,
+          "semantic_hash": "db3af1551a5585e1ba227c40e0dc1011f5eaa440195ae7121024e7943649c19b"
+        },
+        {
+          "key": "force-color",
+          "level": 2,
+          "semantic_hash": "534b4820d4b6668def045cf0431dbbe8f75be3921acf21b6f92168963175ff58"
+        },
+        {
+          "key": "github-actions",
+          "level": 2,
+          "semantic_hash": "7455553f2ba9ce2a3c50bdc605da7f9e3a2cc735eac12712c5be2a708f39c963"
+        },
+        {
+          "key": "gitlab-ci",
+          "level": 2,
+          "semantic_hash": "1ca4f4e5a0a0583dc1305d9bb0bfe10e03aac62a1ca6bb1255fd4131a1c259c4"
+        },
+        {
+          "key": "hf-token",
+          "level": 2,
+          "semantic_hash": "3ab285fa0891118883858fd738d6327d907559896d630e275989e2491734321a"
+        },
+        {
+          "key": "home",
+          "level": 2,
+          "semantic_hash": "db5fd4fd9b8cf665f422c63cf76f713100d92bc068a962c20798ff4aa733febe"
+        },
+        {
+          "key": "https-proxy",
+          "level": 2,
+          "semantic_hash": "f5ddbac4cbaa4b521e171d219e1df8bb4bc0714b3bebc622d6a76f5beb97d280"
+        },
+        {
+          "key": "http-proxy",
+          "level": 2,
+          "semantic_hash": "d8002a49bb20dacc9f61333db6c37f01da75547359e6a098bf6ae1b1742f2354"
+        },
+        {
+          "key": "http-timeout",
+          "level": 2,
+          "semantic_hash": "ca1553ec00d0e75aafc72b329bcf256ad4ef65f417a7ac5d758eab735a34d9e4"
+        },
+        {
+          "key": "iphoneos-deployment-target",
+          "level": 2,
+          "semantic_hash": "9eec2f8eb89902277cf590aa3e175d2bb6f7c993a94710bd6c19eece7813f07e"
+        },
+        {
+          "key": "jpy-session-name",
+          "level": 2,
+          "semantic_hash": "17978a85b5e74e04859260feeefb19e7d911d8ab48684a431b0b2a146ca33900"
+        },
+        {
+          "key": "ksh-version",
+          "level": 2,
+          "semantic_hash": "2690a9525b434c42015b39e75a755d74a91f21eb12d632078c9ded8c77463fca"
+        },
+        {
+          "key": "localappdata",
+          "level": 2,
+          "semantic_hash": "870fb2fe3bc0e925b7d3777ed7be4d2d305b6193a683d033d6a3d4abf139322d"
+        },
+        {
+          "key": "macosx-deployment-target",
+          "level": 2,
+          "semantic_hash": "979da6416478036a740fd0bb444074fe5d4a6290e6b4356d55666ff5a11ecf90"
+        },
+        {
+          "key": "netrc",
+          "level": 2,
+          "semantic_hash": "f4fc74a6bd09bd6950a3e8573e1a1c300e6d0b16fd948b4145a656a91416b769"
+        },
+        {
+          "key": "no-color",
+          "level": 2,
+          "semantic_hash": "3d854ae6a8166a362fe578d597b6e5276a96a7c93478005b7a5baba1e8c905cf"
+        },
+        {
+          "key": "no-proxy",
+          "level": 2,
+          "semantic_hash": "9691ba10b476dc6e824baa5973cb9c14005c0c6d791742117077999c6b7134e3"
+        },
+        {
+          "key": "nu-version",
+          "level": 2,
+          "semantic_hash": "24c99a7b9cfbe896b6cab73a857ef0962397fdb8154067b659def0025df002a3"
+        },
+        {
+          "key": "pager",
+          "level": 2,
+          "semantic_hash": "fe341f5a73c60fb845f10df64875d831b1cdb35961a9506680970a9d2d701eef"
+        },
+        {
+          "key": "path",
+          "level": 2,
+          "semantic_hash": "31e22d662ee96804506b2c970922fb6839d063a8d384dc3b2b4c4f42f0ab1d92"
+        },
+        {
+          "key": "prompt",
+          "level": 2,
+          "semantic_hash": "9d083a25f6d9825d15b97f279a3e079cc307a98f072d65d1f830f94e16219da3"
+        },
+        {
+          "key": "psmodulepath",
+          "level": 2,
+          "semantic_hash": "c56e82ae9e8aa8b1a257f12b26b38a6895e017534bb5336636214446140bc5a4"
+        },
+        {
+          "key": "pwd",
+          "level": 2,
+          "semantic_hash": "37a3b4671cd65459b75263b6d42d02ca7d6f0d2bea57a7b5076b2e4a8cab78ff"
+        },
+        {
+          "key": "pyc-invalidation-mode",
+          "level": 2,
+          "semantic_hash": "8fda0c0f8e52c86851b820f36c593764b721bfa498500f6bd1a079d09810c491"
+        },
+        {
+          "key": "pythonpath",
+          "level": 2,
+          "semantic_hash": "f316e6805e91264a1bbe486d33a053116497d712c57ad63ffae9f3a5e2588645"
+        },
+        {
+          "key": "pyx-api-key",
+          "level": 2,
+          "semantic_hash": "e4949f09c15cc7f5160d260b4ddf0420720b18845457ce160c953e24a5146f51"
+        },
+        {
+          "key": "pyx-api-url",
+          "level": 2,
+          "semantic_hash": "0f3910d289a6a97e0f3f59872fe4e79f5eef033366fa7d2cecf8f7cfc264071f"
+        },
+        {
+          "key": "pyx-auth-token",
+          "level": 2,
+          "semantic_hash": "3b97b2169e129e90bbdbbda1fcabd4b7f6ab4d068495a6b7cd26c9cc5cf9d4b5"
+        },
+        {
+          "key": "pyx-cdn-domain",
+          "level": 2,
+          "semantic_hash": "745f715eebd8ab20a3377a781a7df6fb6a19101de1b14447a80f13d817b3b49f"
+        },
+        {
+          "key": "pyx-credentials-dir",
+          "level": 2,
+          "semantic_hash": "d29b48f51f8bd56d89a90da85ec0a60f9cc46945cdeb728ff78e103ed770438c"
+        },
+        {
+          "key": "ruff",
+          "level": 2,
+          "semantic_hash": "d5354528847f93936d2eac81edae5b8a35c582ebfa64405c440e037a926d71e2"
+        },
+        {
+          "key": "rust-backtrace",
+          "level": 2,
+          "semantic_hash": "1f7592694211d7924000497a9ad0b84039b5719f2ae3e5eb44f79239b6b9aa5c"
+        },
+        {
+          "key": "rust-log",
+          "level": 2,
+          "semantic_hash": "63006e54b6a85d5cbee9da9751877b232996a409df8dfda14073e324b934f06b"
+        },
+        {
+          "key": "rust-min-stack",
+          "level": 2,
+          "semantic_hash": "c7a2ebc9ba98b059a882dcfb996db243f166f2bebe9efc6018ce99734df27fd1"
+        },
+        {
+          "key": "shell",
+          "level": 2,
+          "semantic_hash": "dd873851d27fac4a05ee6056449640ed4fedbef67d570940fae5ffe349f4e8ba"
+        },
+        {
+          "key": "ssl-cert-dir",
+          "level": 2,
+          "semantic_hash": "d404471afbcee1c4de6951ef23e3efbb44be4783a5ffd1ba57811a37733b7885"
+        },
+        {
+          "key": "ssl-cert-file",
+          "level": 2,
+          "semantic_hash": "3a5ccc57b925a0d5c86df56c50d7105f5ab0da11a6583c9755a3987bdb958131"
+        },
+        {
+          "key": "ssl-client-cert",
+          "level": 2,
+          "semantic_hash": "260ad56fc6f5710b69a0cd5ee8035b013fc987b8f6ce9a4ea77a44bcb4256ee0"
+        },
+        {
+          "key": "systemdrive",
+          "level": 2,
+          "semantic_hash": "18ed1f8a3aaa49d55f499a941aa54e4bc74def9067215d308702eb600686ca67"
+        },
+        {
+          "key": "tracing-durations-file",
+          "level": 2,
+          "semantic_hash": "97149bd846f3bf3e7fbdb803a49a1a31c12bfdb4e24a18e811919a93c332999f"
+        },
+        {
+          "key": "ty",
+          "level": 2,
+          "semantic_hash": "e2e20d6db3b19477293d5226987e28de713dad51624a5c94d5d8740dcf1c3789"
+        },
+        {
+          "key": "userprofile",
+          "level": 2,
+          "semantic_hash": "0eaa6d88536c50b212e5c299b83a2d74c350325502e8b37de46b15f82baa18c0"
+        },
+        {
+          "key": "uv",
+          "level": 2,
+          "semantic_hash": "c96fd06c75984986d7fb05003fd177fc3723b6680e14e6614e90d21ec12456bb"
+        },
+        {
+          "key": "virtual-env",
+          "level": 2,
+          "semantic_hash": "c9cd42d78d8fc0e8410000ff2d079cc25054fb548463af2a657096c1056b945a"
+        },
+        {
+          "key": "virtual-env-disable-prompt",
+          "level": 2,
+          "semantic_hash": "5fcdbc6834be37b4d2ed032c7212e692c56636c2dd4b33a7a1ddf22730316dac"
+        },
+        {
+          "key": "xdg-bin-home",
+          "level": 2,
+          "semantic_hash": "f4685acb0c3b1d1d76d974330de36fdc3d460b9ceafc851df22214efcde8c980"
+        },
+        {
+          "key": "xdg-cache-home",
+          "level": 2,
+          "semantic_hash": "d2cd773cee8effe42585cf304cd9b70afc26f427ffd823f5eb8e6cefd0941669"
+        },
+        {
+          "key": "xdg-config-dirs",
+          "level": 2,
+          "semantic_hash": "8fc8e4767cf8b5e36842cc15147874924aed4f1dbc7eda57bd5b268ebd66ec65"
+        },
+        {
+          "key": "xdg-config-home",
+          "level": 2,
+          "semantic_hash": "1c95c54f39ba2a3aab52ab0796692cfa6c17e6a6868b6c7bf75b19a7096c9e13"
+        },
+        {
+          "key": "xdg-data-home",
+          "level": 2,
+          "semantic_hash": "2db703b168a6193b2da5789ba51769b17db2eb14bef0049bce4ae94303f532d5"
+        },
+        {
+          "key": "zdotdir",
+          "level": 2,
+          "semantic_hash": "9850d8b54528c34c4b6c88fb55617db38f575d83273fd0822fa85912b270d34b"
+        },
+        {
+          "key": "zsh-version",
+          "level": 2,
+          "semantic_hash": "9e8a8d5915240f4c117d6a7b1e0873be4e1f65270a1bc978485c3b1870e1b3ed"
+        },
+        {
+          "key": "conda-root",
+          "level": 2,
+          "semantic_hash": "da12edf3685ce4e916f7be59abe714468aa94cf1577c2361c1e21592e8172739"
+        }
+      ]
+    },
+    "reference/index.md": {
+      "provider": "github",
+      "sha256": "268d9df8c737ea5d9a49dcf9bca3e4909a1e506b85975b645761c2e07ae44d26",
+      "sections": [
+        {
+          "key": "reference",
+          "level": 1,
+          "semantic_hash": "0d55333fe133b6c36a640a19f0d7f8f34d3994d3951320486ea9346028342914"
+        }
+      ]
+    },
+    "reference/installer.md": {
+      "provider": "github",
+      "sha256": "ebf56db7014a059a3860e6bbdc4919245127e3a39eb4b676e30a7fe89d269dd7",
+      "sections": [
+        {
+          "key": "the-uv-installer",
+          "level": 1,
+          "semantic_hash": "297f7a596d0d3800a6140804b73f071cf3c616191cbc8d04e00d446bab60390e"
+        },
+        {
+          "key": "changing-the-installation-path",
+          "level": 2,
+          "semantic_hash": "b3231effe75c475e367ede605aa57c019e4e99a4bd44cfa177997bcac61200f4"
+        },
+        {
+          "key": "disabling-shell-modifications",
+          "level": 2,
+          "semantic_hash": "860dc1ce5307ba0070c8a45e538d39bfae25ecaaa6d88f7b0b217e3adecb8b91"
+        },
+        {
+          "key": "unmanaged-installations",
+          "level": 2,
+          "semantic_hash": "16fdb7a57df4477fbd5159c343c9d96b1cc3bd66cb258a88bc70a188157d1294"
+        },
+        {
+          "key": "passing-options-to-the-installation-script",
+          "level": 2,
+          "semantic_hash": "bab8e14113d9e9bd2d9195d8cc0b4b89ade3a79a72bf2f6e4f8f03d4d18251ec"
+        }
+      ]
+    },
+    "reference/internals/index.md": {
+      "provider": "github",
+      "sha256": "71d460a96d18b7bd5801b557c8a5b7e4e68549618b60d51c305e5e9cecb56b7e",
+      "sections": [
+        {
+          "key": "internals",
+          "level": 1,
+          "semantic_hash": "5f6dbfaf29ea5197189a84007f1ba1b33262c7ff261741dfa7078ddde85b442e"
+        }
+      ]
+    },
+    "reference/internals/metadata.md": {
+      "provider": "github",
+      "sha256": "15bd755818fbd1bc33730d890f868074f1dd1c2aaa98931a44724859c95822a8",
+      "sections": [
+        {
+          "key": "workspace-metadata",
+          "level": 1,
+          "semantic_hash": "cc322a40d8125e8ac07f745f8e10c1a8af3a5b8d1a7b7b4c21c38627695254b3"
+        },
+        {
+          "key": "handling-multiple-versions-of-a-package",
+          "level": 2,
+          "semantic_hash": "93b53c2d6a33fd9d46c701c263642ff71178c6743d47ce4ab9f13af495b2e96a"
+        },
+        {
+          "key": "schema",
+          "level": 2,
+          "semantic_hash": "6474009a1ff3a6ad014da358e94aa60651d9334140458be9814d30e798e3ab7f"
+        }
+      ]
+    },
+    "reference/internals/resolver.md": {
+      "provider": "github",
+      "sha256": "eca829c20aa3d9d9df6cb17790dfce3a08d4e1b72296f211a77b6adc33e9a868",
+      "sections": [
+        {
+          "key": "resolver-internals",
+          "level": 1,
+          "semantic_hash": "e69d7e58a0439bc02fcf5c8924e5c395d3c309c9cd23305e882f09bf3ce963d1"
+        },
+        {
+          "key": "resolver",
+          "level": 2,
+          "semantic_hash": "eeccea1929777071cc6a3ca19a8ac16f6e8e82ec94c1797399792fba608e3d17"
+        },
+        {
+          "key": "forking",
+          "level": 2,
+          "semantic_hash": "34e96723c58e542769afedeef918ec909df3d863cfdab345cd82518c627208e7"
+        },
+        {
+          "key": "wheel-tags",
+          "level": 2,
+          "semantic_hash": "f8b69120edf849308d1fd24c5cf489a646eda64cef864fd89b31cf028089172d"
+        },
+        {
+          "key": "marker-and-wheel-tag-filtering",
+          "level": 2,
+          "semantic_hash": "c0cbee1e21f96abe00aa9fe64acac3d095e91fbea3354b4aeb107b29c8304e35"
+        },
+        {
+          "key": "metadata-consistency",
+          "level": 2,
+          "semantic_hash": "7e0dab545c17e276b5b1a72c5030555238a1a316bf9b7a6b70c44d7539f12d9a"
+        },
+        {
+          "key": "requires-python",
+          "level": 2,
+          "semantic_hash": "f04b57d3b18f34d29fe4a5b3775bfc8f1d2f72d3043f576317681346e73f26a3"
+        },
+        {
+          "key": "url-dependencies",
+          "level": 2,
+          "semantic_hash": "baf4b0a5f0e51174b8cfa9e9221ecba65161ef7371220db59dfdb1599c85abae"
+        },
+        {
+          "key": "prioritization",
+          "level": 2,
+          "semantic_hash": "5ba3f142474f1b8b9524e0f51111d634a53f9d85c6890487986b0acb73104df7"
+        }
+      ]
+    },
+    "reference/policies/index.md": {
+      "provider": "github",
+      "sha256": "19f1807ba67d5c44f276d8fc5e65998aa34704ca1d0061b1ee7c8605969230aa",
+      "sections": [
+        {
+          "key": "policies",
+          "level": 1,
+          "semantic_hash": "c4b2082ab0ef134f2494caed22b194d6d7048e7cfb25e511a5ca8b6186601531"
+        }
+      ]
+    },
+    "reference/policies/license.md": {
+      "provider": "github",
+      "sha256": "f2036b67208439a49e516cecba970ac4b2c261addffaeaebc222d341308d9b56",
+      "sections": [
+        {
+          "key": "license",
+          "level": 1,
+          "semantic_hash": "51c509b9b455c6e004dc16f335869f6fb401fc4ac514edbf5dcca05d3b6bf08d"
+        }
+      ]
+    },
+    "reference/policies/platforms.md": {
+      "provider": "github",
+      "sha256": "8b7bad0b8a231d051cbf394cb1bba51c76dae58caf1c4f3d11f8154a876e46d9",
+      "sections": [
+        {
+          "key": "platform-support",
+          "level": 1,
+          "semantic_hash": "a0f01abe7d5cdd23bbd0896cac42cc46ee9ad83337dd26d719c61e7f0c7310c1"
+        },
+        {
+          "key": "linux-versions",
+          "level": 2,
+          "semantic_hash": "675ac273ec2e86f3448be4b00a788a76ba445b0a643bca647a9b92b489872b5e"
+        },
+        {
+          "key": "windows-versions",
+          "level": 2,
+          "semantic_hash": "a22c12ca5a8cbfbab56a846b4a135376b7e6f37d1df12d5604301b79c4c724b0"
+        },
+        {
+          "key": "macos-versions",
+          "level": 2,
+          "semantic_hash": "e26854bb1b8e2605b93d5345a0c3d5c18c2a97853c50e1766af93957cead6b86"
+        }
+      ]
+    },
+    "reference/policies/python.md": {
+      "provider": "github",
+      "sha256": "bf51e75bc75851b460b18aed2b8bd4f118e16ead1f2b7d166c14e976fca0399e",
+      "sections": [
+        {
+          "key": "python-support",
+          "level": 1,
+          "semantic_hash": "85f5bc603962244f26111de6a07ea5d6bd66a6250fd083deb535128325d6f3d9"
+        },
+        {
+          "key": "python-versions",
+          "level": 2,
+          "semantic_hash": "f178e726e63bca6c2671d32ff845458a8e9e1795155c518f55a4de8b1794d377"
+        },
+        {
+          "key": "python-implementations",
+          "level": 2,
+          "semantic_hash": "6306901e759d23d9e00abffa45a19ec3f4902ffe4548ccd4c78bb20b3d57f464"
+        }
+      ]
+    },
+    "reference/policies/rust.md": {
+      "provider": "github",
+      "sha256": "0ec859ac540895f84aa4e30a53d43971d37828a8c2c0663c766c9a6a418bc46a",
+      "sections": [
+        {
+          "key": "rust-support",
+          "level": 1,
+          "semantic_hash": "fa1db0e44adaa255652dabaaf4dee82b66c5bd173e53b01d9a76ba44cba5a985"
+        }
+      ]
+    },
+    "reference/policies/versioning.md": {
+      "provider": "github",
+      "sha256": "5971cabb80aeff6d813737d0c1d3dc45fb5fa8e3b6bd488d199f40cf56c7f2e2",
+      "sections": [
+        {
+          "key": "versioning",
+          "level": 1,
+          "semantic_hash": "3433dc122d4ef5aec7e4992be6fcf7fd77d08480ea91798ecfc32975a23fd684"
+        },
+        {
+          "key": "crate-versioning",
+          "level": 2,
+          "semantic_hash": "d586c135e5f9659a407997d1da0bfb97855ab2d536f6e8da5133deb847a9aa72"
+        },
+        {
+          "key": "cache-versioning",
+          "level": 2,
+          "semantic_hash": "819db57a3dd9c723b5138fcf733a49206d8a043a9734ff82c2df5a67204b37fd"
+        },
+        {
+          "key": "lockfile-versioning",
+          "level": 2,
+          "semantic_hash": "e7e9f4488fd29fc530f7db7478d6f55e5bf4905f0e77d053ab58deb95463fae3"
+        }
+      ]
+    },
+    "reference/settings.md": {
+      "provider": "generated",
+      "sha256": "f3d62e0c103a036834e417becb1c97926661cdbdf7d85d067b12dbb0b6a82bbb",
+      "sections": [
+        {
+          "key": "project-metadata",
+          "level": 2,
+          "semantic_hash": "43136b7585c143c5d20ff96c60b91db0364277f40a7b48dce15e51d0644c9cf9"
+        },
+        {
+          "key": "build-constraint-dependencies",
+          "level": 3,
+          "semantic_hash": "9487695f4f6d2482ca8449c264bbe6076c2be98a14fd48f645155e1ca761500f"
+        },
+        {
+          "key": "conflicts",
+          "level": 3,
+          "semantic_hash": "d50556b518b618be4a836bc97005cb03f873e96d7d423194563183e703785899"
+        },
+        {
+          "key": "constraint-dependencies",
+          "level": 3,
+          "semantic_hash": "abe5c377a025b86e20e1d294257dd54b390829e14e3a21c097b2b593f0542a9a"
+        },
+        {
+          "key": "default-groups",
+          "level": 3,
+          "semantic_hash": "207755e772bfe08e9278b181509f6fb434e966cb18339742ab682ee5e452a69c"
+        },
+        {
+          "key": "dependency-groups",
+          "level": 3,
+          "semantic_hash": "00c1f9274ffce43064e93eb43d6ccd2dc42e892ddefb81dd3c1439db63b768ac"
+        },
+        {
+          "key": "dev-dependencies",
+          "level": 3,
+          "semantic_hash": "2d2d7b4dfb1c937eec5c39126fc658db257a7301e289063ac7b80f545e3d70a8"
+        },
+        {
+          "key": "environments",
+          "level": 3,
+          "semantic_hash": "f5fc656ff337231e3dcece70ad8e43ab800ffe5b1a5e6ec382d1e65bbdaca1c2"
+        },
+        {
+          "key": "exclude-dependencies",
+          "level": 3,
+          "semantic_hash": "e01ff17478d3880d23090c2e41a7f357983f0ac89a0e26f1cd1b54966a449b0e"
+        },
+        {
+          "key": "index",
+          "level": 3,
+          "semantic_hash": "936e6ba31526118c35f810cce497b78553618610acae32533aa67202bf8628c7"
+        },
+        {
+          "key": "managed",
+          "level": 3,
+          "semantic_hash": "ecac2cd0b3e6c338cbe4e52104d21d74aacb74f3ad365a387bd084defffde480"
+        },
+        {
+          "key": "override-dependencies",
+          "level": 3,
+          "semantic_hash": "1066b7b7f83643975064f0c460e9bfa79260e1d3f5297b6097bcab08ed9f9920"
+        },
+        {
+          "key": "package",
+          "level": 3,
+          "semantic_hash": "cedbb9750fb5c4ef262c8530b12989c33bab89490e7cb0b98dcaa670a53c0721"
+        },
+        {
+          "key": "required-environments",
+          "level": 3,
+          "semantic_hash": "09d6d869ecf04d00392ea7e94890710f1204da8c6ac7fe5e5dc6d99c0254cf2b"
+        },
+        {
+          "key": "sources",
+          "level": 3,
+          "semantic_hash": "ef4d09ed3e48d0bdee47e99b22a1ff35a96b4a0e94cca4cc2792311543bb4d1a"
+        },
+        {
+          "key": "build-backend",
+          "level": 3,
+          "semantic_hash": "5b252e502fd111876e636004a619ac3f907c8b5507c3cd0b5d430d66f3761811"
+        },
+        {
+          "key": "build-backend_data",
+          "level": 4,
+          "semantic_hash": "23eefa233e08725e854dd7ba871d0051f77dc55251f560622cc4631b60252962"
+        },
+        {
+          "key": "build-backend_default-excludes",
+          "level": 4,
+          "semantic_hash": "b30f1b6f1eb239404aaa4e26cd464d34fd167e0851c7a146f0ae692677c5f25e"
+        },
+        {
+          "key": "build-backend_module-name",
+          "level": 4,
+          "semantic_hash": "d3bf60e3bc559cbd77155f6140b4196179127087198c39ddb7eedddf06b05b99"
+        },
+        {
+          "key": "build-backend_module-root",
+          "level": 4,
+          "semantic_hash": "f02610f21b219be09fcbed2a07f8a316145343d03fae138855b6863a9262bfd1"
+        },
+        {
+          "key": "build-backend_namespace",
+          "level": 4,
+          "semantic_hash": "2dc286dfb8a4566ab3d40d291851aaf29fdcc9496a92d27c6b615f0b42df0fef"
+        },
+        {
+          "key": "build-backend_source-exclude",
+          "level": 4,
+          "semantic_hash": "7da78c4f51b057cc98dbd34db3504337343ca7e014a794fadc06d10813efefaf"
+        },
+        {
+          "key": "build-backend_source-include",
+          "level": 4,
+          "semantic_hash": "ff8dc121a68f60ebdb3f8a2761b6f887910a60a7d681a018c643d1e67a104e31"
+        },
+        {
+          "key": "build-backend_wheel-exclude",
+          "level": 4,
+          "semantic_hash": "b07bb61509a9a2c6df3b20fa007f697adc257ae0c9233ad67e4f4701f529b26a"
+        },
+        {
+          "key": "workspace",
+          "level": 3,
+          "semantic_hash": "d2e9f563419699d12f7be092973f94a255e4ffd5567722fa3875a0e91501c010"
+        },
+        {
+          "key": "workspace_exclude",
+          "level": 4,
+          "semantic_hash": "b30eea7b19a273dab6cb3ef8dc4db870715cf05c38febe3c7cddf6103f583914"
+        },
+        {
+          "key": "workspace_members",
+          "level": 4,
+          "semantic_hash": "a73ac0f212789f51f645ce9162aac88bae6ac7a138785130d1313d045259abad"
+        },
+        {
+          "key": "configuration",
+          "level": 2,
+          "semantic_hash": "d2891e69f2d0a031ef6f1ab07e06e3e18b10ddfebb24f2f2e596995d182e1ff3"
+        },
+        {
+          "key": "add-bounds",
+          "level": 3,
+          "semantic_hash": "0b1f333b8e7fc2be3367bf23223b9644d52866759f887b0c6572ed2371e0ea05"
+        },
+        {
+          "key": "allow-insecure-host",
+          "level": 3,
+          "semantic_hash": "2ac83fe2bbdcfabd9b861fc744dadfeea00f6ad07d8b093ee34badee4f83bf09"
+        },
+        {
+          "key": "cache-dir",
+          "level": 3,
+          "semantic_hash": "c7bbe4d8ce29420fda942577562f9118afdcbeab94e97512cf126ef8b9d594db"
+        },
+        {
+          "key": "cache-keys",
+          "level": 3,
+          "semantic_hash": "8a6f6314a114acda0a66d0ee54d7c131ec0bff43bc7f783662dfcf91782cef95"
+        },
+        {
+          "key": "check-url",
+          "level": 3,
+          "semantic_hash": "9c85c199267599ace65baf35ab643398828758e7ebb1368ca06ec22a9bcac365"
+        },
+        {
+          "key": "compile-bytecode",
+          "level": 3,
+          "semantic_hash": "94b863dea807a90933fba59483b3e690f539dd318b5853390435cc563acbc829"
+        },
+        {
+          "key": "concurrent-builds",
+          "level": 3,
+          "semantic_hash": "85003d25345e2b78b2dfa0cde8497668975057d54569e722b59284b6a1727922"
+        },
+        {
+          "key": "concurrent-downloads",
+          "level": 3,
+          "semantic_hash": "aee1eeb647777a81a4a02d377426e4761236068ca3a41abeca27d4082f8928d5"
+        },
+        {
+          "key": "concurrent-installs",
+          "level": 3,
+          "semantic_hash": "a16032c71b060381a659f8196180ee37af6e1bf78b73fcc8699bb9c4c1a0d245"
+        },
+        {
+          "key": "config-settings",
+          "level": 3,
+          "semantic_hash": "6f8d0926e31e153186b1b915b83cc8f660a21135c5395e4da686907898bf621e"
+        },
+        {
+          "key": "config-settings-package",
+          "level": 3,
+          "semantic_hash": "c50a45d17afda6aa7baac89ad619e50a38c28b4c0efc613d4a96366d2327b179"
+        },
+        {
+          "key": "dependency-metadata",
+          "level": 3,
+          "semantic_hash": "7dc64cf8934486a393e59a6aede50824632b460c30cb57dc49462773a728b68b"
+        },
+        {
+          "key": "exclude-newer",
+          "level": 3,
+          "semantic_hash": "d638d473ce846400c1a14f2511b180917db292b519668fbbe4ceb614b51f667b"
+        },
+        {
+          "key": "exclude-newer-package",
+          "level": 3,
+          "semantic_hash": "c9c06c247fb84a9e8406e513168d99e2869342168c4bd6e4fbeb438f4e863121"
+        },
+        {
+          "key": "extra-build-dependencies",
+          "level": 3,
+          "semantic_hash": "92bd4a252f67cf93e1a81825e44a753e802d37af4ad32621bc196cc5ee0e3f40"
+        },
+        {
+          "key": "extra-build-variables",
+          "level": 3,
+          "semantic_hash": "0952a40fdd98c00cfb4549821776cd73d0734e5833ec817eac184588e0249a52"
+        },
+        {
+          "key": "extra-index-url",
+          "level": 3,
+          "semantic_hash": "4802c1d73160a099701466fbc5ade45349336d43b2a299ce298976e07ff2b88d"
+        },
+        {
+          "key": "find-links",
+          "level": 3,
+          "semantic_hash": "a15c830ec50ff415409961f1a36322646a62ac8eb0a494bd5706e90a716057b0"
+        },
+        {
+          "key": "fork-strategy",
+          "level": 3,
+          "semantic_hash": "d7d6aca5fc23eb07cd1102567b360f7a2442fe4de7cc8e27a233a1d7e01590d4"
+        },
+        {
+          "key": "http-proxy",
+          "level": 3,
+          "semantic_hash": "1dbe7e1dfc76c95f1a3768d48984156e736759534e8defcff571190e1af89b75"
+        },
+        {
+          "key": "https-proxy",
+          "level": 3,
+          "semantic_hash": "40ba7b4155bdd86b2347ad06ea780031a431613f828850d2642728cb06ce0ea0"
+        },
+        {
+          "key": "index",
+          "level": 3,
+          "semantic_hash": "73779194a9b919bc61e403effacc2662a91feb5a46e520eebe616bf04c275c7c"
+        },
+        {
+          "key": "index-strategy",
+          "level": 3,
+          "semantic_hash": "7c274c9cbd0ba1b5b8494841da3faffc22be9de7ff767ae8cdc86a298215427e"
+        },
+        {
+          "key": "index-url",
+          "level": 3,
+          "semantic_hash": "b73797dbbf2216c8017d8c85170f4ee1a2f0ac353c1d06287763029c1f9ff9ea"
+        },
+        {
+          "key": "keyring-provider",
+          "level": 3,
+          "semantic_hash": "f0b78abbea15840a4f1e7a7ee062ec13e3069fc40febb998c89f0eeb7c1629b5"
+        },
+        {
+          "key": "link-mode",
+          "level": 3,
+          "semantic_hash": "540a43ff5cdfd8755866ee48d755f3aac9ee845bb42ba047662d194cd7e4883c"
+        },
+        {
+          "key": "native-tls",
+          "level": 3,
+          "semantic_hash": "ab30dab843f62f0756e6404a504462ec2a0fc6c90f71a4fa27cd741c4952b438"
+        },
+        {
+          "key": "no-binary",
+          "level": 3,
+          "semantic_hash": "05dec84ab0a34a9195430c7f75107eebe2cc3ec2dda18a444e9567deaaf62fd9"
+        },
+        {
+          "key": "no-binary-package",
+          "level": 3,
+          "semantic_hash": "bf8736ae725b4f7b5575983046d1be11426352607c12cdb3b05cc6da74c694fb"
+        },
+        {
+          "key": "no-build",
+          "level": 3,
+          "semantic_hash": "495a409dac67d671adffc81d623bf7177adb759bd0a3d18caa50ca6148d23803"
+        },
+        {
+          "key": "no-build-isolation",
+          "level": 3,
+          "semantic_hash": "411a648ef716166a69e434f2c1df86d7e163630a169e8f291375c6dad3c0a645"
+        },
+        {
+          "key": "no-build-isolation-package",
+          "level": 3,
+          "semantic_hash": "d92ee9270f3b1d1f20150ab26176bcfcbc4d94172956b6ccb119a3db8925f723"
+        },
+        {
+          "key": "no-build-package",
+          "level": 3,
+          "semantic_hash": "b7bae08bd146a2a2cfee232fba0f12d190006cb38155229b027ba7d4a82f5ca6"
+        },
+        {
+          "key": "no-cache",
+          "level": 3,
+          "semantic_hash": "9ba1a8e18715d3ff0619b630eaee64b89b67927e8a2e63d314988b7357f6d6b0"
+        },
+        {
+          "key": "no-index",
+          "level": 3,
+          "semantic_hash": "b09e71268bc033fa61ab87fd4c263c4b29f2b71b7813f0ab09a7c45ef92a2082"
+        },
+        {
+          "key": "no-proxy",
+          "level": 3,
+          "semantic_hash": "700c4ab60ac23e48663126a5fceec10d3399e62b74cbfc8c044b387fd2f35dde"
+        },
+        {
+          "key": "no-sources",
+          "level": 3,
+          "semantic_hash": "9caf61fc14cdac91a24716ac0779e2473a749a66e5fc58a3ee0fc4d303b42ad0"
+        },
+        {
+          "key": "no-sources-package",
+          "level": 3,
+          "semantic_hash": "311b088f788f256105ce72791654379d4e56580220708c44a30d275e2268e892"
+        },
+        {
+          "key": "offline",
+          "level": 3,
+          "semantic_hash": "89b4cd5c51aa12b0ccda5918147fc88601185082913f0b0e7cf1ebace5de764c"
+        },
+        {
+          "key": "prerelease",
+          "level": 3,
+          "semantic_hash": "7edde3635f94d18e228770def411e3d9fc012138967a53b664fa5aceef1e820a"
+        },
+        {
+          "key": "preview-features",
+          "level": 3,
+          "semantic_hash": "74eb2097eaf3c1df5bddf63375db256b035cfb3c2948920b81cc06c6dc9f51cd"
+        },
+        {
+          "key": "publish-url",
+          "level": 3,
+          "semantic_hash": "3bc8be0038b57c45ac5bea716ae62d96eafa28be769099fb68c2744c0b2e012f"
+        },
+        {
+          "key": "pypy-install-mirror",
+          "level": 3,
+          "semantic_hash": "15611cdef3c6207501d3cfd2459913ff1e2da98efd70718a213f0e8d429ee075"
+        },
+        {
+          "key": "python-downloads",
+          "level": 3,
+          "semantic_hash": "2d188e0287a6449e3bf8a3e3efe1ca60bc9266c6fb61126e5f9a6c9a45f39720"
+        },
+        {
+          "key": "python-downloads-json-url",
+          "level": 3,
+          "semantic_hash": "97da36851183e9b20c945d4f3342383c2507cf849452dc4a6cc251351089142f"
+        },
+        {
+          "key": "python-install-mirror",
+          "level": 3,
+          "semantic_hash": "c8046cbbc1f831130beeb7e59bf0dc4fb94e1b0eed5ab0252921bdb87ede27bb"
+        },
+        {
+          "key": "python-preference",
+          "level": 3,
+          "semantic_hash": "25d2391669913b95d8f36fd9fec958363b62b2532280b6045433babdb926bc46"
+        },
+        {
+          "key": "reinstall",
+          "level": 3,
+          "semantic_hash": "596cf68519a80edd7c37daabf457731416f686ff36c62cf3e900b2796257468c"
+        },
+        {
+          "key": "reinstall-package",
+          "level": 3,
+          "semantic_hash": "3e9ae1d36dd6466c187ddc3401e71d2184061feddcd58fd455d3dccf6b0a518f"
+        },
+        {
+          "key": "required-version",
+          "level": 3,
+          "semantic_hash": "bd1ef09ae3feea3fb617ac772ea64465aab2d34bcc7b03746376ca37a7bbbaed"
+        },
+        {
+          "key": "resolution",
+          "level": 3,
+          "semantic_hash": "90341a15230ebea9db1652b969376bc312b105c0869f82b9c1e01d150140c44f"
+        },
+        {
+          "key": "system-certs",
+          "level": 3,
+          "semantic_hash": "91e7073e3c2503fff8f43192e90b62e136a265a4d24d9ba385e462179f203663"
+        },
+        {
+          "key": "torch-backend",
+          "level": 3,
+          "semantic_hash": "dae075ad35879d5f4a471e0d2fdd56808d72de100da4c5570c8a3666a6ead2a1"
+        },
+        {
+          "key": "trusted-publishing",
+          "level": 3,
+          "semantic_hash": "6f9fdade8936982ad22f66d6107abd80ba22c5291aa48144badc8b4bc9300beb"
+        },
+        {
+          "key": "upgrade",
+          "level": 3,
+          "semantic_hash": "4be719fc31a7643c24e7778b25a072672c0802ebbbda1cf40765545c0a0ac518"
+        },
+        {
+          "key": "upgrade-package",
+          "level": 3,
+          "semantic_hash": "ef7928ca4f3097461420d49d3a34e9ab6e28b23a3dedf741a7b60eaf918d87a1"
+        },
+        {
+          "key": "audit",
+          "level": 3,
+          "semantic_hash": "8818d016bf6ad2955510ea05054b6287e0b6732ac22a6c323fcda06476d04a72"
+        },
+        {
+          "key": "audit_ignore",
+          "level": 4,
+          "semantic_hash": "d6e2322bf11eafc537c37830ac29166781895da4a83a9e88c4f0987448ecaa83"
+        },
+        {
+          "key": "audit_ignore-until-fixed",
+          "level": 4,
+          "semantic_hash": "49de5943491a9acad233e155f1446e85d5aaf3ef0b5f2b62d9efa070ddcabe10"
+        },
+        {
+          "key": "pip",
+          "level": 3,
+          "semantic_hash": "2783f9653114171a36c0194d1c15fb48f0aa48c5679201bf2584e7c27dd5e3c7"
+        },
+        {
+          "key": "pip_all-extras",
+          "level": 4,
+          "semantic_hash": "48511d798ad7f52154d4ac42ca0bc8fd62f26298ac4c6ce414d3c9ed7a389fdc"
+        },
+        {
+          "key": "pip_allow-empty-requirements",
+          "level": 4,
+          "semantic_hash": "afb017e3955e9472ca8e82cbb4e5fd38c112a55736d47b88373a7a32558420e2"
+        },
+        {
+          "key": "pip_annotation-style",
+          "level": 4,
+          "semantic_hash": "748ec810849e38e7494059f81c732b59e5be3ccaf911a205c894870a45522046"
+        },
+        {
+          "key": "pip_break-system-packages",
+          "level": 4,
+          "semantic_hash": "88f829376fee6b0799988c3220ad3c8d967c06e3723178dead2da8236bc80662"
+        },
+        {
+          "key": "pip_compile-bytecode",
+          "level": 4,
+          "semantic_hash": "fa836b75b46b1589199c431b49549e4119ae14afadb0fffda0c817e6bb9fb0a1"
+        },
+        {
+          "key": "pip_config-settings",
+          "level": 4,
+          "semantic_hash": "a8cfc637b268a4a7ec7ce5ad5a6139d351a6a7fff9ffaffaef468167ab6c272d"
+        },
+        {
+          "key": "pip_config-settings-package",
+          "level": 4,
+          "semantic_hash": "da6da66b7156091ed890f4a74e3c104d6de3ce2f4fa6f05d4a42da737607baf4"
+        },
+        {
+          "key": "pip_custom-compile-command",
+          "level": 4,
+          "semantic_hash": "3b539636630381f9e19fa3b0baac2ca495a8f8f4c7a02290e3168d34ab4b14a6"
+        },
+        {
+          "key": "pip_dependency-metadata",
+          "level": 4,
+          "semantic_hash": "6121229437369784841195b3cb53ecec43fe8c6b10e7e81c64eca920ff05ce49"
+        },
+        {
+          "key": "pip_emit-build-options",
+          "level": 4,
+          "semantic_hash": "7d3d93a68405bd8976f670aa76a7f563a47a35c0edadcdccc23fd68f0689b86a"
+        },
+        {
+          "key": "pip_emit-find-links",
+          "level": 4,
+          "semantic_hash": "77cac11916502204aa824fd01c41c21cfbd44741ca78d18ec44f7a1c1caf249a"
+        },
+        {
+          "key": "pip_emit-index-annotation",
+          "level": 4,
+          "semantic_hash": "5262aa28fc1b4bdbac1e9c4ee46baf137bb48f6e81d5784922f9adce6977ad8d"
+        },
+        {
+          "key": "pip_emit-index-url",
+          "level": 4,
+          "semantic_hash": "e12a604a57d9e5d0f17050248504dbe55aefa217ad59d457bbd21adec0f681d6"
+        },
+        {
+          "key": "pip_emit-marker-expression",
+          "level": 4,
+          "semantic_hash": "9d2b45ab38501e3c7401acb2fecb66ae83262cfd7da7154c8d9c0e5e546bebad"
+        },
+        {
+          "key": "pip_exclude-newer",
+          "level": 4,
+          "semantic_hash": "e80f6f59407e07223ae18baf0aa21ce56d570a513a3b541d22653cfed00bc92f"
+        },
+        {
+          "key": "pip_exclude-newer-package",
+          "level": 4,
+          "semantic_hash": "0eb6ff09706e5125717174a7b390c848ed6a315bea3154daa45a2c02237b5235"
+        },
+        {
+          "key": "pip_extra",
+          "level": 4,
+          "semantic_hash": "457933728b2e6c7bbcaabf245defb001e5979527963d2e1caea33c9707fc79f5"
+        },
+        {
+          "key": "pip_extra-build-dependencies",
+          "level": 4,
+          "semantic_hash": "f4cfa79fff147e10e12ac0f0cf84caaf3e116d4d7bba48af02c19864e92dcd3e"
+        },
+        {
+          "key": "pip_extra-build-variables",
+          "level": 4,
+          "semantic_hash": "2eb63ebfdc55b825994e7784bfcd1c3206312f4f99ee30c54f98678d584e86bf"
+        },
+        {
+          "key": "pip_extra-index-url",
+          "level": 4,
+          "semantic_hash": "755f989462b32b6dceffcafa9f7dfd7760745a66fc85577ecae504bfb988ee0a"
+        },
+        {
+          "key": "pip_find-links",
+          "level": 4,
+          "semantic_hash": "95dafa3b9429fb6fbfc43389fa5f7fa56c11b3ca33f96dfebc4f5d6e68a7b21b"
+        },
+        {
+          "key": "pip_fork-strategy",
+          "level": 4,
+          "semantic_hash": "82cfe68e3584b08cfbfb5df92c0ca999bcaf41afa13c95198573f98f94e70965"
+        },
+        {
+          "key": "pip_generate-hashes",
+          "level": 4,
+          "semantic_hash": "3dc9402b5da1df43a232818eb7e2585b353a7a2235c1330afe83bc8878b35f3c"
+        },
+        {
+          "key": "pip_group",
+          "level": 4,
+          "semantic_hash": "e791bf7e0306379661b8575eb3f5a3cad5dea74d37630e7ed8a4bb01386b5221"
+        },
+        {
+          "key": "pip_index-strategy",
+          "level": 4,
+          "semantic_hash": "9cfa3cf3d91be34a80bce2296be11380640b30740b8a85b026dfc4367be11f12"
+        },
+        {
+          "key": "pip_index-url",
+          "level": 4,
+          "semantic_hash": "b27489e696ccf02857b4bbe17eee874c398c9fc257b92d197546c828c640b135"
+        },
+        {
+          "key": "pip_keyring-provider",
+          "level": 4,
+          "semantic_hash": "c64f006a21ccdd869d852b73c0b78fae5ced1ab5fd28c6fb04fc0c661caec8a3"
+        },
+        {
+          "key": "pip_link-mode",
+          "level": 4,
+          "semantic_hash": "7987c9166562e2a1be6b0c0f8eb9f0cfe14c2e9c90a23b1773233aa54914d41d"
+        },
+        {
+          "key": "pip_no-annotate",
+          "level": 4,
+          "semantic_hash": "fd4b75a6d2f43d426591d7d5fbac46e342946d968021fbf36b20057e196146a1"
+        },
+        {
+          "key": "pip_no-binary",
+          "level": 4,
+          "semantic_hash": "5fee894ba6de9c54483efa64a57a1ac673a72a6982422e5cc7ba726ea044fd79"
+        },
+        {
+          "key": "pip_no-build",
+          "level": 4,
+          "semantic_hash": "10ff49562ca760bfcaf5d62365fd7b5a8b4bc9040ad0c436ca1b8f4a7a3f08b3"
+        },
+        {
+          "key": "pip_no-build-isolation",
+          "level": 4,
+          "semantic_hash": "5f0f06e78ee3aa87e73dd2da299bbfe539c3d741aa6924988ef77b9d8702aae5"
+        },
+        {
+          "key": "pip_no-build-isolation-package",
+          "level": 4,
+          "semantic_hash": "d1b0f7ca1784080973794e23765b8ff11bb39d7c5f3abd8ec44a39cb931466ae"
+        },
+        {
+          "key": "pip_no-deps",
+          "level": 4,
+          "semantic_hash": "85be48009475170a151e3171ef685998628d4bdf20b9a1b78b1f48d991f16510"
+        },
+        {
+          "key": "pip_no-emit-package",
+          "level": 4,
+          "semantic_hash": "0075b7d49b94fbb3331b091f39eb549bb698776c9fc1603c988d9f8612d80c9d"
+        },
+        {
+          "key": "pip_no-extra",
+          "level": 4,
+          "semantic_hash": "409420e011b18c05fb55dbdced6433782d4fe94d28ca1ef7794b802207526853"
+        },
+        {
+          "key": "pip_no-header",
+          "level": 4,
+          "semantic_hash": "3fad498e297614ad5b26e40cae8f4ad80d2cc5568ec7503cef17130a245f0f28"
+        },
+        {
+          "key": "pip_no-index",
+          "level": 4,
+          "semantic_hash": "c08006377c13254dd0093f3bb97355c94d21ce93449d9af7fdbca6f77a8dbbe9"
+        },
+        {
+          "key": "pip_no-sources",
+          "level": 4,
+          "semantic_hash": "0615f5173c69dcd6078c8d0796ebc79e2f4fe200d8f9858a84262a93ab94de93"
+        },
+        {
+          "key": "pip_no-sources-package",
+          "level": 4,
+          "semantic_hash": "2c7004b9948ba89e709c091e0e972d4549a3abce3cc87be3eb741d6fdb85a0a3"
+        },
+        {
+          "key": "pip_no-strip-extras",
+          "level": 4,
+          "semantic_hash": "765db8bda58a51989c3cd43974a0852af7f6cdba20f262b70f9ef767908cba32"
+        },
+        {
+          "key": "pip_no-strip-markers",
+          "level": 4,
+          "semantic_hash": "17ba03e0f27e38ed3715eb64c4d19b6fe38546097d3852cc9bd90936dc34420b"
+        },
+        {
+          "key": "pip_only-binary",
+          "level": 4,
+          "semantic_hash": "024af954601be7dc31f6af005df43ccb16ff3518038857481fb55628d3726dec"
+        },
+        {
+          "key": "pip_output-file",
+          "level": 4,
+          "semantic_hash": "11bc6f512016c10e4505e7a1d23dea4bc2d2b2bad073d3a58aa79c61fec30c70"
+        },
+        {
+          "key": "pip_prefix",
+          "level": 4,
+          "semantic_hash": "3ffad46bd2253247ca4926391b1a065fcffff06c386114b9a9a82f548df17581"
+        },
+        {
+          "key": "pip_prerelease",
+          "level": 4,
+          "semantic_hash": "d6991ab8aece1a9c6408730822e5d29cd2324789b113bc276e4fa6742968942b"
+        },
+        {
+          "key": "pip_python",
+          "level": 4,
+          "semantic_hash": "cd80051aff8f5c2cc49821b0cf57d6f2c85716d3a13cdc6f78f0f9346bdb8b0d"
+        },
+        {
+          "key": "pip_python-platform",
+          "level": 4,
+          "semantic_hash": "15e49985b930415cad90b75d2bb9d4e2986f8899d46cc0488c02f0c9379f60b6"
+        },
+        {
+          "key": "pip_python-version",
+          "level": 4,
+          "semantic_hash": "e20c488bbf45a019338a217fda74979bb6c2bdef24b7f64aed04e2ccb8c5e4f0"
+        },
+        {
+          "key": "pip_reinstall",
+          "level": 4,
+          "semantic_hash": "bfc6ede47a290205b53fc1626517135469d74dce180fb3ea742b2b1fce8a93f3"
+        },
+        {
+          "key": "pip_reinstall-package",
+          "level": 4,
+          "semantic_hash": "343515e7ec003428ff64e9a22d922387bf7814498f41a6df9c0e210c4e9bb226"
+        },
+        {
+          "key": "pip_require-hashes",
+          "level": 4,
+          "semantic_hash": "ef3964dff8a80f49eeea183feb4d0df5b63f457fabc7ec8499b41c309ff5f865"
+        },
+        {
+          "key": "pip_resolution",
+          "level": 4,
+          "semantic_hash": "0d070be4b49045fc49ab0062dbf5e24affa7d75317874529a8476b133bf95e1f"
+        },
+        {
+          "key": "pip_strict",
+          "level": 4,
+          "semantic_hash": "de699f514b5db625c68eec32214fa66e265d1a303077830f00b1394c27bb576e"
+        },
+        {
+          "key": "pip_system",
+          "level": 4,
+          "semantic_hash": "20e1d8d2d2066ae47f20bbcfe21391d71a7d58a016236324207498ded2efe943"
+        },
+        {
+          "key": "pip_target",
+          "level": 4,
+          "semantic_hash": "1aa36540d1c8ade15fa7ffbbeb12ed52970db44345fd42c795027f4b1718c10b"
+        },
+        {
+          "key": "pip_torch-backend",
+          "level": 4,
+          "semantic_hash": "8c133ab53f6127f94cef21a5bf787c1f8f422898c5e2fea03d227f3f39ba73f4"
+        },
+        {
+          "key": "pip_universal",
+          "level": 4,
+          "semantic_hash": "0dd1001c5dbaf9beb95986ced7f9560c289310b5bd99bc7d305bf70087718dca"
+        },
+        {
+          "key": "pip_upgrade",
+          "level": 4,
+          "semantic_hash": "6fe44f8da27d1fff5688592b3c38a5d402f4a8b891ff1f97136670c667e86792"
+        },
+        {
+          "key": "pip_upgrade-package",
+          "level": 4,
+          "semantic_hash": "ee9a2b6faa2da4ecd35158559c399be5c41d122cabdbcca4675e6a9159e128c8"
+        },
+        {
+          "key": "pip_verify-hashes",
+          "level": 4,
+          "semantic_hash": "82a4e462111c94dda812aed3f8af4210ba6871526ab56f7105bafd24b20ad4d4"
+        }
+      ]
+    },
+    "reference/storage.md": {
+      "provider": "github",
+      "sha256": "333308cec9657761ddfe8ccfef77a0c2f2118ad3740e25903dc61d91a6a8067a",
+      "sections": [
+        {
+          "key": "storage",
+          "level": 1,
+          "semantic_hash": "d6cdbb62fee6e50e1f089d0bd708c2bc62e0996936d7be567c88dd70bb8db57c"
+        },
+        {
+          "key": "storage-directories",
+          "level": 2,
+          "semantic_hash": "016cace24be4881679d402da52297829977bb3ad23915c6d691f01238e7eb067"
+        },
+        {
+          "key": "temporary-directory",
+          "level": 3,
+          "semantic_hash": "0672d0505d9c79d133779456a772c058b84042ac92d080bd511b254c0d0379f0"
+        },
+        {
+          "key": "cache-directory",
+          "level": 3,
+          "semantic_hash": "bc3ae0c3e009b4e62d528d40a617d75ec37cd35b2b91cb328de9ba3ec4d65d40"
+        },
+        {
+          "key": "persistent-data-directory",
+          "level": 3,
+          "semantic_hash": "06621621721a06ae038a4b4f10baf9d391f5f233614192685ef874043896bcef"
+        },
+        {
+          "key": "configuration-directories",
+          "level": 3,
+          "semantic_hash": "f241de12f0f0c7cb3f54a36853a64d5e07834a1d1fe3975dcf4892b9c359ecef"
+        },
+        {
+          "key": "executable-directory",
+          "level": 3,
+          "semantic_hash": "a77e193c36acd2174bdc6883c6266059e511ff3fe715cdc854071773bc691514"
+        },
+        {
+          "key": "types-of-data",
+          "level": 2,
+          "semantic_hash": "5a0572ae06b0babe4a5f18b9287bb1a2a0c28169120c2ca194d604164e7fb8ed"
+        },
+        {
+          "key": "dependency-cache",
+          "level": 3,
+          "semantic_hash": "b06179284e15b9f45ebd8ba7730b18fc931a3e020959a74df5317b85289f65f9"
+        },
+        {
+          "key": "python-versions",
+          "level": 3,
+          "semantic_hash": "90bc562844a97f2df5c780f7bd89b682df4e171f143c34cb95ec552b1879b85d"
+        },
+        {
+          "key": "python-executables",
+          "level": 3,
+          "semantic_hash": "5755cd919655478d64f338ee9c0d33529f031b590907dd167996de45c6678414"
+        },
+        {
+          "key": "tools",
+          "level": 3,
+          "semantic_hash": "b8f86e395f10707a98b6a57e7e7fa5603bcd3da142781a557353a4c2806d012e"
+        },
+        {
+          "key": "tool-executables",
+          "level": 3,
+          "semantic_hash": "2a0e9776c8073a67d4a13114aad9da79ad3d60698832fbca4e595a886506572e"
+        },
+        {
+          "key": "the-uv-executable",
+          "level": 3,
+          "semantic_hash": "913aa8782da9bcf5d221e96f04f02d37a697b1c7b0c8dd7cfcf6fb14003ca585"
+        },
+        {
+          "key": "configuration-files",
+          "level": 3,
+          "semantic_hash": "1090c3f190fb86728c0d3054e5e41fd6e878e3022b016e63cdc0a2ca7ac4e81f"
+        },
+        {
+          "key": "project-virtual-environments",
+          "level": 3,
+          "semantic_hash": "aed23c9615aa004e0cdba31054a1237d74a8a3f47401a9ccc4e2fb6a595ccc13"
+        },
+        {
+          "key": "script-virtual-environments",
+          "level": 3,
+          "semantic_hash": "198263c778e20d47bd42de8b39a6d3bbaf9a8a305502a45bbbfaac39d728d533"
+        }
+      ]
+    },
+    "reference/troubleshooting/build-failures.md": {
+      "provider": "github",
+      "sha256": "082a3085e5479a3695ce6d709eea16643d80b13eeb2a3bf324abcc4d4ae6c4e1",
+      "sections": [
+        {
+          "key": "troubleshooting-build-failures",
+          "level": 1,
+          "semantic_hash": "eff6886fe473c07befed38d05f5d50a01dcf0335f88fd29e694aa1a7dd726607"
+        },
+        {
+          "key": "recognizing-a-build-failure",
+          "level": 2,
+          "semantic_hash": "e8aa84efc621d9c3b06300bce6e19db3e2d265b4734d7ac7d009a67e746c1822"
+        },
+        {
+          "key": "confirming-that-a-build-failure-is-specific-to-uv",
+          "level": 2,
+          "semantic_hash": "2ac11f3976de89a039b6247046f066cd4278601698c49ee3cc1ab36bfa71345e"
+        },
+        {
+          "key": "why-does-uv-build-a-package",
+          "level": 2,
+          "semantic_hash": "53d6887c7f47952af53aef90ea06da203a7dbd01dc1062a3f67591fab49d70be"
+        },
+        {
+          "key": "common-build-failures",
+          "level": 2,
+          "semantic_hash": "54f22dc3946777cd3d52ff58c0fee40f787fa7acd88ff310256eeda2b61f65be"
+        },
+        {
+          "key": "command-is-not-found",
+          "level": 3,
+          "semantic_hash": "d70b8abd51a619f7268abe80e7443a4783f9a3f7841560c06b81a9c1319da69e"
+        },
+        {
+          "key": "header-or-library-is-missing",
+          "level": 3,
+          "semantic_hash": "389019a86f2af9253b990f9c1f17b9636fb2214ddb5f28435d5e706dc0c7690c"
+        },
+        {
+          "key": "module-is-missing-or-cannot-be-imported",
+          "level": 3,
+          "semantic_hash": "08167e7f5dc7fb5f70015a942156a1dac82ba85f2fbc605faa05dead698b3391"
+        },
+        {
+          "key": "old-version-of-the-package-is-built",
+          "level": 3,
+          "semantic_hash": "c2460281fc1c3bcb0fb5ba2d612f7a655798ce2524bec89c02dece2a87015dbf"
+        },
+        {
+          "key": "old-version-of-a-build-dependency-is-used",
+          "level": 3,
+          "semantic_hash": "88b409bbbf9efbc14e12e8497a0d27bc5cbfe316222755c845db2e2960a8b2cb"
+        },
+        {
+          "key": "package-is-only-needed-for-an-unused-platform",
+          "level": 3,
+          "semantic_hash": "7b45311d5fc082fd38e1a48467e8dda7ed5684272283d7f945bf173799e7bc37"
+        },
+        {
+          "key": "package-does-not-support-all-python-versions",
+          "level": 3,
+          "semantic_hash": "1b1c31997c213aaacfd0d3c8b12636a3b085cc08d642526de07b84346d3bb797"
+        },
+        {
+          "key": "package-is-only-usable-on-a-specific-platform",
+          "level": 3,
+          "semantic_hash": "c0a8409aa546acc9aa57ef6cba7b368a9ca118dd7e06f23c1c471e648f9bb13e"
+        }
+      ]
+    },
+    "reference/troubleshooting/index.md": {
+      "provider": "github",
+      "sha256": "67d7f4a978f19b535aab515adc203beb32d0ac0b497a2de45c8c1948f652bea7",
+      "sections": [
+        {
+          "key": "troubleshooting",
+          "level": 1,
+          "semantic_hash": "cd06391db7d33182a9470a9125d61b1a075aa78feb58eaabf8ec3654a396101c"
+        }
+      ]
+    },
+    "reference/troubleshooting/reproducible-examples.md": {
+      "provider": "github",
+      "sha256": "b1af5d1188e8bc93119e60bdda29104262ff3c9cc6f0cdc854cb63681219862f",
+      "sections": [
+        {
+          "key": "reproducible-examples",
+          "level": 1,
+          "semantic_hash": "4a80a237a978c1c7198519791f6760211db43430dfb750dd08b2111e6f82975f"
+        },
+        {
+          "key": "why-reproducible-examples-are-important",
+          "level": 2,
+          "semantic_hash": "aabeaa78ffcae2b0b0aa17de60140e8ce9c563d8a3800f63738f3c90f1555107"
+        },
+        {
+          "key": "how-to-write-a-reproducible-example",
+          "level": 2,
+          "semantic_hash": "ea797f85e3fee3bde49cd1e58339a4a47c80093ea84025d6cdfdf8162858c9ed"
+        },
+        {
+          "key": "strategies-for-reproducible-examples",
+          "level": 2,
+          "semantic_hash": "6db6fb0b35ccec12b9f61f756594374d12cdae006d5f59a5cdfa6a0526dd39b1"
+        },
+        {
+          "key": "docker-image",
+          "level": 3,
+          "semantic_hash": "d5d6a30606c4e9d19816cc0897499e9a6447539527ab798d872c1fefa87f1c1f"
+        },
+        {
+          "key": "script",
+          "level": 3,
+          "semantic_hash": "c95c7aa8a801cd9ec55cda0f611eaa29168691fddbc588ec5a38ee46849db002"
+        },
+        {
+          "key": "git-repository",
+          "level": 3,
+          "semantic_hash": "8aa34f01142e589f7ca302e409a0d171c2588d4dc4362d7e7ed2dbbb465fe775"
+        }
+      ]
+    }
+  },
+  "excluded": {
+    "reference/contributing.md": "excluded by sync-map.yml"
+  },
+  "source_only": [
+    "reference/internals/index.md",
+    "reference/policies/index.md",
+    "reference/troubleshooting/index.md"
+  ],
+  "warnings": [
+    "生成文件目录不存在: .upstream/generated",
+    "concepts/preview.md 包含 snippet '--8<-- \"docs/reference/.preview-features.md\"'，但缺少 reference/.preview-features.md，保留原样"
+  ]
+}

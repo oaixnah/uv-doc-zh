@@ -7,13 +7,13 @@ description: uv workspace 命令参考文档，涵盖工作空间元数据查看
 
 查看 uv 工作空间
 
-<h3 class="cli-reference">Usage</h3>
+<h3 class="cli-reference">用法</h3>
 
 ```
 uv workspace [OPTIONS] <COMMAND>
 ```
 
-<h3 class="cli-reference">Commands</h3>
+<h3 class="cli-reference">命令</h3>
 
 <dl class="cli-reference"><dt><a href="#uv-workspace-metadata"><code>uv workspace metadata</code></a></dt><dd><p>查看当前工作空间的元数据</p></dd>
 <dt><a href="#uv-workspace-dir"><code>uv workspace dir</code></a></dt><dd><p>显示工作空间成员的路径</p></dd>
@@ -26,13 +26,13 @@ uv workspace [OPTIONS] <COMMAND>
 
 此命令的输出尚未稳定。
 
-<h3 class="cli-reference">Usage</h3>
+<h3 class="cli-reference">用法</h3>
 
 ```
 uv workspace metadata [OPTIONS]
 ```
 
-<h3 class="cli-reference">Options</h3>
+<h3 class="cli-reference">选项</h3>
 
 <dl class="cli-reference"><dt id="uv-workspace-metadata--allow-insecure-host"><a href="#uv-workspace-metadata--allow-insecure-host"><code>--allow-insecure-host</code></a>, <code>--trusted-host</code> <i>allow-insecure-host</i></dt><dd><p>允许与主机建立不安全连接。</p>
 <p>可以多次提供。</p>
@@ -192,13 +192,13 @@ uv workspace metadata [OPTIONS]
 
 如果在工作空间之外使用，即找不到 `pyproject.toml`，uv 将退出并报错。
 
-<h3 class="cli-reference">Usage</h3>
+<h3 class="cli-reference">用法</h3>
 
 ```
 uv workspace dir [OPTIONS]
 ```
 
-<h3 class="cli-reference">Options</h3>
+<h3 class="cli-reference">选项</h3>
 
 <dl class="cli-reference"><dt id="uv-workspace-dir--allow-insecure-host"><a href="#uv-workspace-dir--allow-insecure-host"><code>--allow-insecure-host</code></a>, <code>--trusted-host</code> <i>allow-insecure-host</i></dt><dd><p>允许与主机建立不安全连接。</p>
 <p>可以多次提供。</p>
@@ -253,13 +253,13 @@ uv workspace dir [OPTIONS]
 
 显示以换行符分隔的工作空间成员名称。
 
-<h3 class="cli-reference">Usage</h3>
+<h3 class="cli-reference">用法</h3>
 
 ```
 uv workspace list [OPTIONS]
 ```
 
-<h3 class="cli-reference">Options</h3>
+<h3 class="cli-reference">选项</h3>
 
 <dl class="cli-reference"><dt id="uv-workspace-list--allow-insecure-host"><a href="#uv-workspace-list--allow-insecure-host"><code>--allow-insecure-host</code></a>, <code>--trusted-host</code> <i>allow-insecure-host</i></dt><dd><p>允许与主机建立不安全连接。</p>
 <p>可以多次提供。</p>

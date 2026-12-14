@@ -1,0 +1,42 @@
+# 质量门禁白名单：每条必须有理由和过期时间，条目总数不超过 50。
+entries:
+  - rule: code-content
+    path: docs/getting-started/installation.md
+    match: "cargo install --locked uv"
+    reason: "译文提供了从 GitHub 源码安装的替代命令，属于有意的本地化差异"
+    expires: "2027-06-30"
+  - rule: cli-entry-count
+    path: docs/reference/cli/export.md
+    match: "CLI 条目数量不一致"
+    reason: "译文页基于较新的 CLI 参考生成，与 source 0.11.23 存在版本差；同步到最新版本后校准"
+    expires: "2027-06-30"
+  - rule: cli-entry-count
+    path: docs/reference/cli/check.md
+    match: "CLI 条目数量不一致"
+    reason: "译文页基于较新的 CLI 参考生成，待同步后校准"
+    expires: "2027-06-30"
+  - rule: cli-entry-count
+    path: docs/reference/cli/audit.md
+    match: "CLI 条目数量不一致"
+    reason: "译文页基于较新的 CLI 参考生成，待同步后校准"
+    expires: "2027-06-30"
+  - rule: cli-entry-count
+    path: docs/reference/cli/tool.md
+    match: "CLI 条目数量不一致"
+    reason: "uv tool 子命令页与 source 0.11.23 存在版本差，待同步后校准"
+    expires: "2027-06-30"
+  - rule: cli-entry-count
+    path: docs/reference/cli/python.md
+    match: "CLI 条目数量不一致"
+    reason: "uv python 子命令页与 source 0.11.23 存在版本差，待同步后校准"
+    expires: "2027-06-30"
+  - rule: cli-entry-count
+    path: docs/reference/cli/venv.md
+    match: "CLI 条目数量不一致"
+    reason: "译文页与 source 0.11.23 存在版本差，待同步后校准"
+    expires: "2027-06-30"
+  - rule: cli-entry-count
+    path: docs/reference/cli/build.md
+    match: "CLI 条目数量不一致"
+    reason: "译文页与 source 0.11.23 存在版本差，待同步后校准"
+    expires: "2027-06-30"

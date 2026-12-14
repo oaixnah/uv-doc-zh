@@ -251,7 +251,7 @@ pip install --upgrade uv
 
     !!! tip
 
-        在删除二进制文件之前，您可能需要删除 uv 存储的任何数据。
+        在删除二进制文件之前，您可能需要删除 uv 存储的任何数据。有关 uv 存储数据位置的详细信息，请参阅[存储参考](../reference/storage.md)。
 
 2. 删除 uv 和 uvx 二进制文件：
 

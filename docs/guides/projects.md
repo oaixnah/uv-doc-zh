@@ -260,6 +260,6 @@ hello-world-0.1.0.tar.gz
 ## 后续步骤 {#next-steps}
 
 要了解更多关于使用 uv 处理项目的信息，请参阅[项目概念](../concepts/projects/index.md)页面和
-[命令参考](../reference/cli/init.md)。
+[命令参考](../reference/cli/index.md#uv)。
 
 或者，继续阅读以了解如何[将 uv 锁文件导出为不同格式](../concepts/projects/export.md)。

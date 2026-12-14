@@ -1,0 +1,93 @@
+version: 1
+
+providers:
+  github:
+    repo: astral-sh/uv
+    include:
+      - "docs/**/*.md"
+  generated:
+    artifact_dir: .upstream/generated
+    files:
+      cli: reference/cli.md
+      settings: reference/settings.md
+      environment: reference/environment.md
+      preview: reference/.preview-features.md
+    generators:
+      - generate-options-reference
+      - generate-cli-reference
+      - generate-env-vars-reference
+      - generate-preview-features-reference
+
+# 上游存在但译文站有意不落地的页面（保留在 source/，不参与翻译）
+source_only:
+  - reference/internals/index.md
+  - reference/policies/index.md
+  - reference/troubleshooting/index.md
+
+# 上游存在但直接排除（snippet include，不在站点 nav）
+exclude:
+  - reference/contributing.md
+
+# 人工重写页面：同步 source，但不自动翻译 docs
+manual:
+  - reference/benchmarks.md
+
+splits:
+  cli:
+    source: reference/cli.md
+    target_dir: reference/cli
+    index_key: uv
+  settings:
+    source: reference/settings.md
+    groups:
+      "Project metadata": reference/settings/project-metadata.md
+      "Configuration": reference/settings/configuration.md
+  environment:
+    source: reference/environment.md
+    target: reference/environment.md
+
+snippets:
+  - source: concepts/preview.md
+    include: '--8<-- "docs/reference/.preview-features.md"'
+    replace_with: reference/.preview-features.md
+
+front_matter:
+  default:
+    - subtitle
+    - description
+  patterns:
+    "index.md":
+      - description
+    "feedback.md":
+      - title
+      - description
+    "reference/cli/index.md":
+      - subtitle
+      - description
+    "reference/cli/*.md":
+      - title
+      - description
+    "guides/integration/index.md":
+      - subtitle
+      - description
+    "guides/integration/*.md":
+      - title
+      - description
+    "concepts/projects/index.md":
+      - subtitle
+      - description
+    "concepts/projects/*.md":
+      - subtitle
+      - description
+    "blog/**":
+      - date
+      - slug
+      - authors
+      - description
+
+link_rewrites:
+  cli: true
+  settings: true
+  contributing:
+    from: reference/contributing.md
+    to: https://github.com/astral-sh/uv/blob/main/CONTRIBUTING.md

@@ -7,13 +7,13 @@ description: 使用与 pip 兼容的接口管理 Python 包
 
 使用与 pip 兼容的接口管理 Python 包
 
-<h3 class="cli-reference">Usage</h3>
+<h3 class="cli-reference">用法</h3>
 
 ```
 uv pip [OPTIONS] <COMMAND>
 ```
 
-<h3 class="cli-reference">Commands</h3>
+<h3 class="cli-reference">命令</h3>
 
 <dl class="cli-reference"><dt><a href="#uv-pip-compile"><code>uv pip compile</code></a></dt><dd><p>将 <code>requirements.in</code> 文件编译为 <code>requirements.txt</code> 或 <code>pylock.toml</code> 文件</p></dd>
 <dt><a href="#uv-pip-sync"><code>uv pip sync</code></a></dt><dd><p>使用 <code>requirements.txt</code> 或 <code>pylock.toml</code> 文件同步环境</p></dd>
@@ -30,13 +30,13 @@ uv pip [OPTIONS] <COMMAND>
 
 将 `requirements.in` 文件编译为 `requirements.txt` 或 `pylock.toml` 文件
 
-<h3 class="cli-reference">Usage</h3>
+<h3 class="cli-reference">用法</h3>
 
 ```
 uv pip compile [OPTIONS] <SRC_FILE|--group <GROUP>>
 ```
 
-<h3 class="cli-reference">Arguments</h3>
+<h3 class="cli-reference">参数</h3>
 
 <dl class="cli-reference"><dt id="uv-pip-compile--src_file"><a href="#uv-pip-compile--src_file"><code>SRC_FILE</code></a></dt><dd><p>包含指定文件中列出的包。</p>
 <p>支持以下格式：<code>requirements.txt</code>、带有内联元数据的 <code>.py</code> 文件、<code>pylock.toml</code>、<code>pyproject.toml</code>、<code>setup.py</code> 和 <code>setup.cfg</code>。</p>
@@ -45,7 +45,7 @@ uv pip compile [OPTIONS] <SRC_FILE|--group <GROUP>>
 <p>requirements 文件及其中的依赖要求顺序用于确定解析过程中的优先级。</p>
 </dd></dl>
 
-<h3 class="cli-reference">Options</h3>
+<h3 class="cli-reference">选项</h3>
 
 <dl class="cli-reference"><dt id="uv-pip-compile--all-extras"><a href="#uv-pip-compile--all-extras"><code>--all-extras</code></a></dt><dd><p>包含所有可选依赖。</p>
 <p>仅适用于 <code>pyproject.toml</code>、<code>setup.py</code> 和 <code>setup.cfg</code> 源。</p>
@@ -364,13 +364,13 @@ uv pip compile [OPTIONS] <SRC_FILE|--group <GROUP>>
 
 输入文件假定为 `pip compile` 或 `uv export` 操作的输出，其中包含所有传递依赖。如果文件中不存在传递依赖，则不会安装它们。使用 `--strict` 可在任何传递依赖缺失时发出警告。
 
-<h3 class="cli-reference">Usage</h3>
+<h3 class="cli-reference">用法</h3>
 
 ```
 uv pip sync [OPTIONS] <SRC_FILE>...
 ```
 
-<h3 class="cli-reference">Arguments</h3>
+<h3 class="cli-reference">参数</h3>
 
 <dl class="cli-reference"><dt id="uv-pip-sync--src_file"><a href="#uv-pip-sync--src_file"><code>SRC_FILE</code></a></dt><dd><p>Include the packages listed in the given files.</p>
 <p>支持以下格式：<code>requirements.txt</code>、包含内联元数据的 <code>.py</code> 文件、<code>pylock.toml</code>、<code>pyproject.toml</code>、<code>setup.py</code> 和 <code>setup.cfg</code>。</p>
@@ -378,7 +378,7 @@ uv pip sync [OPTIONS] <SRC_FILE>...
 <p>If <code>-</code> is provided, then requirements will be read from stdin.</p>
 </dd></dl>
 
-<h3 class="cli-reference">Options</h3>
+<h3 class="cli-reference">选项</h3>
 
 <dl class="cli-reference"><dt id="uv-pip-sync--all-extras"><a href="#uv-pip-sync--all-extras"><code>--all-extras</code></a></dt><dd><p>包含所有可选依赖。</p>
 <p>仅适用于 <code>pylock.toml</code>、<code>pyproject.toml</code>、<code>setup.py</code> 和 <code>setup.cfg</code> 源。</p>
@@ -649,19 +649,19 @@ be used with caution, as it can modify the system Python installation.</p>
 
 将包安装到环境中
 
-<h3 class="cli-reference">Usage</h3>
+<h3 class="cli-reference">用法</h3>
 
 ```
 uv pip install [OPTIONS] <PACKAGE|--requirements <REQUIREMENTS>|--editable <EDITABLE>|--group <GROUP>>
 ```
 
-<h3 class="cli-reference">Arguments</h3>
+<h3 class="cli-reference">参数</h3>
 
 <dl class="cli-reference"><dt id="uv-pip-install--package"><a href="#uv-pip-install--package"><code>PACKAGE</code></a></dt><dd><p>Install all listed packages.</p>
 <p>包的顺序用于确定解析过程中的优先级。</p>
 </dd></dl>
 
-<h3 class="cli-reference">Options</h3>
+<h3 class="cli-reference">选项</h3>
 
 <dl class="cli-reference"><dt id="uv-pip-install--all-extras"><a href="#uv-pip-install--all-extras"><code>--all-extras</code></a></dt><dd><p>包含所有可选依赖。</p>
 <p>仅适用于 <code>pylock.toml</code>、<code>pyproject.toml</code>、<code>setup.py</code> 和 <code>setup.cfg</code> 源。</p>
@@ -976,18 +976,18 @@ should be used with caution, as it can modify the system Python installation.</p
 
 从环境中卸载包
 
-<h3 class="cli-reference">Usage</h3>
+<h3 class="cli-reference">用法</h3>
 
 ```
 uv pip uninstall [OPTIONS] <PACKAGE|--requirements <REQUIREMENTS>>
 ```
 
-<h3 class="cli-reference">Arguments</h3>
+<h3 class="cli-reference">参数</h3>
 
 <dl class="cli-reference"><dt id="uv-pip-uninstall--package"><a href="#uv-pip-uninstall--package"><code>PACKAGE</code></a></dt><dd><p>Uninstall all listed packages</p>
 </dd></dl>
 
-<h3 class="cli-reference">Options</h3>
+<h3 class="cli-reference">选项</h3>
 
 <dl class="cli-reference"><dt id="uv-pip-uninstall--allow-insecure-host"><a href="#uv-pip-uninstall--allow-insecure-host"><code>--allow-insecure-host</code></a>, <code>--trusted-host</code> <i>allow-insecure-host</i></dt><dd><p>允许与主机的非安全连接。</p>
 <p>可以多次提供。</p>
@@ -1061,13 +1061,13 @@ should be used with caution, as it can modify the system Python installation.</p
 
 以 requirements 格式列出环境中已安装的包
 
-<h3 class="cli-reference">Usage</h3>
+<h3 class="cli-reference">用法</h3>
 
 ```
 uv pip freeze [OPTIONS]
 ```
 
-<h3 class="cli-reference">Options</h3>
+<h3 class="cli-reference">选项</h3>
 
 <dl class="cli-reference"><dt id="uv-pip-freeze--allow-insecure-host"><a href="#uv-pip-freeze--allow-insecure-host"><code>--allow-insecure-host</code></a>, <code>--trusted-host</code> <i>allow-insecure-host</i></dt><dd><p>允许与主机的非安全连接。</p>
 <p>可以多次提供。</p>
@@ -1132,13 +1132,13 @@ Python environment if no virtual environment is found.</p>
 
 以表格格式列出环境中已安装的包
 
-<h3 class="cli-reference">Usage</h3>
+<h3 class="cli-reference">用法</h3>
 
 ```
 uv pip list [OPTIONS]
 ```
 
-<h3 class="cli-reference">Options</h3>
+<h3 class="cli-reference">选项</h3>
 
 <dl class="cli-reference"><dt id="uv-pip-list--allow-insecure-host"><a href="#uv-pip-list--allow-insecure-host"><code>--allow-insecure-host</code></a>, <code>--trusted-host</code> <i>allow-insecure-host</i></dt><dd><p>允许与主机的非安全连接。</p>
 <p>可以多次提供。</p>
@@ -1246,18 +1246,18 @@ Python environment if no virtual environment is found.</p>
 
 显示一个或多个已安装包的信息
 
-<h3 class="cli-reference">Usage</h3>
+<h3 class="cli-reference">用法</h3>
 
 ```
 uv pip show [OPTIONS] [PACKAGE]...
 ```
 
-<h3 class="cli-reference">Arguments</h3>
+<h3 class="cli-reference">参数</h3>
 
 <dl class="cli-reference"><dt id="uv-pip-show--package"><a href="#uv-pip-show--package"><code>PACKAGE</code></a></dt><dd><p>The package(s) to display</p>
 </dd></dl>
 
-<h3 class="cli-reference">Options</h3>
+<h3 class="cli-reference">选项</h3>
 
 <dl class="cli-reference"><dt id="uv-pip-show--allow-insecure-host"><a href="#uv-pip-show--allow-insecure-host"><code>--allow-insecure-host</code></a>, <code>--trusted-host</code> <i>allow-insecure-host</i></dt><dd><p>允许与主机的非安全连接。</p>
 <p>可以多次提供。</p>
@@ -1320,13 +1320,13 @@ system Python environment if no virtual environment is found.</p>
 
 显示环境的依赖树
 
-<h3 class="cli-reference">Usage</h3>
+<h3 class="cli-reference">用法</h3>
 
 ```
 uv pip tree [OPTIONS]
 ```
 
-<h3 class="cli-reference">Options</h3>
+<h3 class="cli-reference">选项</h3>
 
 <dl class="cli-reference"><dt id="uv-pip-tree--allow-insecure-host"><a href="#uv-pip-tree--allow-insecure-host"><code>--allow-insecure-host</code></a>, <code>--trusted-host</code> <i>allow-insecure-host</i></dt><dd><p>允许与主机的非安全连接。</p>
 <p>可以多次提供。</p>
@@ -1429,13 +1429,13 @@ Python environment if no virtual environment is found.</p>
 
 验证已安装的包是否具有兼容的依赖
 
-<h3 class="cli-reference">Usage</h3>
+<h3 class="cli-reference">用法</h3>
 
 ```
 uv pip check [OPTIONS]
 ```
 
-<h3 class="cli-reference">Options</h3>
+<h3 class="cli-reference">选项</h3>
 
 <dl class="cli-reference"><dt id="uv-pip-check--allow-insecure-host"><a href="#uv-pip-check--allow-insecure-host"><code>--allow-insecure-host</code></a>, <code>--trusted-host</code> <i>allow-insecure-host</i></dt><dd><p>允许与主机的非安全连接。</p>
 <p>可以多次提供。</p>

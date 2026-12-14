@@ -9,7 +9,7 @@ description: uv CLI 参考文档，涵盖 uv 命令行接口的完整命令列�
 
 一个极速的 Python 包管理器。
 
-<h3 class="cli-reference">使用方法</h3>
+<h3 class="cli-reference">用法</h3>
 
 ```
 uv [OPTIONS] <COMMAND>

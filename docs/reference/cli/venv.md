@@ -15,20 +15,20 @@ description: uv venv 命令的完整中文参考文档，涵盖虚拟环境创�
 
 使用 uv 时，无需手动激活虚拟环境。uv 会在工作目录或其任意父目录中查找虚拟环境（名为 `.venv`）。
 
-<h3 class="cli-reference">用法（Usage）</h3>
+<h3 class="cli-reference">用法</h3>
 
 ```
 uv venv [OPTIONS] [PATH]
 ```
 
-<h3 class="cli-reference">参数（Arguments）</h3>
+<h3 class="cli-reference">参数</h3>
 
 <dl class="cli-reference"><dt id="uv-venv--path"><a href="#uv-venv--path"><code>PATH</code></a></dt><dd><p>要创建的虚拟环境的路径。</p>
 <p>默认为工作目录中的 <code>.venv</code>。</p>
 <p>相对路径将相对于工作目录进行解析。</p>
 </dd></dl>
 
-<h3 class="cli-reference">选项（Options）</h3>
+<h3 class="cli-reference">选项</h3>
 
 <dl class="cli-reference"><dt id="uv-venv--allow-existing"><a href="#uv-venv--allow-existing"><code>--allow-existing</code></a></dt><dd><p>保留目标路径中已存在的任何文件或目录。</p>
 <p>默认情况下，如果给定路径非空，<code>uv venv</code> 将报错退出。<code>--allow-existing</code> 选项则会直接写入给定路径，无论其内容如何，且不会事先清空。</p>

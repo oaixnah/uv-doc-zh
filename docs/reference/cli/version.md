@@ -7,19 +7,19 @@ description: uv version 是 astral-sh/uv 包管理器中用于读取和更新项
 
 读取或更新项目的版本。
 
-<h3 class="cli-reference">Usage</h3>
+<h3 class="cli-reference">用法</h3>
 
 ```
 uv version [OPTIONS] [VALUE]
 ```
 
-<h3 class="cli-reference">Arguments</h3>
+<h3 class="cli-reference">参数</h3>
 
 <dl class="cli-reference"><dt id="uv-version--value"><a href="#uv-version--value"><code>VALUE</code></a></dt><dd><p>将项目版本设置为此值</p>
 <p>要通过语义化版本组件来更新项目，请改用 <code>--bump</code>。</p>
 </dd></dl>
 
-<h3 class="cli-reference">Options</h3>
+<h3 class="cli-reference">选项</h3>
 
 <dl class="cli-reference"><dt id="uv-version--active"><a href="#uv-version--active"><code>--active</code></a></dt><dd><p>优先使用激活的虚拟环境，而非项目的虚拟环境。</p>
 <p>如果项目的虚拟环境已激活或没有虚拟环境处于激活状态，则此选项无效。</p>

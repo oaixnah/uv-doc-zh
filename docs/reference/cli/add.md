@@ -17,18 +17,18 @@ description: uv add 命令用于向项目添加依赖项，是 uv 包管理器�
 
 uv 将在当前目录或任何父目录中搜索项目。如果找不到项目，uv 将退出并报错。
 
-<h3 class="cli-reference">Usage</h3>
+<h3 class="cli-reference">用法</h3>
 
 ```
 uv add [OPTIONS] <PACKAGES|--requirements <REQUIREMENTS>>
 ```
 
-<h3 class="cli-reference">Arguments</h3>
+<h3 class="cli-reference">参数</h3>
 
 <dl class="cli-reference"><dt id="uv-add--packages"><a href="#uv-add--packages"><code>PACKAGES</code></a></dt><dd><p>要添加的包，格式为 PEP 508 依赖项声明（例如 <code>ruff==0.5.0</code>）</p>
 </dd></dl>
 
-<h3 class="cli-reference">Options</h3>
+<h3 class="cli-reference">选项</h3>
 
 <dl class="cli-reference"><dt id="uv-add--active"><a href="#uv-add--active"><code>--active</code></a></dt><dd><p>优先使用激活的虚拟环境，而非项目的虚拟环境。</p>
 <p>如果项目的虚拟环境已激活或没有虚拟环境处于激活状态，则此选项无效。</p>

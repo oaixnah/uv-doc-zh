@@ -1,0 +1,143 @@
+name: Sync upstream docs
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "上游 tag/commit（留空表示最新 release）"
+        required: false
+        default: ""
+      translate:
+        description: "在 CI 中执行翻译（需要 ANTHROPIC_API_KEY）"
+        type: boolean
+        default: false
+      dry_run:
+        description: "只生成报告，不创建 PR"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "0 2 * * 1"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    outputs:
+      ref: ${{ steps.resolve.outputs.ref }}
+    steps:
+      - id: resolve
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -n "${{ inputs.ref }}" ]; then
+            ref="${{ inputs.ref }}"
+          else
+            ref="$(gh api repos/astral-sh/uv/releases/latest --jq .tag_name)"
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+          echo "使用上游版本: $ref"
+
+  generate-reference:
+    needs: resolve
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: astral-sh/uv
+          ref: ${{ needs.resolve.outputs.ref }}
+          path: uv
+          fetch-depth: 1
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: uv
+      - name: Generate reference docs
+        working-directory: uv
+        run: |
+          cargo --locked dev generate-options-reference
+          cargo --locked dev generate-cli-reference
+          cargo --locked dev generate-env-vars-reference
+          cargo --locked dev generate-preview-features-reference
+      - name: Stage generated files
+        run: |
+          mkdir -p artifact/reference
+          cp uv/docs/reference/cli.md artifact/reference/cli.md
+          cp uv/docs/reference/settings.md artifact/reference/settings.md
+          cp uv/docs/reference/environment.md artifact/reference/environment.md
+          cp uv/docs/reference/.preview-features.md artifact/reference/.preview-features.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: generated-reference
+          path: artifact
+          if-no-files-found: error
+
+  sync:
+    needs: [resolve, generate-reference]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: astral-sh/setup-uv@v6
+      - name: Install dependencies
+        run: uv sync --frozen
+      - uses: actions/download-artifact@v4
+        with:
+          name: generated-reference
+          path: .upstream/generated
+      - name: Sync source
+        run: uv run scripts/sync_upstream.py --ref "${{ needs.resolve.outputs.ref }}" --generated-dir .upstream/generated
+      - name: Translate (optional)
+        if: ${{ inputs.translate }}
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TRANSLATE_MODEL: sonnet
+        run: uv run scripts/translate.py --execute
+      - name: Check changed translations
+        run: |
+          git fetch origin han
+          uv run scripts/check_translation.py --changed-from origin/han --json translation-check.json
+      - name: Build docs
+        env:
+          UV_ANALYTICS_PROVIDER: ""
+          UV_GOOGLE_ANALYTICS_KEY: ""
+          UV_CLARITY_PROJECT_ID: ""
+        run: uv run mkdocs build --strict
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sync-report
+          path: |
+            .upstream/sync-report.json
+            translation-check.json
+      - name: Skip PR (dry run)
+        if: ${{ inputs.dry_run }}
+        run: echo "dry-run：不创建 PR"
+      - name: Create draft PR
+        if: ${{ !inputs.dry_run }}
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: auto/upstream-${{ github.run_id }}
+          base: han
+          title: "docs(sync): 同步上游文档 ${{ needs.resolve.outputs.ref }}"
+          draft: true
+          delete-branch: true
+          add-paths: |
+            source
+            docs
+            mkdocs.yml
+            .upstream/state.json
+            .translate/state.json
+            .translate/memory.json
+          body: |
+            自动同步上游 `astral-sh/uv@${{ needs.resolve.outputs.ref }}`。
+
+            - 生成文件（cli/settings/environment/preview）由 `cargo --locked dev generate-*-reference` 产出。
+            - 本地/CI 翻译结果与质量门禁报告见 workflow artifact。
+            - 请人工审阅后再合并；合并后手动打 tag 触发部署。
+
+            > 本 PR 由 `.github/workflows/sync-upstream.yml` 创建。

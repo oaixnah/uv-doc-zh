@@ -19,13 +19,13 @@ uv 将在当前目录或任何父目录中搜索项目。如果找不到项目�
 
 请注意，从锁文件安装时，uv 不会对已撤回（yanked）的包版本发出警告。
 
-<h3 class="cli-reference">Usage</h3>
+<h3 class="cli-reference">用法</h3>
 
 ```
 uv sync [OPTIONS]
 ```
 
-<h3 class="cli-reference">Options</h3>
+<h3 class="cli-reference">选项</h3>
 
 <dl class="cli-reference"><dt id="uv-sync--active"><a href="#uv-sync--active"><code>--active</code></a></dt><dd><p>将依赖项同步到激活的虚拟环境。</p>
 <p>如果设置了 <code>VIRTUAL_ENV</code> 环境变量，uv 将优先使用激活的虚拟环境，而不是创建或更新项目或脚本的虚拟环境。</p>
