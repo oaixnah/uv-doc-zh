@@ -222,12 +222,12 @@ $ uv tool install --with-executables-from ansible-core,ansible-lint ansible
 $ uv tool upgrade ruff
 ```
 
-工具升级会遵循安装工具时指定的版本约束。例如，先执行 `uv tool install ruff >=0.3,<0.4`，再执行 `uv tool upgrade ruff`，会将 Ruff 升级到 `>=0.3,<0.4` 范围内的最新版本。
+工具升级会遵循安装工具时指定的版本约束。例如，先执行 `uv tool install "ruff>=0.3,<0.4"`，再执行 `uv tool upgrade ruff`，会将 Ruff 升级到 `>=0.3,<0.4` 范围内的最新版本。
 
 要替换版本约束，可以使用 `uv tool install` 重新安装工具：
 
 ```console
-$ uv tool install ruff>=0.4
+$ uv tool install "ruff>=0.4"
 ```
 
 要升级所有工具：
@@ -266,7 +266,7 @@ $ uv tool upgrade --python 3.10 ruff
 
 目前仅支持 `.ps1`、`.cmd` 和 `.bat` 扩展名的旧版脚本。
 
-例如，下面是一个运行命令提示符脚本的示例。
+例如，运行命令提示符脚本：
 
 ```console
 $ uv tool run --from nuitka==2.6.7 nuitka.cmd --version

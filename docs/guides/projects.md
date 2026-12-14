@@ -31,15 +31,17 @@ uv 将创建以下文件和目录：
 ├── .git/
 ├── .gitignore
 ├── .python-version
+├── pyproject.toml
 ├── README.md
-├── main.py
-└── pyproject.toml
+└── src
+    └── hello_world
+        └── __init__.py
 ```
 
-`main.py` 文件包含一个简单的"Hello world"程序。使用 `uv run` 来试试看：
+`pyproject.toml` 定义了一个 `hello-world` 入口点，指向 `__init__.py` 中一个简单的"Hello world"程序。使用 `uv run` 来试试看：
 
 ```console
-$ uv run main.py
+$ uv run hello-world
 Hello from hello-world!
 ```
 
@@ -61,7 +63,9 @@ Hello from hello-world!
 ├── .gitignore
 ├── .python-version
 ├── README.md
-├── main.py
+├── src
+│   └── hello_world
+│       └── __init__.py
 ├── pyproject.toml
 └── uv.lock
 ```
@@ -76,7 +80,18 @@ name = "hello-world"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
+authors = [
+  { name = "ferris", email = "ferris@example.org" }
+]
+requires-python = ">=3.14"
 dependencies = []
+
+[project.scripts]
+hello-world = "hello_world:main"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14"]
+build-backend = "uv_build"
 ```
 
 你将使用此文件来指定依赖项，以及项目的详细信息，例如描述或许可证。你可以手动编辑此文件，
@@ -251,8 +266,8 @@ $ uv run example.py
 ```console
 $ uv build
 $ ls dist/
-hello-world-0.1.0-py3-none-any.whl
-hello-world-0.1.0.tar.gz
+hello_world-0.1.0-py3-none-any.whl
+hello_world-0.1.0.tar.gz
 ```
 
 有关更多详细信息，请参阅[构建项目](../concepts/projects/build.md)的文档。

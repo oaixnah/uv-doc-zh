@@ -6,12 +6,11 @@ description: 一份在 GitLab CI/CD 中使用 uv 的指南，内容包括安装�
 # 在 GitLab CI/CD 中使用 uv
 
 ## 使用 uv 镜像
-
-Astral 提供了预装 uv 的 [Docker 镜像](docker.md#available-images)。请选择适合你工作流的变体版本。
+Astral 提供了预装 uv 的 [Docker 镜像](docker.md#available-images)。请使用带有 shell 的变体，例如下面基于 Debian 的镜像，以便 GitLab Runner 能够执行作业的 `script`。
 
 ```yaml title=".gitlab-ci.yml"
 variables:
-  UV_VERSION: "0.11.23"
+  UV_VERSION: "0.13.15"
   PYTHON_VERSION: "3.12"
   BASE_LAYER: trixie-slim
   # GitLab CI 会为构建目录创建一个独立的挂载点，
@@ -23,17 +22,6 @@ uv:
   script:
     # 你的 `uv` 命令
 ```
-
-!!! note
-
-    如果你使用的是 distroless 镜像，则必须指定入口点（entrypoint）：
-    ```yaml
-    uv:
-      image:
-        name: ghcr.io/astral-sh/uv:$UV_VERSION
-        entrypoint: [""]
-      # ...
-    ```
 
 ## 缓存
 

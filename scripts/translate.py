@@ -592,6 +592,14 @@ def translate_page(
             source_ref,
         )
     content = rebuild_page(plan, task, updates)
+    # 以最终页面为准刷新状态哈希，避免 rebuild 的章节间空行造成假漂移。
+    final_doc = parse_document(content)
+    for index, pair in enumerate(align_plan(plan, final_doc)):
+        if index >= len(state_sections) or pair.target is None:
+            continue
+        state_sections[index]["target_level"] = pair.target.level
+        state_sections[index]["target_key"] = pair.target.key
+        state_sections[index]["target_raw_hash"] = pair.target.raw_hash
     page_state["source_ref"] = source_ref
     return content, changed_chars
 
@@ -613,7 +621,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--memory", default=".translate/memory.json")
     parser.add_argument("--glossary", default="glossary.yml")
     parser.add_argument("--upstream-state", default=".upstream/state.json")
-    parser.add_argument("--base-ref", default="HEAD", help="用于读取旧 source 的 git ref")
+    parser.add_argument(
+        "--base-ref",
+        default=None,
+        help="用于读取旧 source 的 git ref；默认取 .upstream/state.json 的 local_base_commit，否则 HEAD",
+    )
     parser.add_argument("--files", nargs="*", default=None, help="只处理这些 source 相对路径")
     parser.add_argument("--seed", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
@@ -636,6 +648,7 @@ def main(argv: list[str] | None = None) -> int:
     glossary = yaml.safe_load(Path(args.glossary).read_text(encoding="utf-8")) or {}
     upstream_state = load_json(Path(args.upstream_state), {})
     source_ref = upstream_state.get("ref")
+    base_ref = args.base_ref or upstream_state.get("local_base_commit") or "HEAD"
 
     if args.seed:
         pages = seed_state(config, source_dir, docs_dir, state_path, source_ref)
@@ -649,9 +662,10 @@ def main(argv: list[str] | None = None) -> int:
     link_context = build_link_context(cli_doc, settings_doc, config)
 
     tasks = build_page_tasks(
-        config, source_dir, docs_dir, state, args.base_ref, args.files
+        config, source_dir, docs_dir, state, base_ref, args.files
     )
     stats = summarize(tasks)
+    print(f"旧 source 基准: {base_ref}")
     print(
         f"待处理页面 {stats.pages}，章节 {stats.sections}，块 {stats.blocks}，"
         f"约 {stats.chars} 字符"

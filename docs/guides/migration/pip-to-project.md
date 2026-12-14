@@ -49,7 +49,7 @@ $ pip ...
 
 在与他人共享项目时，提前声明所有需要的包是很有用的。`pip` 支持从文件中安装依赖项，例如：
 
-```python title="requirements.txt"
+```requirements title="requirements.txt"
 fastapi
 ```
 
@@ -61,7 +61,7 @@ $ pip install -r requirements.txt
 
 使用 `pip-tools` 时，requirements 文件既指定项目的依赖项，又将依赖项锁定到特定版本——文件扩展名用于区分两者的用途。例如，如果您需要 `fastapi` 和 `pydantic`，可以在 `requirements.in` 文件中指定：
 
-```python title="requirements.in"
+```requirements title="requirements.in"
 fastapi
 pydantic>2
 ```
@@ -74,7 +74,7 @@ pydantic>2
 $ pip-compile requirements.in -o requirements.txt
 ```
 
-```python title="requirements.txt"
+```requirements title="requirements.txt"
 annotated-types==0.7.0
     # via pydantic
 anyio==4.8.0
@@ -109,7 +109,7 @@ $ pip install -r requirements.in
 $ pip freeze > requirements.txt
 ```
 
-```python title="requirements.txt"
+```requirements title="requirements.txt"
 annotated-types==0.7.0
 anyio==4.8.0
 fastapi==0.115.11
@@ -135,7 +135,7 @@ $ pip install -r requirements.txt
 
 Requirements 文件格式一次只能描述一组依赖项。这意味着如果您有额外的依赖项_分组_，例如开发依赖项，它们需要单独的文件。例如，我们创建一个 `-dev` 依赖文件：
 
-```python title="requirements-dev.in"
+```requirements title="requirements-dev.in"
 -r requirements.in
 -c requirements.txt
 
@@ -150,7 +150,7 @@ pytest
 
 编译后的开发依赖项如下所示：
 
-```python title="requirements-dev.txt"
+```requirements title="requirements-dev.txt"
 annotated-types==0.7.0
     # via
     #   -c requirements.txt
@@ -212,20 +212,20 @@ $ pip install -r requirements-dev.txt
 
 例如，以一个简单的依赖项为例：
 
-```python title="requirements.in"
+```requirements title="requirements.in"
 tqdm
 ```
 
 在 Linux 上，编译结果为：
 
-```python title="requirements-linux.txt"
+```requirements title="requirements-linux.txt"
 tqdm==4.67.1
     # via -r requirements.in
 ```
 
 而在 Windows 上，编译结果为：
 
-```python title="requirements-win.txt"
+```requirements title="requirements-win.txt"
 colorama==0.4.6
     # via tqdm
 tqdm==4.67.1
@@ -245,7 +245,7 @@ tqdm==4.67.1
     $ uv pip compile --universal requirements.in
     ```
 
-    ```python title="requirements.txt"
+    ```requirements title="requirements.txt"
     colorama==0.4.6 ; sys_platform == 'win32'
         # via tqdm
     tqdm==4.67.1
@@ -327,7 +327,7 @@ $ uv add -r requirements.in -c requirements.txt
 
 要添加必要的标记，请使用 `uv pip compile` 转换现有文件。例如，给定以下内容：
 
-```python title="requirements-win.txt"
+```requirements title="requirements-win.txt"
 colorama==0.4.6
     # via tqdm
 tqdm==4.67.1
@@ -342,7 +342,7 @@ $ uv pip compile requirements.in -o requirements-win.txt --python-platform windo
 
 请注意，结果输出中 `colorama` 包含了 Windows 标记：
 
-```python title="requirements-win.txt"
+```requirements title="requirements-win.txt"
 colorama==0.4.6 ; sys_platform == 'win32'
     # via tqdm
 tqdm==4.67.1
@@ -385,7 +385,7 @@ $ uv add -r requirements-docs.in -c requirements-docs.txt --group docs
 
 当导入本地路径或 Git 仓库上的依赖项时，例如：
 
-```python title="requirements.in"
+```requirements title="requirements.in"
 ./path-dep
 -e ./editable-path-dep
 git-dep @ git+https://github.com/astral-sh/git-dep

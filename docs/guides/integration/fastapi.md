@@ -33,10 +33,10 @@ project
 要在此应用中使用 uv，在 `project` 目录中运行：
 
 ```console
-$ uv init --app
+$ uv init --no-package
 ```
 
-这会创建一个[采用应用布局的项目](../../concepts/projects/init.md#applications)以及一个 `pyproject.toml` 文件。
+这会为[扁平、未打包的项目](../../concepts/projects/init.md#creating-a-project-without-a-build-system)创建一个 `pyproject.toml` 文件。
 
 然后，添加 FastAPI 依赖：
 

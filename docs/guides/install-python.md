@@ -23,7 +23,7 @@ $ uv python install
 Python 安装完成后，`uv` 命令会自动使用它。uv 还会将安装的版本添加到你的 `PATH` 中：
 
 ```console
-$ python3.13
+$ python3.15
 ```
 
 默认情况下，uv 仅安装_带版本号_的可执行文件。要安装 `python` 和 `python3` 可执行文件，请使用实验性的 `--default` 选项：
