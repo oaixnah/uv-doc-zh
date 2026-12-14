@@ -5,7 +5,8 @@ description: uv 项目元数据配置参考文档，涵盖 build-constraint-depe
 
 # 项目元数据
 
-## [`build-constraint-dependencies`](#build-constraint-dependencies) {: #build-constraint-dependencies }
+
+## build-constraint-dependencies
 
 在解析构建依赖时应用的约束条件。
 
@@ -17,21 +18,25 @@ description: uv 项目元数据配置参考文档，涵盖 build-constraint-depe
 
     在 `uv lock`、`uv sync` 和 `uv run` 中，uv 只会从工作空间根目录的 `pyproject.toml` 中读取 `build-constraint-dependencies`，并会忽略其他工作空间成员或 `uv.toml` 文件中的任何声明。
 
+可以包含哈希值，用于验证下载的构建依赖项归档文件。要提供哈希值，
+请使用包含 `requirement` 和 `hashes` 的表。uv 会将这些哈希值记录在 `uv.lock` 中。
+
 **默认值**：`[]`
 
-**类型**：`list[str]`
+**类型**：`list[str | dict]`
 
 **示例用法**：
 
 ```toml title="pyproject.toml"
 [tool.uv]
-# 确保每当某个包对 setuptools 有构建依赖时，都使用 setuptools v60.0.0。
+# Ensure that the setuptools v60.0.0 is used whenever a package has a build dependency
+# on setuptools.
 build-constraint-dependencies = ["setuptools==60.0.0"]
 ```
 
 ---
 
-## [`conflicts`](#conflicts) {: #conflicts }
+## conflicts
 
 声明相互冲突（即互斥）的 extras 或依赖组集合。
 
@@ -47,8 +52,8 @@ build-constraint-dependencies = ["setuptools==60.0.0"]
 
 ```toml title="pyproject.toml"
 [tool.uv]
-# 要求 `package[extra1]` 和 `package[extra2]` 在不同的 fork 中解析，
-# 以便它们不会相互冲突。
+# Require that `package[extra1]` and `package[extra2]` are resolved
+# in different forks so that they cannot conflict with one another.
 conflicts = [
     [
         { extra = "extra1" },
@@ -56,8 +61,9 @@ conflicts = [
     ]
 ]
 
-# 要求依赖组 `group1` 和 `group2` 在不同的 fork 中解析，
-# 以便它们不会相互冲突。
+# Require that the dependency groups `group1` and `group2`
+# are resolved in different forks so that they cannot conflict
+# with one another.
 conflicts = [
     [
         { group = "group1" },
@@ -68,7 +74,7 @@ conflicts = [
 
 ---
 
-## [`constraint-dependencies`](#constraint-dependencies) {: #constraint-dependencies }
+## constraint-dependencies
 
 在解析项目依赖时应用的约束条件。
 
@@ -87,13 +93,14 @@ conflicts = [
 
 ```toml title="pyproject.toml"
 [tool.uv]
-# 确保 grpcio 版本始终小于 1.65（如果它被直接或传递依赖请求）。
+# Ensure that the grpcio version is always less than 1.65, if it's requested by a
+# direct or transitive dependency.
 constraint-dependencies = ["grpcio<1.65"]
 ```
 
 ---
 
-## [`default-groups`](#default-groups) {: #default-groups }
+## default-groups
 
 默认安装的 `dependency-groups` 列表。
 
@@ -112,7 +119,7 @@ default-groups = ["docs"]
 
 ---
 
-### [`dependency-groups`](#dependency-groups) {: #dependency-groups }
+## dependency-groups
 
 `dependency-groups` 的附加设置。
 
@@ -134,7 +141,7 @@ my-group = {requires-python = ">=3.12"}
 
 ---
 
-## [`dev-dependencies`](#dev-dependencies) {: #dev-dependencies }
+## dev-dependencies
 
 项目的开发依赖。
 
@@ -155,7 +162,7 @@ dev-dependencies = ["ruff==0.5.0"]
 
 ---
 
-## [`environments`](#environments) {: #environments }
+## environments
 
 用于解析依赖的受支持环境列表。
 
@@ -171,39 +178,40 @@ dev-dependencies = ["ruff==0.5.0"]
 
 ```toml title="pyproject.toml"
 [tool.uv]
-# 仅为 macOS 解析，不为 Linux 或 Windows 解析。
+# Resolve for macOS, but not for Linux or Windows.
 environments = ["sys_platform == 'darwin'"]
 ```
 
 ---
 
-## [`exclude-dependencies`](#exclude-dependencies) {: #exclude-dependencies }
-
+## exclude-dependencies
 在解析项目依赖时要排除的依赖。
 
 排除项用于阻止某个包在解析过程中被选中，无论它是否被任何其他包请求。当某个包被排除时，它将完全从依赖列表中省略。
 
 将某个包纳入排除项将阻止其被安装，即使它被传递依赖请求也是如此。这对于移除可选依赖或处理依赖损坏的包非常有用。
 
-!!! note
+可以通过使用包含 `package` 和 `dependencies` 的表，将排除范围限定为特定包版本所声明的依赖项。`package` 表通过 `name` 以及可选的 `version` 标识其依赖项将被排除的包。如果省略 `version`，排除将应用于该包的所有版本。特定版本的条目优先于适用于所有版本的条目。
 
+!!! note
     在 `uv lock`、`uv sync` 和 `uv run` 中，uv 只会从工作空间根目录的 `pyproject.toml` 中读取 `exclude-dependencies`，并会忽略其他工作空间成员或 `uv.toml` 文件中的任何声明。
 
 **默认值**：`[]`
 
-**类型**：`list[str]`
+**类型**：`list[str | dict]`
 
 **示例用法**：
 
 ```toml title="pyproject.toml"
 [tool.uv]
 # 排除 Werkzeug 的安装，即使传递依赖请求它。
-exclude-dependencies = ["werkzeug"]
+exclude-dependencies = [
+    "werkzeug",
+    { package = { name = "flask", version = "3.0.0" }, dependencies = ["itsdangerous"] },
+]
 ```
 
----
-
-## [`index`](#index) {: #index }
+## index
 
 解析依赖时使用的索引源。
 
@@ -240,7 +248,7 @@ url = "https://download.pytorch.org/whl/cu130"
 
 ---
 
-## [`managed`](#managed) {: #managed }
+## managed
 
 项目是否由 uv 管理。如果为 `false`，uv 在调用 `uv run` 时将忽略该项目。
 
@@ -257,35 +265,72 @@ managed = false
 
 ---
 
-## [`override-dependencies`](#override-dependencies) {: #override-dependencies }
+## minimum-libc-version
 
-在解析项目依赖时应用的覆盖项。
+在针对 Linux 进行解析时，支持的最低 libc 版本。
 
-覆盖项用于强制选择特定版本的包，无论任何其他包请求的版本是什么，也无论选择该版本通常是否构成无效的解析方案。
+在通用解析期间，wheel 必须支持所配置的 libc 版本，才能满足 `required-environments`。例如，`{ glibc = "2.31" }` 接受 `manylinux_2_17` wheel 作为覆盖范围，但不接受 `manylinux_2_34` wheel。两者都会保留在锁文件中，以便安装时为当前机器选择最佳 wheel。未指定的 libc 不是必需的。
 
-约束是 _叠加性_ 的，即它们与组成包的需求合并，而覆盖项是 _绝对性_ 的，即它们完全替换任何组成包的需求。
+使用 `required-environments` 指定要支持的 Linux 架构。每个已配置的 libc 版本都需要有与这些环境兼容的 wheel。通用 Linux wheel 不限制 libc，可以满足任一实现。带有可用源码分发包的包仍然可以被选中。
 
-将某个包纳入覆盖项 _不会_ 触发该包自身的安装；相反，该包必须在项目的一手依赖或传递依赖中的其他位置被请求。
+`uv lock` 和 `uv pip compile --universal` 会遵循此设置。
+
+此选项处于预览阶段，可能会在任何未来版本中发生变化。使用 `--preview-features minimum-libc-version` 或配置 `preview-features = ["minimum-libc-version"]` 来禁用该警告。
+
+**默认值**: `None`
+
+**类型**: `dict[str, str]`
+
+**示例用法**:
+
+```toml title="pyproject.toml"
+[tool.uv]
+preview-features = ["minimum-libc-version"]
+required-environments = [
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "sys_platform == 'linux' and platform_machine == 'aarch64'",
+]
+minimum-libc-version = { glibc = "2.31" }
+```
+
+---
+
+## override-dependencies
+
+解析项目依赖项时应用的覆盖。
+
+覆盖用于强制选择某个包的特定版本，无论任何其他包请求的是哪个版本，也无论选择该版本通常是否构成无效解析。
+
+约束是_叠加的_，因为它们会与各组成包的要求合并；而覆盖是_绝对的_，因为它们会完全替换任何组成包的要求。
+
+将某个包作为覆盖项包含进来，_不会_触发该包自身的安装；相反，该包必须在项目的第一方依赖或传递依赖中的其他位置被请求。
+
+通过使用包含 `package` 和 `dependencies` 的表，可以将覆盖限制为特定包版本所声明的依赖项。`package` 表通过 `name` 以及可选的 `version` 标识要覆盖其依赖项的包。如果省略 `version`，则覆盖会应用于该包的所有版本。`dependencies` 中的要求会替换同名依赖项，并添加该包未声明的依赖项。未在 `dependencies` 中列出的依赖项保持不变。
+
+作用域覆盖目前仅支持注册表版本说明符。不支持直接 URL 和路径来源（包括 Git 来源）以及显式索引。
 
 !!! note
-
-    在 `uv lock`、`uv sync` 和 `uv run` 中，uv 只会从工作空间根目录的 `pyproject.toml` 中读取 `override-dependencies`，并会忽略其他工作空间成员或 `uv.toml` 文件中的任何声明。
+    在 `uv lock`、`uv sync` 和 `uv run` 中，uv 只会从工作空间根目录的 `pyproject.toml` 读取 `override-dependencies`，并会忽略其他工作空间成员或 `uv.toml` 文件中的任何声明。
 
 **默认值**：`[]`
 
-**类型**：`list[str]`
+**类型**：`list[str | dict]`
 
 **示例用法**：
 
 ```toml title="pyproject.toml"
 [tool.uv]
-# 始终安装 Werkzeug 2.3.0，无论传递依赖是否请求了不同的版本。
-override-dependencies = ["werkzeug==2.3.0"]
+override-dependencies = [
+    # Always install Werkzeug 2.3.0.
+    "werkzeug==2.3.0",
+    # Use itsdangerous 2.1.2 when requested by Flask 3.0.0.
+    { package = { name = "flask", version = "3.0.0" }, dependencies = ["itsdangerous==2.1.2"] },
+]
 ```
 
 ---
 
-## [`package`](#package) {: #package }
+## package
 
 项目是否应被视为 Python 包，还是非包（"虚拟"）项目。
 
@@ -306,7 +351,37 @@ package = false
 
 ---
 
-## [`required-environments`](#required-environments) {: #required-environments }
+## proxy-index
+
+用于在解析和下载包时使用的代理索引。
+
+`proxy-for` 通过名称或 Simple API URL 选择上游索引。uv 会在代理的 `url` 处查找包，并在代理的 `artifact-base-url` 下下载文件。
+
+在锁文件中，uv 记录上游索引 URL。对于包文件 URL，uv 会用上游索引的 `artifact-base-url` 替换代理的 `artifact-base-url`。
+
+**默认值**：`[]`
+
+**类型**：`dict`
+
+**示例用法**：
+
+```toml title="pyproject.toml"
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple/"
+default = true
+
+[[tool.uv.proxy-index]]
+name = "socket"
+url = "https://proxy.example.com/simple/"
+artifact-base-url = "https://proxy.example.com/files/"
+proxy-for = "pypi"
+```
+
+---
+
+## required-environments
 
 对于缺少源代码分发包的包，声明必需的平台列表。
 
@@ -326,7 +401,7 @@ package = false
 
 ```toml title="pyproject.toml"
 [tool.uv]
-# 要求包在以下平台上可用：
+# Require that the package is available on the following platforms:
 required-environments = [
     # macOS on Apple Silicon (ARM)
     "sys_platform == 'darwin' and platform_machine == 'arm64'",
@@ -339,15 +414,15 @@ required-environments = [
 
 ---
 
-## [`sources`](#sources) {: #sources }
+## sources
 
-解析依赖时使用的源。
+解析和下载包时使用的代理索引。
 
-`tool.uv.sources` 通过附加源来丰富依赖元数据，在开发过程中纳入使用。依赖源可以是 Git 仓库、URL、本地路径或替代注册表。
+`proxy-for` 按名称或 Simple API URL 选择上游索引。uv 通过代理的 `url` 查找包，并在代理的 `artifact-base-url` 下下载文件。
 
-更多信息请参阅[依赖](../../concepts/projects/dependencies.md)。
+在锁文件中，uv 记录上游索引 URL。对于包文件 URL，uv 会把代理的 `artifact-base-url` 替换为上游索引的 `artifact-base-url`。
 
-**默认值**：`{}`
+**默认值**：`[]`
 
 **类型**：`dict`
 
@@ -363,7 +438,7 @@ pydantic = { path = "/path/to/pydantic", editable = true }
 
 ---
 
-## `build-backend`
+## build-backend
 
 uv 构建后端（`uv_build`）的设置。
 
@@ -372,6 +447,7 @@ uv 构建后端（`uv_build`）的设置。
 所有接受 glob 模式的选项均使用 [PEP 639](https://packaging.python.org/en/latest/specifications/glob-patterns/) 中的可移植 glob 模式。
 
 ### [`data`](#build-backend_data) {: #build-backend_data }
+
 <span id="data"></span>
 
 wheel 的数据包含项。
@@ -400,6 +476,7 @@ data = { headers = "include/headers", scripts = "bin" }
 ---
 
 ### [`default-excludes`](#build-backend_default-excludes) {: #build-backend_default-excludes }
+
 <span id="default-excludes"></span>
 
 如果设置为 `false`，则不应用默认排除项。
@@ -420,6 +497,7 @@ default-excludes = false
 ---
 
 ### [`module-name`](#build-backend_module-name) {: #build-backend_module-name }
+
 <span id="module-name"></span>
 
 `module-root` 内部模块目录的名称。
@@ -448,6 +526,7 @@ module-name = "sklearn"
 ---
 
 ### [`module-root`](#build-backend_module-root) {: #build-backend_module-root }
+
 <span id="module-root"></span>
 
 包含模块目录的目录。
@@ -468,6 +547,7 @@ module-root = ""
 ---
 
 ### [`namespace`](#build-backend_namespace) {: #build-backend_namespace }
+
 <span id="namespace"></span>
 
 构建命名空间包。
@@ -524,6 +604,7 @@ namespace = true
 ---
 
 ### [`source-exclude`](#build-backend_source-exclude) {: #build-backend_source-exclude }
+
 <span id="source-exclude"></span>
 
 从源代码分发包中排除哪些文件和目录的 glob 表达式。
@@ -544,6 +625,7 @@ source-exclude = ["*.bin"]
 ---
 
 ### [`source-include`](#build-backend_source-include) {: #build-backend_source-include }
+
 <span id="source-include"></span>
 
 从源代码分发包中额外包含哪些文件和目录的 glob 表达式。
@@ -564,6 +646,7 @@ source-include = ["tests/**"]
 ---
 
 ### [`wheel-exclude`](#build-backend_wheel-exclude) {: #build-backend_wheel-exclude }
+
 <span id="wheel-exclude"></span>
 
 从 wheel 中排除哪些文件和目录的 glob 表达式。
@@ -581,9 +664,11 @@ wheel-exclude = ["*.bin"]
 
 ---
 
-## `workspace`
+## workspace
 
-### [`exclude`](#workspace_exclude) {: #workspace_exclude }
+
+### exclude
+
 <span id="exclude"></span>
 
 要排除在工作空间成员之外的包。如果某个包同时匹配 `members` 和 `exclude`，则会被排除。
@@ -605,7 +690,7 @@ exclude = ["member1", "path/to/member2", "libs/*"]
 
 ---
 
-### [`members`](#workspace_members) {: #workspace_members }
+### members
 <span id="members"></span>
 
 要包含为工作空间成员的包。
@@ -624,3 +709,4 @@ exclude = ["member1", "path/to/member2", "libs/*"]
 [tool.uv.workspace]
 members = ["member1", "path/to/member2", "libs/*"]
 ```
+

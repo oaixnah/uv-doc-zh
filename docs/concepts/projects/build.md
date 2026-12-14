@@ -49,7 +49,7 @@ $ uv build --build-constraint constraints.txt --require-hashes
 
 要为每个构建依赖项（包括传递依赖项）强制要求哈希值，请改用 `--require-build-hashes`。
 
-## 项目构建依赖项哈希
+## 项目构建依赖项哈希 {#project-build-dependency-hashes}
 例如，要在项目解析和安装期间验证构建依赖项，请在工作空间的 `pyproject.toml` 中为 [`build-constraint-dependencies`](../../reference/settings/project-metadata.md#build-constraint-dependencies) 添加哈希：
 
 ```toml

@@ -423,10 +423,15 @@ def translate_section(
 
 def new_heading(plan: PagePlan, task: SectionTask, translated_heading: str | None) -> str:
     source = task.source
-    level = source.level
-    if plan.kind in {"cli", "cli-index", "settings"}:
+    if plan.kind in {"cli", "cli-index"}:
+        level = 1 if source.level <= 2 else 2
         text = source.heading_text.strip()
         return f"{'#' * level} {text}\n"
+    if plan.kind == "settings":
+        level = max(1, source.level - 1)
+        text = source.heading_text.strip()
+        return f"{'#' * level} {text}\n"
+    level = source.level
     text = (translated_heading or source.heading_text).strip()
     anchor = (
         f" {{#{source.key}}}"
