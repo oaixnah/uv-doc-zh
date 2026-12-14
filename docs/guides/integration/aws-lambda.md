@@ -83,7 +83,7 @@ uv run fastapi dev
 在第一阶段，我们将所有应用代码和依赖填充到单个目录中。在第二阶段，我们将此目录复制到最终镜像中，省略构建工具和其他不必要的文件。
 
 ```dockerfile title="Dockerfile"
-FROM ghcr.io/astral-sh/uv:0.11.23 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.15 AS uv
 
 # 首先，将依赖打包到任务根目录中。
 FROM public.ecr.aws/lambda/python:3.13 AS builder
@@ -100,12 +100,11 @@ ENV UV_LINK_MODE=copy
 # 通过 `uv pip install --target` 将依赖打包到 Lambda 任务根目录中。
 #
 # 省略任何本地包（`--no-emit-workspace`）和开发依赖（`--no-dev`）。
-# 这确保了 Docker 层缓存仅在 `pyproject.toml` 或 `uv.lock`
-# 文件更改时失效，但对应用代码的更改保持鲁棒性。
+# 只要 `uv.lock` 未更改，即使应用代码或 `pyproject.toml` 发生变化，
+# 该层缓存也能保持有效。
 RUN --mount=from=uv,source=/uv,target=/bin/uv \
     --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,source=uv.lock,target=uv.lock \
-    --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
     uv export --frozen --no-emit-workspace --no-dev --no-editable -o requirements.txt && \
     uv pip install -r requirements.txt --target "${LAMBDA_TASK_ROOT}"
 
@@ -310,7 +309,7 @@ uv run fastapi dev
 最后，我们将更新 Dockerfile 以在部署包中包含本地库：
 
 ```dockerfile title="Dockerfile"
-FROM ghcr.io/astral-sh/uv:0.11.23 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.15 AS uv
 
 # 首先，将依赖打包到任务根目录中。
 FROM public.ecr.aws/lambda/python:3.13 AS builder
@@ -327,12 +326,10 @@ ENV UV_LINK_MODE=copy
 # 通过 `uv pip install --target` 将依赖打包到 Lambda 任务根目录中。
 #
 # 省略任何本地包（`--no-emit-workspace`）和开发依赖（`--no-dev`）。
-# 这确保了 Docker 层缓存仅在 `pyproject.toml` 或 `uv.lock`
-# 文件更改时失效，但对应用代码的更改保持鲁棒性。
+# 这样，只要 `uv.lock` 未更改，该层在应用代码或 `pyproject.toml` 发生变化时仍会保持缓存。
 RUN --mount=from=uv,source=/uv,target=/bin/uv \
     --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,source=uv.lock,target=uv.lock \
-    --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
     uv export --frozen --no-emit-workspace --no-dev --no-editable -o requirements.txt && \
     uv pip install -r requirements.txt --target "${LAMBDA_TASK_ROOT}"
 
@@ -343,7 +340,6 @@ RUN --mount=from=uv,source=/uv,target=/bin/uv \
 RUN --mount=from=uv,source=/uv,target=/bin/uv \
     --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,source=uv.lock,target=uv.lock \
-    --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
     --mount=type=bind,source=library,target=library \
     uv export --frozen --no-dev --no-editable -o requirements.txt && \
     uv pip install -r requirements.txt --target "${LAMBDA_TASK_ROOT}"

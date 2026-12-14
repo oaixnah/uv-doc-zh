@@ -24,12 +24,11 @@ $ docker run --rm -it ghcr.io/astral-sh/uv:debian uv --help
 以下 distroless 镜像可供使用：
 
 - `ghcr.io/astral-sh/uv:latest`
-- `ghcr.io/astral-sh/uv:{major}.{minor}.{patch}`，例如 `ghcr.io/astral-sh/uv:0.11.23`
-- `ghcr.io/astral-sh/uv:{major}.{minor}`，例如 `ghcr.io/astral-sh/uv:0.8`（最新的补丁版本）
+- `ghcr.io/astral-sh/uv:{major}.{minor}.{patch}`，例如 `ghcr.io/astral-sh/uv:0.13.15`
+- `ghcr.io/astral-sh/uv:{major}.{minor}`，例如 `ghcr.io/astral-sh/uv:0.13`（最新的补丁版本）
 
 以下衍生镜像可供使用：
 
-<!-- prettier-ignore -->
 - 基于 `alpine:3.23`：
     - `ghcr.io/astral-sh/uv:alpine`
     - `ghcr.io/astral-sh/uv:alpine3.23`
@@ -48,12 +47,15 @@ $ docker run --rm -it ghcr.io/astral-sh/uv:debian uv --help
     - `ghcr.io/astral-sh/uv:debian-dhi`
     - `ghcr.io/astral-sh/uv:trixie-dhi`
 - 基于 `dhi/python:3.x`：
+    - `ghcr.io/astral-sh/uv:python3.15-dhi`
     - `ghcr.io/astral-sh/uv:python3.14-dhi`
     - `ghcr.io/astral-sh/uv:python3.13-dhi`
     - `ghcr.io/astral-sh/uv:python3.12-dhi`
     - `ghcr.io/astral-sh/uv:python3.11-dhi`
     - `ghcr.io/astral-sh/uv:python3.10-dhi`
 - 基于 `python3.x-alpine`：
+    - `ghcr.io/astral-sh/uv:python3.15-alpine`
+    - `ghcr.io/astral-sh/uv:python3.15-alpine3.23`
     - `ghcr.io/astral-sh/uv:python3.14-alpine`
     - `ghcr.io/astral-sh/uv:python3.14-alpine3.23`
     - `ghcr.io/astral-sh/uv:python3.13-alpine`
@@ -62,29 +64,22 @@ $ docker run --rm -it ghcr.io/astral-sh/uv:debian uv --help
     - `ghcr.io/astral-sh/uv:python3.12-alpine3.23`
     - `ghcr.io/astral-sh/uv:python3.11-alpine`
     - `ghcr.io/astral-sh/uv:python3.11-alpine3.23`
-    - `ghcr.io/astral-sh/uv:python3.10-alpine`
-    - `ghcr.io/astral-sh/uv:python3.10-alpine3.23`
-    - `ghcr.io/astral-sh/uv:python3.9-alpine`
-    - `ghcr.io/astral-sh/uv:python3.9-alpine3.22`
 - 基于 `python3.x-trixie`：
+    - `ghcr.io/astral-sh/uv:python3.15-trixie`
     - `ghcr.io/astral-sh/uv:python3.14-trixie`
     - `ghcr.io/astral-sh/uv:python3.13-trixie`
     - `ghcr.io/astral-sh/uv:python3.12-trixie`
     - `ghcr.io/astral-sh/uv:python3.11-trixie`
-    - `ghcr.io/astral-sh/uv:python3.10-trixie`
-    - `ghcr.io/astral-sh/uv:python3.9-trixie`
 - 基于 `python3.x-slim-trixie`：
+    - `ghcr.io/astral-sh/uv:python3.15-trixie-slim`
     - `ghcr.io/astral-sh/uv:python3.14-trixie-slim`
     - `ghcr.io/astral-sh/uv:python3.13-trixie-slim`
     - `ghcr.io/astral-sh/uv:python3.12-trixie-slim`
     - `ghcr.io/astral-sh/uv:python3.11-trixie-slim`
-    - `ghcr.io/astral-sh/uv:python3.10-trixie-slim`
-    - `ghcr.io/astral-sh/uv:python3.9-trixie-slim`
-<!-- prettier-ignore-end -->
 
 与 distroless 镜像一样，每个衍生镜像都带有 uv 版本标签发布，格式为
 `ghcr.io/astral-sh/uv:{major}.{minor}.{patch}-{base}` 和
-`ghcr.io/astral-sh/uv:{major}.{minor}-{base}`，例如 `ghcr.io/astral-sh/uv:0.11.23-alpine`。
+`ghcr.io/astral-sh/uv:{major}.{minor}-{base}`，例如 `ghcr.io/astral-sh/uv:0.13.15-alpine`。
 
 此外，从 `0.8` 版本开始，每个衍生镜像还将 `UV_TOOL_BIN_DIR` 设置为 `/usr/local/bin`，以便 `uv tool install` 在默认用户下按预期工作。
 
@@ -122,7 +117,7 @@ ENV PATH="/root/.local/bin/:$PATH"
 无论哪种方式，最佳实践是锁定到特定的 uv 版本，例如：
 
 ```dockerfile
-COPY --from=ghcr.io/astral-sh/uv:0.11.23 /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.13.15 /uv /uvx /bin/
 ```
 
 !!! tip
@@ -130,14 +125,13 @@ COPY --from=ghcr.io/astral-sh/uv:0.11.23 /uv /uvx /bin/
     虽然上面的 Dockerfile 示例锁定到特定标签，但也可以锁定到特定的 SHA256。在需要可重现构建的环境中，锁定特定 SHA256 被认为是最佳实践，因为标签可能被移动到不同的提交 SHA 上。
 
     ```Dockerfile
-    # 例如，使用之前发布版本的哈希值
-    COPY --from=ghcr.io/astral-sh/uv@sha256:2381d6aa60c326b71fd40023f921a0a3b8f91b14d5db6b90402e65a635053709 /uv /uvx /bin/
+    COPY --from=ghcr.io/astral-sh/uv@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff /uv /uvx /bin/
     ```
 
 或者，使用安装脚本：
 
 ```dockerfile
-ADD https://astral.sh/uv/0.11.23/install.sh /uv-installer.sh
+ADD https://astral.sh/uv/0.13.15/install.sh /uv-installer.sh
 ```
 
 ### 安装项目 {#installing-a-project}
@@ -354,8 +348,7 @@ WORKDIR /app
 # 安装依赖
 RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,source=uv.lock,target=uv.lock \
-    --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
-    uv sync --locked --no-install-project
+    uv sync --frozen --no-install-project
 
 # 将项目复制到镜像中
 COPY . /app
@@ -365,18 +358,14 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked
 ```
 
-请注意，`pyproject.toml` 是确定项目根目录和名称所必需的，但项目_内容_直到最后的 `uv sync` 命令才会被复制到镜像中。
+请注意，首次同步时只会挂载 `uv.lock` 文件。`pyproject.toml` 和项目_内容_会在最后的 `uv sync` 命令之前被复制到镜像中。
 
 !!! tip
 
     如果你想从同步中移除额外的特定包，请使用 `--no-install-package <name>`。
 
 #### 工作区中的中间层 {#intermediate-layers-in-workspaces}
-
-如果你使用[工作区](../../concepts/projects/workspaces.md)，则需要进行一些更改：
-
-- 在初始同步期间使用 `--frozen` 而不是 `--locked`。
-- 使用 `--no-install-workspace` 标志，该标志排除项目_以及_任何工作区成员。
+如果你使用[工作空间](../../concepts/projects/workspaces.md)，请使用 `--no-install-workspace` 标志，在初始同步时排除项目_以及_任何工作空间成员：
 
 ```dockerfile title="Dockerfile"
 # 安装 uv
@@ -387,7 +376,6 @@ WORKDIR /app
 
 RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,source=uv.lock,target=uv.lock \
-    --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
     uv sync --frozen --no-install-workspace
 
 COPY . /app
@@ -396,7 +384,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked
 ```
 
-如果没有每个工作区成员的 `pyproject.toml` 文件，uv 无法断言 `uv.lock` 文件是最新的，因此我们在初始同步期间使用 `--frozen` 而不是 `--locked` 来跳过检查。在所有工作区成员都被复制之后的下一次同步，仍然可以使用 `--locked`，并将验证锁文件对所有工作区成员是否正确。
+如果没有项目和工作空间成员的 `pyproject.toml` 文件，uv 无法断言 `uv.lock` 文件是最新的，因此我们在初始同步期间使用 `--frozen` 而不是 `--locked` 来跳过检查。在所有工作空间成员都被复制之后的下一次同步，仍然可以使用 `--locked`，并将验证锁文件对所有工作空间成员是否正确。
 
 ### 非可编辑安装 {#non-editable-installs}
 
@@ -422,8 +410,7 @@ WORKDIR /app
 # 安装依赖
 RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,source=uv.lock,target=uv.lock \
-    --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
-    uv sync --locked --no-install-project --no-editable
+    uv sync --frozen --no-install-project --no-editable
 
 # 将项目复制到中间镜像中
 COPY . /app
@@ -549,4 +536,4 @@ Verified OK
 
 !!! tip
 
-    这些示例使用了 `latest`，但最佳实践是验证特定版本标签的证明，例如 `ghcr.io/astral-sh/uv:0.11.23`，或者（更好的做法）特定的镜像摘要，如 `ghcr.io/astral-sh/uv:0.5.27@sha256:5adf09a5a526f380237408032a9308000d14d5947eafa687ad6c6a2476787b4f`。
+    这些示例使用了 `latest`，但最佳实践是验证特定版本标签的证明，例如 `ghcr.io/astral-sh/uv:0.13.15`，或者（更好的做法）特定的镜像摘要，如 `ghcr.io/astral-sh/uv@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff`。

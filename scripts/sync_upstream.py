@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -31,6 +32,13 @@ from lib.state import empty_upstream_state, load_json, save_json_atomic
 
 VERSION_RE = re.compile(r"(<span class=\"version\">)v\d+\.\d+\.\d+(</span>)")
 TAG_RE = re.compile(r"^\d+\.\d+\.\d+$")
+
+
+def git_head() -> str | None:
+    result = subprocess.run(
+        ["git", "rev-parse", "HEAD"], capture_output=True, text=True
+    )
+    return result.stdout.strip() if result.returncode == 0 else None
 
 
 def read_source_dir(source_dir: Path) -> dict[str, str]:
@@ -198,6 +206,7 @@ def main(argv: list[str] | None = None) -> int:
         print("基线校验通过：source/ 与上游一致")
         return 0
 
+    local_base_commit = git_head()
     warnings.extend(write_source_dir(source_dir, new_docs, prune=args.prune))
 
     state = load_json(Path(args.state), empty_upstream_state())
@@ -205,6 +214,7 @@ def main(argv: list[str] | None = None) -> int:
         {
             "ref": resolved.tag,
             "commit": resolved.commit,
+            "local_base_commit": local_base_commit,
             "resolved_at": dt.datetime.now(dt.timezone.utc).isoformat(),
             "providers": {
                 "github": {"kind": "tarball", "repo": repo},

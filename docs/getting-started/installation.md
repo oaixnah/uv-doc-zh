@@ -30,7 +30,7 @@ uv 提供了一个独立的安装程序来下载和安装 uv：
     通过在 URL 中包含版本号来请求特定版本：
 
     ```console
-    curl -LsSf https://astral.sh/uv/0.11.23/install.sh | sh
+    curl -LsSf https://astral.sh/uv/0.13.15/install.sh | sh
     ```
 
 === "Windows"
@@ -46,7 +46,7 @@ uv 提供了一个独立的安装程序来下载和安装 uv：
     通过在 URL 中包含版本号来请求特定版本：
 
     ```pwsh-session
-    powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/0.11.23/install.ps1 | iex"
+    powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/0.13.15/install.ps1 | iex"
     ```
 
 !!! tip
@@ -121,14 +121,6 @@ uv 可通过 [Scoop](https://scoop.sh/#/apps?q=uv) 获得。
 scoop install main/uv
 ```
 
-### Cargo
-
-uv 可通过 Cargo 获得，但必须从 Git 构建而不是 [crates.io](https://crates.io)，因为它依赖于未发布的 crate。
-
-```console
-cargo install --git https://github.com/astral-sh/uv uv
-```
-
 ### Docker
 
 uv 在 [`ghcr.io/astral-sh/uv`](https://github.com/astral-sh/uv/pkgs/container/uv) 提供了一个 Docker 镜像。
@@ -140,6 +132,14 @@ uv 在 [`ghcr.io/astral-sh/uv`](https://github.com/astral-sh/uv/pkgs/container/u
 uv 发行版工件可以直接从 [GitHub Releases](https://github.com/astral-sh/uv/releases) 下载。
 
 每个发行版页面都包含所有支持平台的二进制文件，以及通过 `github.com` 而不是 `astral.sh` 使用独立安装程序的说明。
+
+### Cargo
+
+uv 可通过 Cargo 获得，但必须从 Git 构建而不是 [crates.io](https://crates.io)，因为它依赖于未发布的 crate。
+
+```console
+cargo install --git https://github.com/astral-sh/uv uv
+```
 
 ## 升级 uv
 

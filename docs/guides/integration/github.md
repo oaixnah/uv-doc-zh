@@ -11,9 +11,11 @@ description: 在 GitHub Actions 中使用 uv 的完整指南，涵盖安装配�
 [`astral-sh/setup-uv`](https://github.com/astral-sh/setup-uv) action，它可以安装 uv、将其添加到
 PATH、（可选）持久化缓存等，并支持所有 uv 支持的平台。
 
-安装最新版本的 uv：
+默认情况下，`astral-sh/setup-uv` 会安装最新的 uv 版本。
 
-```yaml title="example.yml" hl_lines="11 12"
+对大多数用户，我们推荐设置 `version: latest-known`，以安装锁定的 action 已内置校验和的最新 uv 版本。启用 `require-checksums: true` 后，如果该 action 没有适用于运行器平台的校验和，安装将失败。
+
+```yaml title="example.yml" hl_lines="11-15"
 name: Example
 
 jobs:
@@ -22,15 +24,18 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install uv
-        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: latest-known
+          require-checksums: true
 ```
 
-最佳实践是锁定到特定的 uv 版本，例如：
+你也可以将 uv 锁定到特定版本：
 
-```yaml title="example.yml" hl_lines="14 15"
+```yaml title="example.yml" hl_lines="14"
 name: Example
 
 jobs:
@@ -39,20 +44,20 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install uv
-        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          # 安装特定版本的 uv。
-          version: "0.11.23"
+          version: "0.13.9"
+          require-checksums: true
 ```
 
 ## 设置 Python {#setting-up-python}
 
 可以使用 `python install` 命令安装 Python：
 
-```yaml title="example.yml" hl_lines="14 15"
+```yaml title="example.yml" hl_lines="17 18"
 name: Example
 
 jobs:
@@ -61,10 +66,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install uv
-        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: latest-known
+          require-checksums: true
 
       - name: Set up Python
         run: uv python install
@@ -88,15 +96,18 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: "Set up Python"
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version-file: ".python-version"
 
       - name: Install uv
-        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: latest-known
+          require-checksums: true
 ```
 
 或者，指定 `pyproject.toml` 文件以忽略锁定版本，使用与项目 `requires-python` 约束兼容的最新版本：
@@ -110,15 +121,18 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: "Set up Python"
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version-file: "pyproject.toml"
 
       - name: Install uv
-        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: latest-known
+          require-checksums: true
 ```
 
 ## 多 Python 版本 {#multiple-python-versions}
@@ -126,7 +140,7 @@ jobs:
 当使用矩阵（matrix）来测试多个 Python 版本时，通过 `astral-sh/setup-uv` 设置 Python 版本，
 这将覆盖 `pyproject.toml` 或 `.python-version` 文件中的 Python 版本规范：
 
-```yaml title="example.yml" hl_lines="17 18"
+```yaml title="example.yml" hl_lines="20"
 jobs:
   build:
     name: continuous-integration
@@ -139,11 +153,13 @@ jobs:
           - "3.12"
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install uv and set the Python version
-        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
+          version: latest-known
+          require-checksums: true
           python-version: ${{ matrix.python-version }}
 ```
 
@@ -163,14 +179,14 @@ jobs:
     env:
       UV_PYTHON: ${{ matrix.python-version }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 ```
 
 ## 同步和运行 {#syncing-and-running}
 
 安装好 uv 和 Python 之后，可以使用 `uv sync` 安装项目，并使用 `uv run` 在环境中运行命令：
 
-```yaml title="example.yml" hl_lines="15 17-22"
+```yaml title="example.yml" hl_lines="17 18 20-22"
 name: Example
 
 jobs:
@@ -179,10 +195,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install uv
-        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: latest-known
+          require-checksums: true
 
       - name: Install the project
         run: uv sync --locked --all-extras --dev
@@ -205,8 +224,10 @@ jobs:
 
 ```yaml title="example.yml"
 - name: Enable caching
-  uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+  uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
   with:
+    version: latest-known
+    require-checksums: true
     enable-cache: true
 ```
 
@@ -223,7 +244,7 @@ jobs:
       # ... 设置 Python 和 uv 的步骤 ...
 
       - name: Restore uv cache
-        uses: actions/cache@v5
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: /tmp/.uv-cache
           key: uv-${{ runner.os }}-${{ hashFiles('uv.lock') }}
@@ -336,11 +357,13 @@ steps:
 
 可以使用 uv 从 GitHub Actions 构建并将你的包发布到 PyPI。我们在
 [astral-sh/trusted-publishing-examples](https://github.com/astral-sh/trusted-publishing-examples)
-中提供了一个独立示例。该工作流使用[可信发布（trusted publishing）](https://docs.pypi.org/trusted-publishers/)，因此无需配置任何凭据。
+中提供了一个独立示例。该工作流使用[可信发布（Trusted Publishing）](https://docs.pypi.org/trusted-publishers/)，因此无需配置任何凭据。
 
 在示例工作流中，我们使用一个脚本来测试源分发包（source distribution）和 wheel 是否都能正常工作，以及是否遗漏了任何文件。此步骤为推荐步骤，但并非必须。
 
-首先，向你的项目添加一个发布工作流：
+!!! important
+
+    该示例工作流使用两个独立的作业（`build` 和 `publish`），使发布步骤（可通过 `id-token: write` 访问发布凭据）不会与构建步骤共享其权限。这缩小了供应链攻击的攻击面。
 
 ```yaml title=".github/workflows/release.yml"
 name: "Publish release to PyPI"
@@ -348,43 +371,81 @@ name: "Publish release to PyPI"
 on:
   push:
     tags:
-      # 在任何以 `v` 开头的标签上发布，例如 v0.1.0
-      - v*
+      # 在版本标签上发布，例如 v0.1.0
+      - "v[0-9]+.[0-9]+.[0-9]+"
+      - "v[0-9]+.[0-9]+.[0-9]+rc[0-9]+"
+      - "v[0-9]+.[0-9]+.[0-9]+[ab][0-9]+"
 
 jobs:
-  run:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: latest-known
+          require-checksums: true
+          enable-cache: false
+
+      - name: Build
+        run: uv build
+
+      # 可选但推荐：对分发包运行冒烟测试
+      - name: Smoke test (wheel)
+        run: uv run --isolated --no-project --with dist/*.whl tests/smoke_test.py
+      - name: Smoke test (source distribution)
+        run: uv run --isolated --no-project --with dist/*.tar.gz tests/smoke_test.py
+
+      - name: Upload distributions as artifacts
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs:
+      - build
     runs-on: ubuntu-latest
     environment:
       name: pypi
     permissions:
       id-token: write
-      contents: read
     steps:
-      - name: Checkout
-        uses: actions/checkout@v6
       - name: Install uv
-        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
-      - name: Install Python 3.13
-        run: uv python install 3.13
-      - name: Build
-        run: uv build
-      # 检查基本功能是否正常，以及是否遗漏了关键文件
-      - name: Smoke test (wheel)
-        run: uv run --isolated --no-project --with dist/*.whl tests/smoke_test.py
-      - name: Smoke test (source distribution)
-        run: uv run --isolated --no-project --with dist/*.tar.gz tests/smoke_test.py
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: latest-known
+          require-checksums: true
+          enable-cache: false
+
+      - name: Download distributions artifact
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: dist
+          path: dist/
+
+      - name: Generate PEP 740 attestations
+        uses: astral-sh/attest-action@39b6ce43875c196a579e31635b11aa2a2036384a # v0.0.7
+
       - name: Publish
         run: uv publish
 ```
 
-然后，在 GitHub 仓库的 "Settings" -> "Environments" 下创建工作流中定义的环境。
 
 ![GitHub 设置对话框，显示如何在 "Settings" -> "Environments" 下添加 "pypi" 环境](../../assets/github-add-environment.png)
 
 在 PyPI 项目的 "Publishing" 设置中添加一个[可信发布者（trusted publisher）](https://docs.pypi.org/trusted-publishers/adding-a-publisher/)。
 确保所有字段与你的 GitHub 配置匹配。
 
-![PyPI 项目发布设置对话框，显示如何为可信发布者配置设置所有字段](../../assets/pypi-add-trusted-publisher.png)
+在 PyPI 项目的 "Publishing" 设置中添加一个[可信发布者（Trusted Publisher）](https://docs.pypi.org/trusted-publishers/adding-a-publisher/)。
+确保所有字段与你的 GitHub 配置匹配。
 
 保存后：
 

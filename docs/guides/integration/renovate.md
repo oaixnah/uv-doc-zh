@@ -26,7 +26,7 @@ Renovate 通过检测 `uv.lock` 文件的存在来判断项目是否使用 uv �
 
 ## 内联脚本元数据
 
-Renovate 支持更新通过[内联脚本元数据（inline script metadata）](../scripts.md/#declaring-script-dependencies)定义的依赖。
+Renovate 支持更新通过[内联脚本元数据（inline script metadata）](../scripts.md#declaring-script-dependencies)定义的依赖。
 
 由于 Renovate 无法自动检测哪些 Python 文件使用了内联脚本元数据，因此需要通过 [`managerFilePatterns`](https://docs.renovatebot.com/configuration-options/#managerfilepatterns) 显式指定这些文件的位置，示例如下：
 

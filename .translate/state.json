@@ -2,7 +2,7 @@
   "schema_version": 1,
   "prompt_version": 1,
   "glossary_version": 1,
-  "updated_at": "2026-12-14T05:56:23.436719+00:00",
+  "updated_at": "2026-12-14T06:56:09.768105+00:00",
   "pages": {
     "concepts/authentication/certificates.md": {
       "source": "concepts/authentication/certificates.md",
@@ -7692,7 +7692,7 @@
     },
     "getting-started/features.md": {
       "source": "getting-started/features.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -7872,8 +7872,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "实用工具",
-          "source_semantic_hash": "db955b9162ed604094d713a3b6dd0585e16f68ec752d19b920f865022b99a963",
-          "target_raw_hash": "07b3781a38b2fa18eed389ac2cb3d1044f3190d33934a0b6b7dd881b47ce23a1",
+          "source_semantic_hash": "cd9d9499dcf0afc9ae2ac779cf8dcef6f9fd38648d486cae4be93c47aa765bbb",
+          "target_raw_hash": "726a03863a46c115cc38af6168723de3e6180300479eb28d4a69abbda748804f",
           "status": "translated",
           "blocks": [
             [
@@ -7885,7 +7885,8 @@
               1
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "next-steps",
@@ -7954,7 +7955,7 @@
     },
     "getting-started/help.md": {
       "source": "getting-started/help.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -8053,8 +8054,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "查看版本",
-          "source_semantic_hash": "090b169d6ba1543177bb980f4db3317b13f792912bfdd05374d4a1df828cc091",
-          "target_raw_hash": "bd2f8a883d6415e0ba2554c685eab85d60a6bd6d84174eae8e134a15ef506dad",
+          "source_semantic_hash": "1c955c31246e9b1760af09354a8f3059923efb7c11692c4479b3cac4450f679e",
+          "target_raw_hash": "a9f19132b7ae9a939f3d48aa017204cedb081de0d28725aff2b91784ed3fad4f",
           "status": "translated",
           "blocks": [
             [
@@ -8082,7 +8083,8 @@
               5
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "troubleshooting-issues",
@@ -8171,7 +8173,7 @@
     },
     "getting-started/installation.md": {
       "source": "getting-started/installation.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -8206,8 +8208,8 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "独立安装程序",
-          "source_semantic_hash": "94e66eab57b1f33e7ee520d2f762efbd72d9ae3e51a2880a0a557c9f0480f0f6",
-          "target_raw_hash": "f95b2cdd7b6ed0934a93039bed12aadee720bddcc189481d04a176784f193a49",
+          "source_semantic_hash": "0d5a0832c33a7cbba8b5913cde4e8b0db9bda67762ee65356d319aa07a2210b1",
+          "target_raw_hash": "55d6b96115e19d76d18fd3f3a3f7f7028fb0282a82908deea71337e883417e02",
           "status": "translated",
           "blocks": [
             [
@@ -8231,7 +8233,8 @@
               4
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "pypi",
@@ -8556,7 +8559,7 @@
     },
     "guides/index.md": {
       "source": "guides/index.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -8564,7 +8567,7 @@
           "source_level": 1,
           "target_level": 1,
           "target_key": "使用指南",
-          "source_semantic_hash": "f6626aaab939324ea2d9ee4a14976713f21d8ac68940591ae8e2ce5ab9d7e5c6",
+          "source_semantic_hash": "33248f363d5f427ba50ff238629ad58586704c8514c40b71e344dbea6117ba14",
           "target_raw_hash": "a813167c49cb2ce862a334f5d3025987c24954c569ada0788e8b3e3745c4bcaf",
           "status": "translated",
           "blocks": [
@@ -8581,13 +8584,14 @@
               2
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
     "guides/install-python.md": {
       "source": "guides/install-python.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -8611,8 +8615,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "getting-started",
-          "source_semantic_hash": "b843721f2250c1c33c51786e4dd0cf89cd916fcae429334b1bb7f82fb1331758",
-          "target_raw_hash": "f958dc31e27f25de90df4633082b5cc8ad954103d01fe98a04c497e32ab8c4d6",
+          "source_semantic_hash": "aab9dbdecf69f454a67c8e0a0e61672f24dcbfadd5011cb67ebec3f58906d720",
+          "target_raw_hash": "0225b9059fd128df6ecb98c04e3d6978b5132fa048c545035bae4a4d2d4a5320",
           "status": "translated",
           "blocks": [
             [
@@ -8648,7 +8652,8 @@
               7
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "installing-a-specific-version",
@@ -8799,7 +8804,7 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "upgrading-python-versions",
-          "source_semantic_hash": "19949d76dbe4801c4266479f109355bae1572dd594ff581c059f20bd509b192e",
+          "source_semantic_hash": "bc90b411e883b2afff9428a1d0fc53944df4b58f940a67ba510e8c42419b226a",
           "target_raw_hash": "74ab1c9e51e46c916ad2871e5e982379fc1fad96dce1cbb9c038d42001b3c662",
           "status": "translated",
           "blocks": [
@@ -8828,7 +8833,8 @@
               5
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "next-steps",
@@ -8854,7 +8860,7 @@
     },
     "guides/integration/aws-lambda.md": {
       "source": "guides/integration/aws-lambda.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -8934,8 +8940,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "部署-docker-镜像",
-          "source_semantic_hash": "4198fd5eae32296604ea3af17a3df98de6b7f4bfe1efee7e84e01b57be55a896",
-          "target_raw_hash": "ebb9dc05e9ad047eb5e4d711f95202669ac500ed0cb58d9e37a1b56c3351b393",
+          "source_semantic_hash": "efddd17c7fa3c34435b473623cf7bdbad26aabd7f4f29cba58c8a34b0dc8468e",
+          "target_raw_hash": "ff576d3d9a020a3287bc269782335ca08397b5311f94be8110bd7fd46c35eaf9",
           "status": "translated",
           "blocks": [
             [
@@ -9043,15 +9049,16 @@
               25
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "workspace-support",
           "source_level": 3,
           "target_level": 3,
           "target_key": "工作区支持",
-          "source_semantic_hash": "b8c6dccaf998ea6827e6cf374de4bc835c2a88f86928719b366bead1be825214",
-          "target_raw_hash": "cde38eed736824a5f52dcb1881209c87d077acd4219f103bd2d3b073f3076e00",
+          "source_semantic_hash": "a3a77c21f75e6b28a86fa7550f45d73731595897d84b8df3b80b1eef89e48fcc",
+          "target_raw_hash": "58f52fe664f8b10f13fadbb8157c31103829fbe1c8caf22f5dc943f7b6ae9fac",
           "status": "translated",
           "blocks": [
             [
@@ -9115,7 +9122,8 @@
               14
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "deploying-a-zip-archive",
@@ -9293,7 +9301,7 @@
     },
     "guides/integration/aws.md": {
       "source": "guides/integration/aws.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -9329,8 +9337,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "使用-aws-访问令牌进行身份验证",
-          "source_semantic_hash": "ff272876f53d5a42d42cc6bea7e6d21013cb47b3c97fcb7d4dcd4bdfb7b4ffda",
-          "target_raw_hash": "c5e5ed10e8f53487e1bebbc01f4fb3edf9901b7843707699f044012859ad8762",
+          "source_semantic_hash": "5cb39d3d0bc705cab06dbec5685d1b3b53fcd4fd036968f55d9791744af38631",
+          "target_raw_hash": "bad70208105d6c40e952209e955174b92f8260c4fce9883b3e625542413181f9",
           "status": "translated",
           "blocks": [
             [
@@ -9362,15 +9370,16 @@
               6
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "authenticate-with-keyring-and-keyrings.codeartifact",
           "source_level": 2,
           "target_level": 2,
           "target_key": "使用-keyring-和-keyrings.codeartifact-进行身份验证",
-          "source_semantic_hash": "2496e30a09375f6571befe165e60c95b81381bb3de673210b96a0fc601273f26",
-          "target_raw_hash": "37ca8be8908a6e7e29029a5bc8c08ab9d4ab45cd4d4fe318ee35f85381f314d9",
+          "source_semantic_hash": "3783dc7108fc40381638f0489aed159597716ffed62f8d0c93d3885948bce2fb",
+          "target_raw_hash": "b217e955fd91ad2f905648258c7d2827554d15da116a63cda3a1c09fce341dda",
           "status": "translated",
           "blocks": [
             [
@@ -9394,7 +9403,8 @@
               4
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "publishing-packages",
@@ -9452,7 +9462,7 @@
     },
     "guides/integration/azure.md": {
       "source": "guides/integration/azure.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -9484,7 +9494,7 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "使用-azure-访问令牌进行身份验证",
-          "source_semantic_hash": "95497382b74177885047c1212280fe47544de90d56feadd908448e0a9c2583cc",
+          "source_semantic_hash": "1ab39d29539409c6e70d66d9fa7af911945592f01dd5bd25b58ea9537a8e2a70",
           "target_raw_hash": "900f1bd12aa56111a4c6d20e860efa91381bc447a693784e1f9bee74ec2ac0a1",
           "status": "translated",
           "blocks": [
@@ -9505,14 +9515,15 @@
               3
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "authenticate-with-keyring-and-artifacts-keyring",
           "source_level": 2,
           "target_level": 2,
           "target_key": "使用-keyring-和-artifacts-keyring-进行身份验证",
-          "source_semantic_hash": "07895f31156340529ba74f2490ea22cfa2ced4a8ca0ddb397681647b0f43a478",
+          "source_semantic_hash": "c12c21f113ec113ea5a0be61b0fbcdbcf010f6241796453321d5803b173135c6",
           "target_raw_hash": "f632f68c6d1a31b0794b8829e10cec3895cf53764a1f276bbe256f652f0eb24f",
           "status": "translated",
           "blocks": [
@@ -9537,7 +9548,8 @@
               4
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "publishing-packages",
@@ -9666,7 +9678,7 @@
     },
     "guides/integration/coiled.md": {
       "source": "guides/integration/coiled.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -9694,7 +9706,7 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "使用-uv-管理脚本依赖",
-          "source_semantic_hash": "3377094269176886a3fea9fd1dbf881f51effdb0f353c5ca759bc9642866841c",
+          "source_semantic_hash": "2d086c26e5f334a791de4d16c7b6b2b8901cde2174c2b090a916315a8dad07f8",
           "target_raw_hash": "290d0ae23a74e2dd923c82d6ed8c1fc8b6615e0b40fa510d5e6753b89a6200d8",
           "status": "translated",
           "blocks": [
@@ -9731,14 +9743,15 @@
               7
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "running-scripts-on-the-cloud-with-coiled",
           "source_level": 2,
           "target_level": 2,
           "target_key": "使用-coiled-在云端运行脚本",
-          "source_semantic_hash": "078b1eea0e49dec772682e8cc708647b01dc18ad392f5ba5c0d109938f4259e8",
+          "source_semantic_hash": "19ceee62d2093395909f2791b522309f5913630d4a5000aac1ea05765bc09005",
           "target_raw_hash": "527c87a2cc22c845acc0fc28678529f5973a1c15ac4f62841864f8a776d1eb2a",
           "status": "translated",
           "blocks": [
@@ -9815,13 +9828,14 @@
               17
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
     "guides/integration/dependabot.md": {
       "source": "guides/integration/dependabot.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -9857,8 +9871,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "依赖冷却期",
-          "source_semantic_hash": "035bc1bb79010006e242aa5b0f0d6a64efe9240fae3ca1bd8a81f76e25f899aa",
-          "target_raw_hash": "2a63565f6c79a0ebebec5c36a7e2040984ba2d6fcd32205972b81e353ae0d8d2",
+          "source_semantic_hash": "084051eeacaef6d447cba56019faf2f17b240935167f3880672e1a8bfcd56d7e",
+          "target_raw_hash": "06f06f01e689f7a26cc066907cd02ba25d57d74fd7fa470357e564e707e2d44d",
           "status": "translated",
           "blocks": [
             [
@@ -9874,13 +9888,14 @@
               2
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
     "guides/integration/docker.md": {
       "source": "guides/integration/docker.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -9927,8 +9942,8 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "available-images",
-          "source_semantic_hash": "09fefb999547225bb505496ac32e119ef61263c05d78199a4153bddc6de34859",
-          "target_raw_hash": "5eda93854892dce1a2a11423b3afd4c263a7dd38572352970fa118c530e19f62",
+          "source_semantic_hash": "5971ca313a46c8f2b43de40c5a23b652475b31f5d00406bbcdbda729b11af19f",
+          "target_raw_hash": "1d7dd1860b1edf6a36670f980194ff0c9d02658cd2fdb3e91250ecaca92b9a58",
           "status": "translated",
           "blocks": [
             [
@@ -9967,8 +9982,8 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "installing-uv",
-          "source_semantic_hash": "2bbd5dd49969c8f202a0867a2b9d87a69234299a2a44f1db8efcdc64c8942f8f",
-          "target_raw_hash": "a8c4c4a074eee163a00ba3440cfc8e15876bf9a2a490ba6c6878e4a15374948a",
+          "source_semantic_hash": "e86a12f8d6934ec503650e142fcd49fdbbf3fa1ae9b4e59ddaf68a898147e0e2",
+          "target_raw_hash": "0cdf46e103d7d4fb0b45180382df2429a7182e9dcffb2cb7b1bba335690b58fa",
           "status": "translated",
           "blocks": [
             [
@@ -10286,8 +10301,8 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "intermediate-layers",
-          "source_semantic_hash": "bf4a16a5386d4abce2de13f3e1e3b4a2be479229c05f76a3a0ae6ff9776a8dcc",
-          "target_raw_hash": "3b627a3c2109b4a6dbb90be9acf51f993b09b195ea316f58f40bf73f9e9bd868",
+          "source_semantic_hash": "34260ce97ab420c0b975c9a0dc98f3d875926923865be778530b1e3ce0e4e662",
+          "target_raw_hash": "dad7d1b5279531f3062f841df50a06e09a2c84ce759e40dfe27b864924493ebc",
           "status": "translated",
           "blocks": [
             [
@@ -10318,8 +10333,8 @@
           "source_level": 4,
           "target_level": 4,
           "target_key": "intermediate-layers-in-workspaces",
-          "source_semantic_hash": "b910d28d8ea19e74fab0654612e723116bd9653598e4ee1f5a676b588a1951f2",
-          "target_raw_hash": "1a8616beeec62eb5bafc5ae01424941df8031f78881eaa1715bc2d544fa774b8",
+          "source_semantic_hash": "cab4360afcb751bfe85edf938cd3a6f2b0a0a0b803b39eefaf2d4f2992cde03d",
+          "target_raw_hash": "53a15d97963feaaf14ae738ee1d91c58446c9aa27a68f044e625fc6f128894d3",
           "status": "translated",
           "blocks": [
             [
@@ -10333,10 +10348,6 @@
             [
               2,
               2
-            ],
-            [
-              3,
-              3
             ]
           ],
           "manual_drift": false
@@ -10346,8 +10357,8 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "non-editable-installs",
-          "source_semantic_hash": "6cb0f9133c05887c6dc8f6a536c2db3e4190a2c95b8ece5914b440a43b97cf67",
-          "target_raw_hash": "02a63662c8863b62ba7323fc023b1aeee0a90d112bc50919582d2a58e63ad87a",
+          "source_semantic_hash": "1e6ec7819f3dc574cf36bb048617a9009a071a43cfbdcc5ba7b9557ec63add21",
+          "target_raw_hash": "be0bae0067ca8be8c6c834ebc61d13b5ab1c55ab287c65fd2a412319df203692",
           "status": "translated",
           "blocks": [
             [
@@ -10409,7 +10420,7 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "installing-a-package",
-          "source_semantic_hash": "5afb9af1c37b7c141619d0dbb4b7a1733dcf76bff1758b2025b039a69772042c",
+          "source_semantic_hash": "ca9a70a4457ace367420047cbaa5f6ee64f615ecbac8ea013c00eded1c2d75b9",
           "target_raw_hash": "1271aef977075e6c639b4975783d1d21ab686dbf1bd03b15d2bb7829607e430f",
           "status": "translated",
           "blocks": [
@@ -10493,8 +10504,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "verifying-image-provenance",
-          "source_semantic_hash": "16747ad8675fba4e450666bb0945950726401c7fd074fbce7a93bb66c9fb0d40",
-          "target_raw_hash": "abe4d27fee08ade2191a9369b56bf3892816c41eeb239ddacea2fd514a9d5629",
+          "source_semantic_hash": "2b9dec3cccc462cc9b9b15f8e34c2d85b528bb3a32be07eb0d38fa7427aed420",
+          "target_raw_hash": "9c57f98bc422cdad654dd4f73b894b673676960e30d85360eeeb6ab24e404329",
           "status": "translated",
           "blocks": [
             [
@@ -10532,7 +10543,7 @@
     },
     "guides/integration/fastapi.md": {
       "source": "guides/integration/fastapi.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -10560,8 +10571,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "migrating-an-existing-fastapi-project",
-          "source_semantic_hash": "a311fc697cf0f9d3fe45259858abe80af46a82f19756ba5ab6a0e660446e0f33",
-          "target_raw_hash": "d73ce682ad85d6902b27c99beee3dcc884214c757e0ae31d9c49f398bb7e503d",
+          "source_semantic_hash": "10c98dcc75e3dcaa3aaf6e3e0afeb4a5d1bc23c59490698afde66c8b7f115c74",
+          "target_raw_hash": "0f5ee459f6da67f9a1f4f7cc974e51d7778970e9ad6a1dcdaa1c7a598f16d890",
           "status": "translated",
           "blocks": [
             [
@@ -10625,7 +10636,8 @@
               14
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "deployment",
@@ -10675,7 +10687,7 @@
     },
     "guides/integration/github.md": {
       "source": "guides/integration/github.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -10694,8 +10706,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "installation",
-          "source_semantic_hash": "d12d2ed173189a179dfe73f4964f858953f173edebcff05b6e37b5ded52a2ef3",
-          "target_raw_hash": "f115e95ed579cee3c70cb9e32fc1b7f13433d8c154c14b1a7eebbcc4777ede57",
+          "source_semantic_hash": "25be645483435a76f84d65bd8db010b59a8fcadf27887c90af2abf22b36a9759",
+          "target_raw_hash": "e979cde67629c4f641f205c362094ea626a047a4e1e355350858f1c4ec014db7",
           "status": "translated",
           "blocks": [
             [
@@ -10717,6 +10729,10 @@
             [
               4,
               4
+            ],
+            [
+              5,
+              5
             ]
           ],
           "manual_drift": false
@@ -10726,8 +10742,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "setting-up-python",
-          "source_semantic_hash": "83bb159f2cb0f2447301bd40ab66b138b8ced96a7f2968305b8bad35e42b6772",
-          "target_raw_hash": "a0bd34473ee6a9c7e209cd2a047557cdbaa25824222798ce742e609e2839264f",
+          "source_semantic_hash": "a959922ef940f8c6958b3c9270e69265dfd9d2c1ed1a97551d8119d7438ae742",
+          "target_raw_hash": "81150d42d43bf7142348fa008c61d16a3cabea44f916d81c83a70f0a4fed5cc3",
           "status": "translated",
           "blocks": [
             [
@@ -10770,8 +10786,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "multiple-python-versions",
-          "source_semantic_hash": "0d26cef45e1ac041b4236304b5688d20e4ae807d5e58e21b6dcf058b2c8eb2a6",
-          "target_raw_hash": "52fc6ac3c64706044be3a77dbfca651192bcb287845420a65bf694b86f0cd60e",
+          "source_semantic_hash": "bd5c1744ea22db5e3cb852648f38dfc07e8f042268ead99bb68882a589fbec08",
+          "target_raw_hash": "8e3e02ae8ec8785c505ea27cc0856d2e9eca00b517bc11fa6273d6ce68ae8da8",
           "status": "translated",
           "blocks": [
             [
@@ -10798,8 +10814,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "syncing-and-running",
-          "source_semantic_hash": "caf8fb271c5b10020e05da5f5b4a81de593c27cb7004d54fbca747f7e8d32c57",
-          "target_raw_hash": "03aaa997008c9373d3522302231c72c08246736a3dc50cacbb12a357d881b808",
+          "source_semantic_hash": "91f8f0fb3a13ec1d74b874ad0c5072f0b625d8e74c7538a3c2ec13a3665e1af6",
+          "target_raw_hash": "aa1e4e72334667723282106a6b74379ce1277f47849868f4bbb32026156d3284",
           "status": "translated",
           "blocks": [
             [
@@ -10822,8 +10838,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "caching",
-          "source_semantic_hash": "b2307f0fd0fc3236d981d12d17eeb3b520e9b589932585ae7be5df6461b27732",
-          "target_raw_hash": "03db003a44a3367e744c0367409538b6b861953a59bbd9f3cf7bec715bd1e94f",
+          "source_semantic_hash": "a6a54d2b6eb885a9f763abb8889e86f8d8700a57eb79d0525a1ecc4f08c26a5e",
+          "target_raw_hash": "4520de6931f661ea7188c753ac653e27071545e9075c7326a44e4d0681c4fa05",
           "status": "translated",
           "blocks": [
             [
@@ -10866,7 +10882,7 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "using-uv-pip",
-          "source_semantic_hash": "f3b3a4c24952a4203bc52fb56ee256fed4e823e99b39612253a760fd875cd139",
+          "source_semantic_hash": "39c308fae700ed50e040967c089c0df9539a8ba4aa1e93611325df2a01ac167e",
           "target_raw_hash": "39b886e463a15a34ebc2c6f41c1123b9bb31f2f081454a661bf9d85d7e166a1a",
           "status": "translated",
           "blocks": [
@@ -10950,66 +10966,17 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "publishing-to-pypi",
-          "source_semantic_hash": "9ee158a012959c19389f68af3a3555f27971e2a6f0399a14f450c6e372f52bae",
-          "target_raw_hash": "4e08acce2b7aae23ee31d991a84c660dc743661a6fa70a2c87dde4544d098b45",
+          "source_semantic_hash": "d39255bc2abab438a44f6d4c28fd764c312bdeac424381374c34b728fc820d5c",
+          "target_raw_hash": "bbfc3aadf26e1f376125ee987b3c736e1b48a92b95b1be8d7704f43d1425e2b5",
           "status": "translated",
-          "blocks": [
-            [
-              0,
-              0
-            ],
-            [
-              1,
-              1
-            ],
-            [
-              2,
-              2
-            ],
-            [
-              3,
-              3
-            ],
-            [
-              4,
-              4
-            ],
-            [
-              5,
-              5
-            ],
-            [
-              6,
-              6
-            ],
-            [
-              7,
-              7
-            ],
-            [
-              8,
-              8
-            ],
-            [
-              9,
-              9
-            ],
-            [
-              10,
-              10
-            ],
-            [
-              11,
-              11
-            ]
-          ],
+          "blocks": [],
           "manual_drift": false
         }
       ]
     },
     "guides/integration/gitlab.md": {
       "source": "guides/integration/gitlab.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -11028,8 +10995,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "使用-uv-镜像",
-          "source_semantic_hash": "ba86b73e192ef9a9c121ec6bc073fb840ac6500bff8f3a65a4728678726dc139",
-          "target_raw_hash": "d536e0da15277e092f252d3ae0138fb8478ce07bf59b403840f43fc507b82750",
+          "source_semantic_hash": "5a74febd258487345fcb82f68591d231617e3d21e1b08a06b1f257a0830ea9ae",
+          "target_raw_hash": "7f69a258e9a7f046685ff4adfc7c214319a9f0b1d16e3251ee9e2e5ae19f38bc",
           "status": "translated",
           "blocks": [
             [
@@ -11045,7 +11012,8 @@
               2
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "caching",
@@ -11080,7 +11048,7 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "使用-uv-pip",
-          "source_semantic_hash": "0b1368568fd1464458b108d2fc2f2d236742cbc6017880add2d2436692a55cde",
+          "source_semantic_hash": "71f1225d874af1bee2e769fa93f2697cad847a9a2649aae986aeb3d2cac513bf",
           "target_raw_hash": "29e859f7c5fc3c25b2bb5c7beb77ee11481cb2efab44a311035d621412ad6c82",
           "status": "translated",
           "blocks": [
@@ -11109,13 +11077,14 @@
               5
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
     "guides/integration/google.md": {
       "source": "guides/integration/google.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -11151,8 +11120,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "使用-google-访问令牌进行身份验证",
-          "source_semantic_hash": "d8798b101051d5e1ebafb7e5025308a48073829117755d71c0c02e993c67727a",
-          "target_raw_hash": "1b3aaba00998c9bb0839849fedffb5b688dd4f2c83db436aa63f003e27f6bb73",
+          "source_semantic_hash": "8be6031d7d23a65c759df0e48fd5c1ae3f13c09966472f2148faebdfef78ad49",
+          "target_raw_hash": "aae30793cb358fcb62135ba5be957e1fc8b275f1600edc87f016d208434aab47",
           "status": "translated",
           "blocks": [
             [
@@ -11184,7 +11153,8 @@
               6
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "authenticate-with-keyring-and-keyrings.google-artifactregistry-auth",
@@ -11274,7 +11244,7 @@
     },
     "guides/integration/index.md": {
       "source": "guides/integration/index.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -11282,7 +11252,7 @@
           "source_level": 1,
           "target_level": 1,
           "target_key": "集成指南",
-          "source_semantic_hash": "b95b5b7dc6e98e417e0b0d1653bd7db8453ec301efc90265aff36a06d6e25a4d",
+          "source_semantic_hash": "7e73c94ad020e4d2085324c614b100640fe2da2a13eb6628b9ff497b545987c1",
           "target_raw_hash": "0a16e9817ea376ffadd932bef09c92a266b9e187b124a16f536558e0e9289e63",
           "status": "translated",
           "blocks": [
@@ -11299,13 +11269,14 @@
               2
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
     "guides/integration/jfrog.md": {
       "source": "guides/integration/jfrog.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -11373,7 +11344,7 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "发布包",
-          "source_semantic_hash": "fb2ecaec0495fb58a04c6910f6e616268bcd8abe22dd3d010fa7381385f69639",
+          "source_semantic_hash": "01a5b1cff1432527a7f3cacb354f4c3a2c6336150f9c6c0fce8075d00034fbcb",
           "target_raw_hash": "20b0923d92445c7a01edf36adb6843c0689b6135ab04e56e85d097c0e9d2cc37",
           "status": "translated",
           "blocks": [
@@ -11410,13 +11381,14 @@
               7
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
     "guides/integration/jupyter.md": {
       "source": "guides/integration/jupyter.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -11520,8 +11492,8 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "不使用内核安装包",
-          "source_semantic_hash": "8e46804faff0e46518b9f06cdc9bc76559c7607d44a7e79ddc4074ca383745e1",
-          "target_raw_hash": "e31f861702819b1d4196867b0fcec6ee4b1d580ef650e6e9bcc98658ec05d09e",
+          "source_semantic_hash": "85f9c356e032cc471d6df5e770207cf1878fbd5481d2ae752dcd98ed9251b478",
+          "target_raw_hash": "6987e0b52ea7bd94a7b869f44a949cf8829f183ba2cbbfefa078553881fc8a99",
           "status": "translated",
           "blocks": [
             [
@@ -11553,7 +11525,8 @@
               6
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "using-jupyter-as-a-standalone-tool",
@@ -11822,7 +11795,7 @@
     },
     "guides/integration/pre-commit.md": {
       "source": "guides/integration/pre-commit.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -11830,8 +11803,8 @@
           "source_level": 1,
           "target_level": 1,
           "target_key": "在-pre-commit-中使用-uv",
-          "source_semantic_hash": "b168bc2b1c16f51e6c29fb100865aa238ca85c85e3e40a23295296bcc19681c8",
-          "target_raw_hash": "411b7d236fbef1b72edf95e80d6955d5bc6b7ca2535770c670cc3d5e45ece4f7",
+          "source_semantic_hash": "cc74c303faa4f6a7a711e63c0358d91f1b6b48defafabfffc923079c2d160506",
+          "target_raw_hash": "fcb8bb25d4e328657775cc7ae24363c5c7d67cbb955acafbb1532a76ac978375",
           "status": "translated",
           "blocks": [
             [
@@ -11883,13 +11856,14 @@
               11
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
     "guides/integration/pytorch.md": {
       "source": "guides/integration/pytorch.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -11957,91 +11931,10 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "使用-pytorch-索引",
-          "source_semantic_hash": "9a52241586784b7a9547810a329c60935ba4a5e3f14ee40818ab83deb455e12f",
-          "target_raw_hash": "34a2595cb8be47384e3cc72d47ce55ca2c544b0a17b6f0ebf2dca52380619f61",
+          "source_semantic_hash": "d6af21ac0a9260a0ee3bcf350a7c7d5e25277fe569e005f6db8edbb12a03f33c",
+          "target_raw_hash": "ddb8fc5445b2f317f17151596d970a893873274944a4e8f43985c643ffacb202",
           "status": "translated",
-          "blocks": [
-            [
-              0,
-              0
-            ],
-            [
-              1,
-              1
-            ],
-            [
-              2,
-              2
-            ],
-            [
-              3,
-              3
-            ],
-            [
-              4,
-              4
-            ],
-            [
-              5,
-              5
-            ],
-            [
-              6,
-              6
-            ],
-            [
-              7,
-              7
-            ],
-            [
-              8,
-              8
-            ],
-            [
-              9,
-              9
-            ],
-            [
-              10,
-              10
-            ],
-            [
-              11,
-              11
-            ],
-            [
-              12,
-              12
-            ],
-            [
-              13,
-              13
-            ],
-            [
-              14,
-              14
-            ],
-            [
-              15,
-              15
-            ],
-            [
-              16,
-              16
-            ],
-            [
-              17,
-              17
-            ],
-            [
-              18,
-              18
-            ],
-            [
-              19,
-              19
-            ]
-          ],
+          "blocks": [],
           "manual_drift": false
         },
         {
@@ -12089,7 +11982,7 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "使用可选依赖配置加速器",
-          "source_semantic_hash": "e053dc4e547612db4fadc1745e8aea36d0cd654fc30b11dace8118763329359d",
+          "source_semantic_hash": "48d9ad48514fe0dae4db6e454c92d84ec8a17ba506c1bc30c3084d9064e6e6e4",
           "target_raw_hash": "479f4c4490e32875fb9fffb791f37cb396407dd96266661ddbe00f3828dcadd8",
           "status": "translated",
           "blocks": [
@@ -12113,12 +12006,60 @@
           "manual_drift": false
         },
         {
+          "key": "installing-gpu-enabled-pytorch-extensions",
+          "source_level": 2,
+          "target_level": 2,
+          "target_key": "installing-gpu-enabled-pytorch-extensions",
+          "source_semantic_hash": "c1940a28ea574b345d295e2535aaefa174fb070948dd017028efce327fa226ea",
+          "target_raw_hash": "9f967d315fa0894743b3912b9bb9ae10efc120cf5d32f76187331921f82116f0",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              8
+            ]
+          ],
+          "manual_drift": false
+        },
+        {
           "key": "the-uv-pip-interface",
           "source_level": 2,
           "target_level": 2,
-          "target_key": "uv-pip-接口",
+          "target_key": "the-uv-pip-interface",
           "source_semantic_hash": "2a5b429975977123aa9030e94bd34fd18c20b54948fba32fb87ee1ba905e017e",
-          "target_raw_hash": "4a33d7eb46e589e662a1d52be1658adf4d4667f21aa90e900a9af785059f6a95",
+          "target_raw_hash": "ac4f00815f41c9529fe92dc87124770cb12a6dcfd06f6c515ad931fc034676e6",
           "status": "translated",
           "blocks": [
             [
@@ -12148,9 +12089,9 @@
           "key": "automatic-backend-selection",
           "source_level": 2,
           "target_level": 2,
-          "target_key": "自动后端选择",
+          "target_key": "automatic-backend-selection",
           "source_semantic_hash": "f6010563070fa2a3e96daeb027bc6cbc5cebdb76a38cbc6ef1501fc2c9393476",
-          "target_raw_hash": "095fb4507f4cd44491ee36af33ab08f651ff8a167c9e3182da6e64339c41f2bf",
+          "target_raw_hash": "c951a851f5719021e33e325516bef8c311e00388a645b8db5cb66382e7e2f71f",
           "status": "translated",
           "blocks": [
             [
@@ -12184,7 +12125,7 @@
     },
     "guides/integration/renovate.md": {
       "source": "guides/integration/renovate.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -12236,8 +12177,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "内联脚本元数据",
-          "source_semantic_hash": "fff637b06b849fac4cf140a0bdb86fa5299ed80b1307c65e510978c30835de49",
-          "target_raw_hash": "444f6225792d68d149e25bdec54e63069a8c0a5800a79c29c1f212e0cde91c60",
+          "source_semantic_hash": "cc8c2bfdae2e8f7f01886e9fae5a762c1bb5c5da10201df47c72befee6a5d601",
+          "target_raw_hash": "8150bb5545627b0cd4e1320e9d27ef86c3ff7e44a4fef62479b6081c5189bd61",
           "status": "translated",
           "blocks": [
             [
@@ -12257,14 +12198,15 @@
               3
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "dependency-cooldown",
           "source_level": 2,
           "target_level": 2,
           "target_key": "依赖冷却期",
-          "source_semantic_hash": "8eeba44323ed150676c8c085ad22ca35362b32a5949470e06cc064510df0bdeb",
+          "source_semantic_hash": "ce8292bc6d197f99b91133597ea896048e53cdec3235af05d901a3293f73d198",
           "target_raw_hash": "bc7fce812bd31dc0fb1109401a55453b01eb6d3b393638eac92cde01b1bd3d87",
           "status": "translated",
           "blocks": [
@@ -12281,7 +12223,8 @@
               2
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
@@ -12322,7 +12265,7 @@
     },
     "guides/migration/pip-to-project.md": {
       "source": "guides/migration/pip-to-project.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -12413,8 +12356,8 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "requirements-files",
-          "source_semantic_hash": "52cfb73be2a514939f1854778ea4b42fc4dbe945f5f6bb249647d27c5afc04ad",
-          "target_raw_hash": "167944ae59f10d45b5a2716bc36c267f8c587f2f1a5853fdcd0141a232e39793",
+          "source_semantic_hash": "068ea950a251b0548ca033d815ae57d1eb74485164237dd8d54f1d9cbc4e5e18",
+          "target_raw_hash": "5bb7dc786a4a74f643345b07c4e4ddd3c6a51c10abac0a6b7e3faf5f868e7d21",
           "status": "translated",
           "blocks": [
             [
@@ -12490,15 +12433,16 @@
               17
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "development-dependencies",
           "source_level": 3,
           "target_level": 3,
           "target_key": "development-dependencies",
-          "source_semantic_hash": "2bf36beb625eb56cf4c067708bdec7233774ceab22310b3ed571bd64e9444435",
-          "target_raw_hash": "200cde0d1128031e11205317010b3a2751724f8cfe7908d90f80cb6e785274fe",
+          "source_semantic_hash": "02c5db822a384edffc67e9f8e7c923a889550a981d58551f956324049441dd64",
+          "target_raw_hash": "024fde20c9dcb90075d69ff45f7aef38a8d60e048b8a6635f7392b4338a0cfd0",
           "status": "translated",
           "blocks": [
             [
@@ -12534,15 +12478,16 @@
               7
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "platform-specific-dependencies",
           "source_level": 3,
           "target_level": 3,
           "target_key": "platform-specific-dependencies",
-          "source_semantic_hash": "8f4eb87a71ff4fcdff0b5ef0aa2f446d584b168110174aef02deeb3e8cb0e457",
-          "target_raw_hash": "75f81ad940eaed82c39c1e33c38e8354b3727062dcbf23a9a811811807f8b4ed",
+          "source_semantic_hash": "6baf3710cd76b5f7b2f8f98ede572bae5b5cf3dac70f659987b86743ce26fd2e",
+          "target_raw_hash": "376e267085307ac5b50cb2716aeb83dae533a648c5563f81e69177fb9d8db0d9",
           "status": "translated",
           "blocks": [
             [
@@ -12586,7 +12531,8 @@
               9
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "migrating-to-a-uv-project",
@@ -12636,7 +12582,7 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "the-uv-lockfile",
-          "source_semantic_hash": "944d571d0ca7102dd9d6ce1d01e44acc4f6efa2223b69b35fb9215127cbd83b3",
+          "source_semantic_hash": "f80a1d94916688533f17f7d7325fd7cc38ce73146a5e944433c054b4783c99b5",
           "target_raw_hash": "2cb8c23fbf1462f9c7adbfcaa2bf46072c95394771ae4f80c348c5db2e8df00e",
           "status": "translated",
           "blocks": [
@@ -12669,7 +12615,8 @@
               6
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "importing-requirements-files",
@@ -12720,8 +12667,8 @@
           "source_level": 4,
           "target_level": 4,
           "target_key": "importing-platform-specific-constraints",
-          "source_semantic_hash": "3b539c43c1fe019fac62368ab8c92538e2d1b879e0e5390e636832248890b4e0",
-          "target_raw_hash": "14d2e08d8517e166f74e2c8d1ca38532593e0b4e1d38bbf66fde443261f5d531",
+          "source_semantic_hash": "64e25e735d1ed4de0696e352b969cecd264131c209bd6011e30d05f10630fc0a",
+          "target_raw_hash": "f8b7e061806d5a418a7eb5e3e916944512f7c1d5e2c3d15519deda8cda5356b8",
           "status": "translated",
           "blocks": [
             [
@@ -12769,7 +12716,8 @@
               10
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "importing-development-dependency-files",
@@ -12816,8 +12764,8 @@
           "source_level": 4,
           "target_level": 4,
           "target_key": "importing-dependency-sources",
-          "source_semantic_hash": "823e1ae8c90df04797bc4a7232735218533484339ad07f761419f991cb260255",
-          "target_raw_hash": "f1e88199be9382357f8622fc23afee08701cff1738acda5a7ffad7d804a6569e",
+          "source_semantic_hash": "1fb384cd39ae76db3ed4cebb8fb9785328bb59e0eafe37e81fb16655a2cbfc9b",
+          "target_raw_hash": "a8186d8a25665793d3eedaa5b351a43b663bbe6446a31c05a31f1e4206fb7c2b",
           "status": "translated",
           "blocks": [
             [
@@ -12837,7 +12785,8 @@
               3
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "project-environments",
@@ -12899,7 +12848,7 @@
     },
     "guides/package.md": {
       "source": "guides/package.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -12923,8 +12872,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "preparing-your-project",
-          "source_semantic_hash": "ef1e0780ab83482167ce4d52606fd9b86f16066cd3849f6951ddd996a7e9bd23",
-          "target_raw_hash": "3269df0f9f6427cb7ed8ed8458994d5b7e1c1a1ab274370954155979a8ccaeef",
+          "source_semantic_hash": "1012f1f68c04f251859d69dc6be238dc83049688048b4b69c7630f9e4768ae5e",
+          "target_raw_hash": "47cf3259fe2337396ed1dba446d01bd5e427308bc4789e100ce467523fd6d1cf",
           "status": "translated",
           "blocks": [
             [
@@ -12940,7 +12889,8 @@
               2
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "building-your-package",
@@ -12979,8 +12929,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "updating-your-version",
-          "source_semantic_hash": "467be79bc83ef867d2a365c5baa079426c874a5c93f8f5ef31a579ae413c30e9",
-          "target_raw_hash": "beccf18fbafeafc222b6e2274b8fc5287bdb446849124618fbe28015878363ce",
+          "source_semantic_hash": "3c370bae73d53568b2b9b78ae6ae99485c5985af4e679e5e4cffa0ed4785e28f",
+          "target_raw_hash": "b33e8ba1705b39ef4360f0d15d70550ac8283569b4352b24e45b368c83901faf",
           "status": "translated",
           "blocks": [
             [
@@ -13052,15 +13002,16 @@
               16
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "publishing-your-package",
           "source_level": 2,
           "target_level": 2,
           "target_key": "publishing-your-package",
-          "source_semantic_hash": "1c53b901787dd7c597594f7226e6c9bc7065e7d91640318f154e9f67531b6008",
-          "target_raw_hash": "8f5d4caa3b38c65fcc69ca9ec4b11797c9e6f1ef3adbaea20f66cc6cd9f57379",
+          "source_semantic_hash": "c0f529aee1325359d3a2199fa9bb53cd15621930dd2d7307dc38dc3041de66e2",
+          "target_raw_hash": "c8c5d3361212107381051fc6710f817372c8421adb52e7f0fa7c23bc735924e8",
           "status": "translated",
           "blocks": [
             [
@@ -13100,7 +13051,8 @@
               8
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "uploading-attestations-with-your-package",
@@ -13186,7 +13138,7 @@
     },
     "guides/projects.md": {
       "source": "guides/projects.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -13210,8 +13162,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "creating-a-new-project",
-          "source_semantic_hash": "3aae5b2e12ebfcfe5b990381d5083bbc0efdb66bdb30ec08347f14dfb6f28293",
-          "target_raw_hash": "ec4f0947865e160a50b913ce2e28ed03dd4435ff70da8ba5aa195e413bdb32c2",
+          "source_semantic_hash": "93bfc5fa0814244fb2c5a1851dc826350cf85aef14c917352347de169b443f43",
+          "target_raw_hash": "9f541dd018d2aede7deba3754c391b734791148589dbd727f26c2774609fd131",
           "status": "translated",
           "blocks": [
             [
@@ -13247,15 +13199,16 @@
               7
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "project-structure",
           "source_level": 2,
           "target_level": 2,
           "target_key": "project-structure",
-          "source_semantic_hash": "ab783446b3400b4cdf0eb2ff3bfe66d1ec0df05629702af33a62557dae310e52",
-          "target_raw_hash": "b4f3d572dc58780186d9ba08224348e4680083c4a747c3c7991b01fd5436a16d",
+          "source_semantic_hash": "7e75198c014cc998b75ead37f6f0fb0165635a473f922c4278804229700e34fc",
+          "target_raw_hash": "68dc94a58ea1caacb5f3aba18f17f9c98762f915abb1d2af085ce524bbf5b003",
           "status": "translated",
           "blocks": [
             [
@@ -13271,15 +13224,16 @@
               2
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "pyproject.toml",
           "source_level": 3,
           "target_level": 3,
           "target_key": "pyproject-toml",
-          "source_semantic_hash": "8f6e553cda39be710e58f8ad8d8fb7734c7a46c51628b6034229cae4467187a9",
-          "target_raw_hash": "ba2ac98f2a48dc42d0e1fd45fe1c3a11f820f5412914f20bb9f0576698fac5b2",
+          "source_semantic_hash": "642b6aa76622da338baefb9f05131dd7ab9d645519ad58898f700acc709b76e9",
+          "target_raw_hash": "23efbd4f29be4511c06ce9d37c9a44c473c8178d92688117f89a9313eabafafc",
           "status": "translated",
           "blocks": [
             [
@@ -13303,7 +13257,8 @@
               4
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "python-version",
@@ -13538,8 +13493,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "building-distributions",
-          "source_semantic_hash": "b9ed8fb2a2b588656302c4037ca207a16086828aa7892d65739a59da107d56a1",
-          "target_raw_hash": "203663da2bd072c958e7cab9db87a17c0c9d1a00ed8998c595eede59e808acb4",
+          "source_semantic_hash": "77ac2e154f1553da7c658b74aed93b9960242f5b9271cee47838747ce00732ee",
+          "target_raw_hash": "8aedce33d3b3f480906e8626d38fac4fe542e8ea3bb532bc7353b7eb47f31a1a",
           "status": "translated",
           "blocks": [
             [
@@ -13559,7 +13514,8 @@
               3
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "next-steps",
@@ -13585,7 +13541,7 @@
     },
     "guides/scripts.md": {
       "source": "guides/scripts.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -13693,7 +13649,7 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "running-a-script-with-dependencies",
-          "source_semantic_hash": "547d0b78383f4276c568b96b265872e1982fc1e24c412db2cc036e82a7fd528b",
+          "source_semantic_hash": "5d348bc91162645134ea9e09b4400070643c8a71b1393c8c32393953e83f2c05",
           "target_raw_hash": "2f7c31180be12cc19da4b212868e3477b03584e1ec72ce9ef3d07bd86d34cf8e",
           "status": "translated",
           "blocks": [
@@ -13742,7 +13698,8 @@
               10
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "creating-a-python-script",
@@ -13829,7 +13786,7 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "using-a-shebang-to-create-an-executable-file",
-          "source_semantic_hash": "4aacbf69382be5c18959466c80e66c19b6735cd569ba7f485d7730e037f69208",
+          "source_semantic_hash": "1649a907220f6c23d834dff766626ee53c6ccb204bbb97d284306e12b9a1b400",
           "target_raw_hash": "c84e41840b9bc98de9f392c7e10b33884ee4d78fbeb62c61f561901fea76cc4e",
           "status": "translated",
           "blocks": [
@@ -13862,7 +13819,8 @@
               6
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "using-alternative-package-indexes",
@@ -14052,7 +14010,7 @@
     },
     "guides/tools.md": {
       "source": "guides/tools.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -14296,7 +14254,7 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "installing-tools",
-          "source_semantic_hash": "a174014de40e675559087f490d7b9709fce152d2fffb06f3943175eba33531aa",
+          "source_semantic_hash": "248cd50e8a9a83f7d4942c6df1cfded236fa0e91859c34de8d49b80b8c785023",
           "target_raw_hash": "7aebcd62f2a57d0cae93516b765503b8a505e48c07d77482473d07db5f75107e",
           "status": "translated",
           "blocks": [
@@ -14393,15 +14351,16 @@
               22
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "upgrading-tools",
           "source_level": 2,
           "target_level": 2,
           "target_key": "upgrading-tools",
-          "source_semantic_hash": "4fa8b0f7709a68e8a795ac750e0e8051134cb2a1229b524ad7fff1903c17b3a4",
-          "target_raw_hash": "d4f1c0ceddfda79c0e58a143aaf987e6efb427786b839f876131c59bc28b4b3a",
+          "source_semantic_hash": "77baeb0f9fbeb6d659a02e8c2a62afbd9b82a683d32b37d70d4b106c43b51523",
+          "target_raw_hash": "2e2421b1244dee7dd55647b35128dfbba7d91fc3b9fcc4d44f9493b38740fca2",
           "status": "translated",
           "blocks": [
             [
@@ -14433,7 +14392,8 @@
               6
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "requesting-python-versions",
@@ -14484,8 +14444,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "legacy-windows-scripts",
-          "source_semantic_hash": "ec3a6da5f7c179e675e15506dae1ff88c20c2e8c33c6eff42e95a64befc98c86",
-          "target_raw_hash": "b64d445d5fbce13ca5b5edec158628ddb9c869d18d4acaf28d9a72752d7b9a5a",
+          "source_semantic_hash": "8bfe9185773e1a9f2bad001048da17c6699832a3f6619a0debb4a441d83b4659",
+          "target_raw_hash": "b484a94c1e39f39801c4baa21e20abb6b96c6c3bda4af9ad6d6923a7df0d931b",
           "status": "translated",
           "blocks": [
             [
@@ -14513,7 +14473,8 @@
               5
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "next-steps",
@@ -32352,5 +32313,5 @@
       ]
     }
   },
-  "source_ref": "0.11.23"
+  "source_ref": "0.13.15"
 }

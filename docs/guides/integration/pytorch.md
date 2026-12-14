@@ -109,7 +109,7 @@ dependencies = [
 
 我们建议使用 `explicit = true`，以确保该索引仅用于 `torch`、`torchvision` 和其他 PyTorch 相关包，而不是像 `jinja2` 这样的通用依赖项，后者应继续从默认索引 (PyPI) 获取。
 
-接下来，更新 `pyproject.toml` 将 `torch` 和 `torchvision` 指向所需的索引：
+<!-- TODO(tk): 等 index-by-name 稳定后，展示 `uv add --index <name>`。 -->
 
 === "仅 CPU"
 
@@ -403,7 +403,36 @@ explicit = true
 
     由于 GPU 加速构建版本在 macOS 上不可用，当启用 `cu130` extra 时，上述配置将在 macOS 上安装失败。
 
-## `uv pip` 接口
+## 安装支持 GPU 的 PyTorch 扩展 {#installing-gpu-enabled-pytorch-extensions}
+PyTorch 生态系统中的许多包都包含 GPU 扩展，这些扩展是针对特定的 CUDA 与 PyTorch 版本组合编译的。从源码构建这些包通常需要访问 CUDA 开发工具包以及额外的构建配置。
+
+[Astral GPU 索引](https://wheels.astral.sh/)为 `flash-attn`、`deepspeed`、`deep-gemm`、`torch-scatter` 和 `vllm` 等包提供预构建的 wheel，覆盖多种 Python、CUDA 和 PyTorch 版本。
+
+要从该索引安装适用于 CUDA 12.8 的 `flash-attn`，请运行：
+
+```console
+$ uv add flash-attn --index astral-cu128=https://wheels.astral.sh/simple/cu128/
+```
+
+该命令会将 `flash-attn` 添加到项目依赖项，配置 Astral GPU 索引，并将 `flash-attn` 固定到该索引。
+
+与 PyTorch 索引一样，设置 `explicit = true` 可将 Astral GPU 索引限制为仅用于显式固定到该索引的包：
+
+```toml title="pyproject.toml"
+[tool.uv.sources]
+flash-attn = { index = "astral-cu128" }
+
+[[tool.uv.index]]
+name = "astral-cu128"
+url = "https://wheels.astral.sh/simple/cu128/"
+explicit = true
+```
+
+每个 Astral GPU 索引都针对特定的 CUDA 版本，其 wheel 也是为特定的 PyTorch 版本构建的。例如，本地版本为 `+cu.12.8.torch.2.11` 的 wheel 是为 CUDA 12.8 和 PyTorch 2.11 构建的。请选择与你的 Python 版本、平台、CUDA 版本和 PyTorch 安装相匹配的索引和 wheel。
+
+有关可用的包、CUDA 版本和 PyTorch 版本，请参阅 [Astral GPU 索引](https://wheels.astral.sh/)。
+
+## `uv pip` 接口 {#the-uv-pip-interface}
 
 虽然上述示例侧重于 uv 的项目接口（`uv lock`、`uv sync`、`uv run` 等），但 PyTorch 也可以通过 `uv pip` 接口安装。
 
@@ -419,7 +448,7 @@ $ pip3 install torch torchvision torchaudio --index-url https://download.pytorch
 $ uv pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
 ```
 
-## 自动后端选择
+## 自动后端选择 {#automatic-backend-selection}
 
 uv 支持通过 `--torch-backend=auto` 命令行参数（或 `UV_TORCH_BACKEND=auto` 环境变量）自动选择适当的 PyTorch 索引，如下所示：
 
