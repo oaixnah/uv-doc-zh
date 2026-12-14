@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import difflib
+import fnmatch
 import json
 import os
 import re
@@ -39,6 +40,7 @@ from lib.sections import (
     Document,
     Section,
     normalize_code,
+    parse_cli_dl,
     parse_document,
     semantic_hash,
     sha256_text,
@@ -173,6 +175,7 @@ def build_page_tasks(
     state: dict,
     base_ref: str,
     files_filter: list[str] | None = None,
+    targets_filter: list[str] | None = None,
 ) -> list[PageTask]:
     tasks: list[PageTask] = []
     for source_path in sorted(source_dir.rglob("*.md")):
@@ -184,6 +187,11 @@ def build_page_tasks(
         old_doc = parse_document(old_text) if old_text else None
         for plan in plans_for_source(source_rel, source_doc, config):
             if plan.kind in {"manual", "source_only"} or not plan.target_rel:
+                continue
+            if targets_filter and not any(
+                fnmatch.fnmatch(plan.target_rel, pattern) or plan.target_rel == pattern
+                for pattern in targets_filter
+            ):
                 continue
             target_path = docs_dir / plan.target_rel
             target_text = target_path.read_text(encoding="utf-8") if target_path.exists() else None
@@ -247,6 +255,66 @@ def ensure_blank_line(text: str) -> str:
     return text + "\n"
 
 
+def translate_cli_dl(
+    translator: Translator,
+    *,
+    source_path: str,
+    target_rel: str,
+    old_raw: str,
+    new_raw: str,
+    target_raw: str,
+    glossary: dict,
+) -> tuple[str, int] | None:
+    """按 <dt id> 条目增量翻译 CLI 参考表；无法解析时返回 None（回退整块翻译）。"""
+    old_entries = {entry.entry_id: entry for entry in parse_cli_dl(old_raw) if entry.entry_id}
+    new_entries = parse_cli_dl(new_raw)
+    target_entries = {entry.entry_id: entry for entry in parse_cli_dl(target_raw) if entry.entry_id}
+    if not new_entries or any(not entry.entry_id for entry in new_entries):
+        return None
+
+    payload_blocks: list[dict] = []
+    for entry in new_entries:
+        old_entry = old_entries.get(entry.entry_id)
+        target_entry = target_entries.get(entry.entry_id)
+        if old_entry and target_entry and old_entry.semantic_hash == entry.semantic_hash:
+            continue
+        payload_blocks.append(
+            {
+                "id": f"cli:{entry.entry_id}",
+                "old_source": old_entry.dd_raw if old_entry else "",
+                "new_source": entry.dd_raw,
+                "old_target": target_entry.dd_raw if target_entry else "",
+            }
+        )
+    translated: dict[str, str] = {}
+    if payload_blocks:
+        result = translator.translate(
+            {
+                "task": "update_blocks",
+                "source_path": source_path,
+                "target_path": target_rel,
+                "glossary": glossary_hits(new_raw, glossary),
+                "blocks": payload_blocks,
+            }
+        )
+        translated = {item["id"]: item["text"] for item in result.get("blocks", [])}
+        if len(translated) != len(payload_blocks):
+            raise RuntimeError("模型返回的 CLI 条目数量与请求不一致")
+
+    parts = ['<dl class="cli-reference">']
+    for entry in new_entries:
+        key = f"cli:{entry.entry_id}"
+        if key in translated:
+            dd = translated[key]
+        elif entry.entry_id in target_entries:
+            dd = target_entries[entry.entry_id].dd_raw
+        else:
+            dd = entry.dd_raw
+        parts.append(f'<dt id="{entry.entry_id}">{entry.dt_raw}</dt><dd>{dd}</dd>')
+    parts.append("</dl>")
+    return "\n".join(parts), len(payload_blocks)
+
+
 def translate_blocks(
     translator: Translator,
     *,
@@ -272,6 +340,34 @@ def translate_blocks(
     )
     payload_blocks: list[dict] = []
     replacements: dict[int, str] = {}
+    cli_translated = 0
+
+    def handle_cli(old_idx: int | None, new_idx: int) -> bool:
+        nonlocal cli_translated
+        new_block = new_source_blocks[new_idx]
+        if new_block.kind != "cli-dl":
+            return False
+        old_block = old_source_blocks[old_idx] if old_idx is not None else None
+        target_block = target_blocks[old_idx] if old_idx is not None and old_idx < len(target_blocks) else None
+        if old_block is not None and old_block.kind != "cli-dl":
+            return False
+        if target_block is not None and target_block.kind != "cli-dl":
+            return False
+        result = translate_cli_dl(
+            translator,
+            source_path=source_path,
+            target_rel=target_rel,
+            old_raw=old_block.raw if old_block else "",
+            new_raw=new_block.raw,
+            target_raw=target_block.raw if target_block else "",
+            glossary=glossary,
+        )
+        if result is None:
+            return False
+        replacements[new_idx] = result[0]
+        cli_translated += result[1]
+        return True
+
     for tag, i1, i2, j1, j2 in matcher.get_opcodes():
         if tag == "equal":
             continue
@@ -283,6 +379,8 @@ def translate_blocks(
                 new_idx = j1 + offset
                 if old_idx >= len(target_blocks):
                     return None
+                if handle_cli(old_idx, new_idx):
+                    continue
                 payload_blocks.append(
                     {
                         "id": f"b{new_idx}",
@@ -294,6 +392,8 @@ def translate_blocks(
                 replacements[new_idx] = ""
         elif tag == "insert":
             for new_idx in range(j1, j2):
+                if handle_cli(None, new_idx):
+                    continue
                 payload_blocks.append(
                     {
                         "id": f"b{new_idx}",
@@ -305,33 +405,36 @@ def translate_blocks(
                 replacements[new_idx] = ""
         else:
             return None
-    if not payload_blocks:
+    if not payload_blocks and not replacements:
         return target_section.body_raw, 0
 
-    payload = {
-        "task": "update_blocks",
-        "source_path": source_path,
-        "target_path": target_rel,
-        "glossary": glossary_hits(new_source.body_raw, glossary),
-        "blocks": payload_blocks,
-    }
-    result = translator.translate(payload)
-    translated = {item["id"]: item["text"] for item in result.get("blocks", [])}
-    if len(translated) != len(payload_blocks):
-        raise RuntimeError("模型返回的块数量与请求不一致")
+    if payload_blocks:
+        payload = {
+            "task": "update_blocks",
+            "source_path": source_path,
+            "target_path": target_rel,
+            "glossary": glossary_hits(new_source.body_raw, glossary),
+            "blocks": payload_blocks,
+        }
+        result = translator.translate(payload)
+        translated = {item["id"]: item["text"] for item in result.get("blocks", [])}
+        if len(translated) != len(payload_blocks):
+            raise RuntimeError("模型返回的块数量与请求不一致")
+        for new_idx, text in list(replacements.items()):
+            if text == "":
+                replacements[new_idx] = translated[f"b{new_idx}"]
 
     body = target_section.body_raw
     lines = body.splitlines(keepends=True)
     insertions: dict[int, str] = {}
     for new_idx in sorted(replacements, reverse=True):
-        text = translated[f"b{new_idx}"]
+        text = replacements[new_idx]
         if new_idx < len(target_blocks):
             block = target_blocks[new_idx]
             new_text = text if text.endswith("\n") else text + "\n"
             lines[block.start_line:block.end_line] = new_text.splitlines(keepends=True)
         else:
             insertions[new_idx] = text
-    # 纯新增块：插到前一个块之后（或 section 开头）
     for new_idx, text in sorted(insertions.items()):
         new_text = text if text.endswith("\n") else text + "\n"
         if new_idx > 0 and new_idx - 1 < len(target_blocks):
@@ -343,7 +446,7 @@ def translate_blocks(
     updated = rewrite_links(updated, target_rel, link_context)
     if BAD_HTML_RE.search(updated):
         raise RuntimeError("译文包含不允许的 HTML")
-    return updated, len(payload_blocks)
+    return updated, len(payload_blocks) + cli_translated
 
 
 def translate_section(
@@ -653,6 +756,7 @@ def main(argv: list[str] | None = None) -> int:
         help="用于读取旧 source 的 git ref；默认取 .upstream/state.json 的 local_base_commit，否则 HEAD",
     )
     parser.add_argument("--files", nargs="*", default=None, help="只处理这些 source 相对路径")
+    parser.add_argument("--targets", nargs="*", default=None, help="只处理匹配这些 docs 相对路径的目标页")
     parser.add_argument("--seed", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--execute", action="store_true")
@@ -688,7 +792,7 @@ def main(argv: list[str] | None = None) -> int:
     link_context = build_link_context(cli_doc, settings_doc, config)
 
     tasks = build_page_tasks(
-        config, source_dir, docs_dir, state, base_ref, args.files
+        config, source_dir, docs_dir, state, base_ref, args.files, args.targets
     )
     stats = summarize(tasks)
     print(f"旧 source 基准: {base_ref}")
