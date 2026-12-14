@@ -2,7 +2,7 @@
   "schema_version": 1,
   "prompt_version": 1,
   "glossary_version": 1,
-  "updated_at": "2026-12-14T09:36:56.362858+00:00",
+  "updated_at": "2026-12-14T11:05:22.265287+00:00",
   "pages": {
     "concepts/authentication/certificates.md": {
       "source": "concepts/authentication/certificates.md",
@@ -24889,7 +24889,7 @@
     },
     "reference/index.md": {
       "source": "reference/index.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -24897,8 +24897,8 @@
           "source_level": 1,
           "target_level": 1,
           "target_key": "reference",
-          "source_semantic_hash": "0d55333fe133b6c36a640a19f0d7f8f34d3994d3951320486ea9346028342914",
-          "target_raw_hash": "eb28a5e9bea2c74a9247c6772f864bf0f4f88b922d71d32b15aa09ec1a413a60",
+          "source_semantic_hash": "b6f8dbdae06a6e127e052207d1c5a8d7df9e683d5bf63793a81dd4a7d83ceb28",
+          "target_raw_hash": "740a05d0c280469f98b89ef3e76c65c6329d904a60bdf83572fe19135aae6019",
           "status": "translated",
           "blocks": [
             [
@@ -24914,7 +24914,8 @@
               2
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
@@ -25038,7 +25039,7 @@
     },
     "reference/internals/metadata.md": {
       "source": "reference/internals/metadata.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -25046,8 +25047,8 @@
           "source_level": 1,
           "target_level": 1,
           "target_key": "工作区元数据workspace-metadata",
-          "source_semantic_hash": "cc322a40d8125e8ac07f745f8e10c1a8af3a5b8d1a7b7b4c21c38627695254b3",
-          "target_raw_hash": "c7485320ed711f1235a8dead34e95bf6eb67f9683321ea8c18cdcd5ea8c8706f",
+          "source_semantic_hash": "5a3755068b222c9737eacfdf8dd5b31fc3e8ce55cc3a9867310cc3e9feeca177",
+          "target_raw_hash": "339f4b74eeb2d1b7f976b4d3d07d2dd5a2b4dedb9073088cf5d50da8ce2c9937",
           "status": "translated",
           "blocks": [
             [
@@ -25093,17 +25094,49 @@
             [
               10,
               10
+            ],
+            [
+              11,
+              11
             ]
           ],
-          "manual_drift": false
+          "new": false,
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
+        },
+        {
+          "key": "installed-packages",
+          "source_level": 2,
+          "target_level": 2,
+          "target_key": "installed-packages",
+          "source_semantic_hash": "377dbde8617baef38afd9e632631a473493d729a7ef87ae02c59cc217c572a5b",
+          "target_raw_hash": "f6b7d2575aca31554d56bab7a0a50692ab941174edb7f8847c7233c25e73953a",
+          "status": "translated",
+          "blocks": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "new": true,
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "handling-multiple-versions-of-a-package",
           "source_level": 2,
           "target_level": 2,
           "target_key": "处理同一包的多个版本",
-          "source_semantic_hash": "93b53c2d6a33fd9d46c701c263642ff71178c6743d47ce4ab9f13af495b2e96a",
-          "target_raw_hash": "76cd448470d4d7ea3f66160ce11dd4227b5920efbcd4bb2a007ec9b87ec15286",
+          "source_semantic_hash": "92918dc73c4f5e55c34fb970d8ad82e1fe360325d91cae7ad8d02e6171d42bdc",
+          "target_raw_hash": "646535ed53b438a3c7701d8d76930f50201197b58b81d4dcf3f9d6b2d67765b7",
           "status": "translated",
           "blocks": [
             [
@@ -25179,15 +25212,17 @@
               17
             ]
           ],
-          "manual_drift": false
+          "new": false,
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "schema",
           "source_level": 2,
           "target_level": 2,
           "target_key": "模式schema",
-          "source_semantic_hash": "6474009a1ff3a6ad014da358e94aa60651d9334140458be9814d30e798e3ab7f",
-          "target_raw_hash": "ca62d395d85449af73091f84e6eea44198cc5b0dd421933cf0da2fbcaf05d339",
+          "source_semantic_hash": "44829e85f2782b056e622af8d308a5715080947687302f704ffc54b76afd3c52",
+          "target_raw_hash": "653a44367e29065f211c6f11b13e47cf8d752dc038f547b809e9275a540958de",
           "status": "translated",
           "blocks": [
             [
@@ -25201,15 +25236,22 @@
             [
               2,
               2
+            ],
+            [
+              3,
+              3
             ]
           ],
-          "manual_drift": false
+          "new": false,
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
-      ]
+      ],
+      "drop_unused": false
     },
     "reference/internals/resolver.md": {
       "source": "reference/internals/resolver.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -25233,7 +25275,7 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "解析器",
-          "source_semantic_hash": "eeccea1929777071cc6a3ca19a8ac16f6e8e82ec94c1797399792fba608e3d17",
+          "source_semantic_hash": "461a7d87fe3ed8b8ae17f7208f8d171bb32b600f2bb0531879052b22ece9b604",
           "target_raw_hash": "4810a1f2eecdaf5e037ff7d9daf6029f455ba82799a5e0e45baf3c7b4f1ad47a",
           "status": "translated",
           "blocks": [
@@ -25266,14 +25308,15 @@
               6
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "forking",
           "source_level": 2,
           "target_level": 2,
           "target_key": "分叉",
-          "source_semantic_hash": "34e96723c58e542769afedeef918ec909df3d863cfdab345cd82518c627208e7",
+          "source_semantic_hash": "c24ae9785a5ec88aebfb724f46d09817ecea2b397201553d60d6e3eb5c465ad4",
           "target_raw_hash": "9559f0ff878f789afe4c343c4a015ef9304a2e9245316f1fab3f6a64ad91d200",
           "status": "translated",
           "blocks": [
@@ -25318,7 +25361,8 @@
               9
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "wheel-tags",
@@ -25365,8 +25409,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "元数据一致性",
-          "source_semantic_hash": "7e0dab545c17e276b5b1a72c5030555238a1a316bf9b7a6b70c44d7539f12d9a",
-          "target_raw_hash": "384eb39ce335d03b4a7aa6170b1337c5941fb12ed0afe5ffa75720ae624ff295",
+          "source_semantic_hash": "33b1cfe507188fca6199df6d1d4a10c317919cb32d60aa6c03767ad28cbbf14b",
+          "target_raw_hash": "561f8e97954eebf88b3b6acae5db9840685a82d20e183d8da5d34d8ade83e63e",
           "status": "translated",
           "blocks": [
             [
@@ -25390,7 +25434,8 @@
               4
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "requires-python",
@@ -25477,7 +25522,7 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "优先级排序",
-          "source_semantic_hash": "5ba3f142474f1b8b9524e0f51111d634a53f9d85c6890487986b0acb73104df7",
+          "source_semantic_hash": "4f90dc8ed2fec4887fd0f1d93c3d634de61b6d01bd5a7dfd3cd9601ca25d5f3b",
           "target_raw_hash": "e639ff0ddae057717233e3f4585341e979b8206791d93b1064b6a97ef9799046",
           "status": "translated",
           "blocks": [
@@ -25506,7 +25551,8 @@
               5
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
@@ -25702,7 +25748,7 @@
     },
     "reference/policies/python.md": {
       "source": "reference/policies/python.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -25721,8 +25767,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "python-版本",
-          "source_semantic_hash": "f178e726e63bca6c2671d32ff845458a8e9e1795155c518f55a4de8b1794d377",
-          "target_raw_hash": "8fa69f90c03dc05b1dfe21796c668d12c3ef0df9881cb6e9c22474415494e22c",
+          "source_semantic_hash": "82322cc69c8a1d840ffe4f380a2b7be0d14aa365d42a618a0ce7ebe039839f2f",
+          "target_raw_hash": "f6ea15ca56ea1faf94768a7c675399826747f554bfd5f91ff309f6a96f521e07",
           "status": "translated",
           "blocks": [
             [
@@ -25758,14 +25804,15 @@
               7
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "python-implementations",
           "source_level": 2,
           "target_level": 2,
           "target_key": "python-实现",
-          "source_semantic_hash": "6306901e759d23d9e00abffa45a19ec3f4902ffe4548ccd4c78bb20b3d57f464",
+          "source_semantic_hash": "2e085ce3af9eccb82705dcadd70206727a37ea011ae66e8b79572d7f775f29ee",
           "target_raw_hash": "f8a8ae1304c1856edcccd0d8b8e139b6a7f5521b15aaedf50abf304685c1ea55",
           "status": "translated",
           "blocks": [
@@ -25806,7 +25853,8 @@
               8
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
@@ -32686,7 +32734,7 @@
     },
     "reference/storage.md": {
       "source": "reference/storage.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -32753,8 +32801,8 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "cache-directory",
-          "source_semantic_hash": "bc3ae0c3e009b4e62d528d40a617d75ec37cd35b2b91cb328de9ba3ec4d65d40",
-          "target_raw_hash": "af4df624219f0b53f09f3759ff61949ba4c58d392e05bfcfc2df5012e03e8199",
+          "source_semantic_hash": "566fb830e3821b937693f22330f2db1aa21faa6caa4577223a30b6983a60a91b",
+          "target_raw_hash": "43fe2b7696b4d9999de6e74232f5510f5ff05a7e91acc1f38bd2c3da1d06d46b",
           "status": "translated",
           "blocks": [
             [
@@ -32770,7 +32818,8 @@
               2
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "persistent-data-directory",
@@ -33064,8 +33113,8 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "project-virtual-environments",
-          "source_semantic_hash": "aed23c9615aa004e0cdba31054a1237d74a8a3f47401a9ccc4e2fb6a595ccc13",
-          "target_raw_hash": "8d3f5987fe5e727de6b53002882f07859be8332064443382740757d3fe2144fb",
+          "source_semantic_hash": "5d55e9eda24148ea126e8a1b2ab116a061805c94cc15f10926273fd284b7965a",
+          "target_raw_hash": "49ccbcf68f5838b82aa224284e4bbddadf4b95312895c5056a7b38e008294142",
           "status": "translated",
           "blocks": [
             [
@@ -33081,7 +33130,8 @@
               2
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "script-virtual-environments",
@@ -33103,7 +33153,7 @@
     },
     "reference/troubleshooting/build-failures.md": {
       "source": "reference/troubleshooting/build-failures.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -33127,7 +33177,7 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "recognizing-a-build-failure",
-          "source_semantic_hash": "e8aa84efc621d9c3b06300bce6e19db3e2d265b4734d7ac7d009a67e746c1822",
+          "source_semantic_hash": "5c45d10a3ab3bb2c0790f62bd011f24213c69ff9525a9b142cb8810db0a7e82a",
           "target_raw_hash": "ac4ab8dba1b65c4f9fc674221b5544c209f1997c100a1fcfff83de20246be948",
           "status": "translated",
           "blocks": [
@@ -33152,7 +33202,8 @@
               4
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "confirming-that-a-build-failure-is-specific-to-uv",
@@ -33191,8 +33242,8 @@
           "source_level": 2,
           "target_level": 2,
           "target_key": "why-does-uv-build-a-package",
-          "source_semantic_hash": "53d6887c7f47952af53aef90ea06da203a7dbd01dc1062a3f67591fab49d70be",
-          "target_raw_hash": "5d88b109a41d4a7c83b87277bd6dbec5b3405fdb5a09e63b6bce3f25594f199e",
+          "source_semantic_hash": "f5658eeb27bf8314517f06f9754dff8e667d2d1188e1733ccccc20b419667551",
+          "target_raw_hash": "e1a9d2785c01c41b08c7567cd59f86d8d168791ee963c9943b1997d119bea648",
           "status": "translated",
           "blocks": [
             [
@@ -33208,7 +33259,8 @@
               2
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "common-build-failures",
@@ -33267,8 +33319,8 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "header-or-library-is-missing",
-          "source_semantic_hash": "389019a86f2af9253b990f9c1f17b9636fb2214ddb5f28435d5e706dc0c7690c",
-          "target_raw_hash": "7d3e419af4639ac4923b232c5b4a27be6f1f687082040fd92b1b9fc618e465b9",
+          "source_semantic_hash": "92f14477710d5acab61c5013f79ed0c7149dc185fd40049f5a90e7afad681142",
+          "target_raw_hash": "d9e106846f5b6e3973203274afd541a6afebe40dbdf55529bbac6b0c5d8eb4ca",
           "status": "translated",
           "blocks": [
             [
@@ -33304,7 +33356,8 @@
               7
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "module-is-missing-or-cannot-be-imported",
@@ -33391,7 +33444,7 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "old-version-of-a-build-dependency-is-used",
-          "source_semantic_hash": "88b409bbbf9efbc14e12e8497a0d27bc5cbfe316222755c845db2e2960a8b2cb",
+          "source_semantic_hash": "2b54449479ae856c9ed2e3d345080c21f2825b3d4aff9044b2e3107ff56b47ee",
           "target_raw_hash": "04007ac815fc0425701462cf8ab4330d3444c0416e189032fb603dd8b032855d",
           "status": "translated",
           "blocks": [
@@ -33412,7 +33465,8 @@
               3
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "package-is-only-needed-for-an-unused-platform",
@@ -33435,7 +33489,7 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "package-does-not-support-all-python-versions",
-          "source_semantic_hash": "1b1c31997c213aaacfd0d3c8b12636a3b085cc08d642526de07b84346d3bb797",
+          "source_semantic_hash": "c2204a8e851b48194c83a9ba2362f28832492ba156966788fda375274a8cebc3",
           "target_raw_hash": "2e4a2d54f5f4ae09713cee73a8dee63b73adccffbf49372c27a8193b4adc9d9b",
           "status": "translated",
           "blocks": [
@@ -33448,7 +33502,8 @@
               1
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "package-is-only-usable-on-a-specific-platform",
@@ -33470,7 +33525,7 @@
     },
     "reference/troubleshooting/reproducible-examples.md": {
       "source": "reference/troubleshooting/reproducible-examples.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "page",
       "sections": [
         {
@@ -33548,8 +33603,8 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "docker-image",
-          "source_semantic_hash": "d5d6a30606c4e9d19816cc0897499e9a6447539527ab798d872c1fefa87f1c1f",
-          "target_raw_hash": "2b7c9bdcfbc4e4c219aa76e4f519f3a0532a6915de8b7ca64eec9070488a225b",
+          "source_semantic_hash": "25ec96e746b6841ed36845810d426a096fb74f22c1b2f2f529b609c51daa66b4",
+          "target_raw_hash": "0ccb969e199a707844a107b874ceb0620fec2d9e6396c7e122f83730aafb0190",
           "status": "translated",
           "blocks": [
             [
@@ -33605,7 +33660,8 @@
               12
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "script",
