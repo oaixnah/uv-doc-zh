@@ -19,18 +19,18 @@ description: uv remove 命令参考文档，从 Python 项目中移除依赖项�
 
 uv 将在当前目录或任何父目录中搜索项目。如果找不到项目，uv 将退出并报错。
 
-<h3 class="cli-reference">Usage</h3>
+<h3 class="cli-reference">用法</h3>
 
 ```
 uv remove [OPTIONS] <PACKAGES>...
 ```
 
-<h3 class="cli-reference">Arguments</h3>
+<h3 class="cli-reference">参数</h3>
 
 <dl class="cli-reference"><dt id="uv-remove--packages"><a href="#uv-remove--packages"><code>PACKAGES</code></a></dt><dd><p>要移除的依赖项名称（例如 <code>ruff</code>）</p>
 </dd></dl>
 
-<h3 class="cli-reference">Options</h3>
+<h3 class="cli-reference">选项</h3>
 
 <dl class="cli-reference"><dt id="uv-remove--active"><a href="#uv-remove--active"><code>--active</code></a></dt><dd><p>优先使用活动虚拟环境（active virtual environment），而非项目的虚拟环境。</p>
 <p>如果项目的虚拟环境已处于活动状态，或者没有活动的虚拟环境，则此选项不起作用。</p>

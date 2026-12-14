@@ -15,20 +15,20 @@ description: uv init 命令用于创建新 Python 项目，遵循 pyproject.toml
 
 某些项目状态在需要时才会创建，例如，项目虚拟环境（`.venv`）和锁文件（`uv.lock`）会在首次同步（sync）时延迟创建。
 
-<h3 class="cli-reference">用法（Usage）</h3>
+<h3 class="cli-reference">用法</h3>
 
 ```
 uv init [OPTIONS] [PATH]
 ```
 
-<h3 class="cli-reference">参数（Arguments）</h3>
+<h3 class="cli-reference">参数</h3>
 
 <dl class="cli-reference"><dt id="uv-init--path"><a href="#uv-init--path"><code>PATH</code></a></dt><dd><p>用于项目/脚本的路径。</p>
 <p>初始化应用（app）或库（library）时默认为当前工作目录；初始化脚本（script）时为必需参数。接受相对路径和绝对路径。</p>
 <p>如果在目标路径的任何父目录中找到 <code>pyproject.toml</code>，除非提供了 <code>--no-workspace</code>，否则该项目将作为父项目的 workspace 成员添加。</p>
 </dd></dl>
 
-<h3 class="cli-reference">选项（Options）</h3>
+<h3 class="cli-reference">选项</h3>
 
 <dl class="cli-reference"><dt id="uv-init--allow-insecure-host"><a href="#uv-init--allow-insecure-host"><code>--allow-insecure-host</code></a>、<code>--trusted-host</code> <i>allow-insecure-host</i></dt><dd><p>允许与主机建立不安全连接。</p>
 <p>可以多次提供。</p>

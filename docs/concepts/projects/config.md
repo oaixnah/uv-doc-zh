@@ -282,7 +282,7 @@ deepspeed = ["torch==2.6.0"]
 flash-attn = ["torch==2.6.0"]
 ```
 
-同样，旧版本的 `flash-attn` 没有声明静态元数据，因此开箱即用不支持 `match-runtime = true`。但与 `axolotl` 不同的是，`flash-attn` 不会根据构建环境的动态属性来改变其依赖项。因此，用户可以通过 [`dependency-metadata`](../../reference/settings/project-metadata.md) 设置预先提供 `flash-attn` 元数据，从而避免在依赖项解析阶段构建包。例如，要预先提供 `flash-attn` 元数据：
+同样，旧版本的 `flash-attn` 没有声明静态元数据，因此开箱即用不支持 `match-runtime = true`。但与 `axolotl` 不同的是，`flash-attn` 不会根据构建环境的动态属性来改变其依赖项。因此，用户可以通过 [`dependency-metadata`](../../reference/settings/configuration.md) 设置预先提供 `flash-attn` 元数据，从而避免在依赖项解析阶段构建包。例如，要预先提供 `flash-attn` 元数据：
 
 ```toml title="pyproject.toml"
 [[tool.uv.dependency-metadata]]
@@ -413,7 +413,7 @@ $ uv pip install torch setuptools
 $ uv sync
 ```
 
-或者，用户可以通过 [`dependency-metadata`](../../reference/settings/project-metadata.md) 设置预先提供 `flash-attn` 元数据，从而避免在依赖项解析阶段构建包。例如，要预先提供 `flash-attn` 元数据：
+或者，用户可以通过 [`dependency-metadata`](../../reference/settings/configuration.md) 设置预先提供 `flash-attn` 元数据，从而避免在依赖项解析阶段构建包。例如，要预先提供 `flash-attn` 元数据：
 
 ```toml title="pyproject.toml"
 [[tool.uv.dependency-metadata]]

@@ -15,19 +15,19 @@ description: uv build 命令用于将 Python 包构建为源码分发包（sdist
 
 如果传入源码分发包，`uv build --wheel` 将从该源码分发包构建 wheel。
 
-<h3 class="cli-reference">用法（Usage）</h3>
+<h3 class="cli-reference">用法</h3>
 
 ```
 uv build [OPTIONS] [SRC]
 ```
 
-<h3 class="cli-reference">参数（Arguments）</h3>
+<h3 class="cli-reference">参数</h3>
 
 <dl class="cli-reference"><dt id="uv-build--src"><a href="#uv-build--src"><code>SRC</code></a></dt><dd><p>用于构建分发包的目录，或者要构建为 wheel 的源码分发包归档文件。</p>
 <p>默认为当前工作目录。</p>
 </dd></dl>
 
-<h3 class="cli-reference">选项（Options）</h3>
+<h3 class="cli-reference">选项</h3>
 
 <dl class="cli-reference"><dt id="uv-build--all-packages"><a href="#uv-build--all-packages"><code>--all-packages</code></a>, <code>--all</code></dt><dd><p>构建工作空间（workspace）中的所有包。</p>
 <p>工作空间将从提供的源码目录中发现，如果未提供源码目录，则从当前目录中发现。</p>

@@ -15,7 +15,13 @@ dependencies = [
     "requests>=2.32.4",
 ]
 
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
 [[tool.uv.index]]
 name = "tencentyun"
-url = "http://mirrors.tencentyun.com/pypi/simple"
+#url = "http://mirrors.tencentyun.com/pypi/simple"
+url = "https://mirrors.cloud.tencent.com/pypi/simple/"
 default = true

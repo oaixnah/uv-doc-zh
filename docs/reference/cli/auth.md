@@ -1,4 +1,5 @@
 ---
+title: uv auth
 description: 本文档是 uv auth 命令的中文参考手册，介绍了 uv 包管理器中用于管理包索引服务身份认证的命令。包括 uv auth login 登录服务、uv auth logout 登出服务、uv auth token 显示认证令牌、uv auth dir 查看凭据目录路径等子命令的详细用法、参数说明和选项配置。帮助中文开发者快速掌握 uv 的身份认证功能。
 ---
 
@@ -12,7 +13,7 @@ description: 本文档是 uv auth 命令的中文参考手册，介绍了 uv 包
 uv auth [OPTIONS] <COMMAND>
 ```
 
-<h3 class="cli-reference">Commands</h3>
+<h3 class="cli-reference">命令</h3>
 
 <dl class="cli-reference"><dt><a href="#uv-auth-login"><code>uv auth login</code></a></dt><dd><p>登录到服务</p></dd>
 <dt><a href="#uv-auth-logout"><code>uv auth logout</code></a></dt><dd><p>从服务登出</p></dd>
@@ -30,12 +31,12 @@ uv auth [OPTIONS] <COMMAND>
 uv auth login [OPTIONS] <SERVICE>
 ```
 
-<h3 class="cli-reference">Arguments</h3>
+<h3 class="cli-reference">参数</h3>
 
 <dl class="cli-reference"><dt id="uv-auth-login--service"><a href="#uv-auth-login--service"><code>SERVICE</code></a></dt><dd><p>要登录的服务的域名或 URL</p>
 </dd></dl>
 
-<h3 class="cli-reference">Options</h3>
+<h3 class="cli-reference">选项</h3>
 
 <dl class="cli-reference"><dt id="uv-auth-login--allow-insecure-host"><a href="#uv-auth-login--allow-insecure-host"><code>--allow-insecure-host</code></a>, <code>--trusted-host</code> <i>allow-insecure-host</i></dt><dd><p>允许到主机的非安全连接。</p>
 <p>可以多次提供。</p>
@@ -105,12 +106,12 @@ uv auth login [OPTIONS] <SERVICE>
 uv auth logout [OPTIONS] <SERVICE>
 ```
 
-<h3 class="cli-reference">Arguments</h3>
+<h3 class="cli-reference">参数</h3>
 
 <dl class="cli-reference"><dt id="uv-auth-logout--service"><a href="#uv-auth-logout--service"><code>SERVICE</code></a></dt><dd><p>要登出的服务的域名或 URL</p>
 </dd></dl>
 
-<h3 class="cli-reference">Options</h3>
+<h3 class="cli-reference">选项</h3>
 
 <dl class="cli-reference"><dt id="uv-auth-logout--allow-insecure-host"><a href="#uv-auth-logout--allow-insecure-host"><code>--allow-insecure-host</code></a>, <code>--trusted-host</code> <i>allow-insecure-host</i></dt><dd><p>允许到主机的非安全连接。</p>
 <p>可以多次提供。</p>
@@ -175,12 +176,12 @@ uv auth logout [OPTIONS] <SERVICE>
 uv auth token [OPTIONS] <SERVICE>
 ```
 
-<h3 class="cli-reference">Arguments</h3>
+<h3 class="cli-reference">参数</h3>
 
 <dl class="cli-reference"><dt id="uv-auth-token--service"><a href="#uv-auth-token--service"><code>SERVICE</code></a></dt><dd><p>要查询的服务的域名或 URL</p>
 </dd></dl>
 
-<h3 class="cli-reference">Options</h3>
+<h3 class="cli-reference">选项</h3>
 
 <dl class="cli-reference"><dt id="uv-auth-token--allow-insecure-host"><a href="#uv-auth-token--allow-insecure-host"><code>--allow-insecure-host</code></a>, <code>--trusted-host</code> <i>allow-insecure-host</i></dt><dd><p>允许到主机的非安全连接。</p>
 <p>可以多次提供。</p>
@@ -250,12 +251,12 @@ uv auth token [OPTIONS] <SERVICE>
 uv auth dir [OPTIONS] [SERVICE]
 ```
 
-<h3 class="cli-reference">Arguments</h3>
+<h3 class="cli-reference">参数</h3>
 
 <dl class="cli-reference"><dt id="uv-auth-dir--service"><a href="#uv-auth-dir--service"><code>SERVICE</code></a></dt><dd><p>要查询的服务的域名或 URL</p>
 </dd></dl>
 
-<h3 class="cli-reference">Options</h3>
+<h3 class="cli-reference">选项</h3>
 
 <dl class="cli-reference"><dt id="uv-auth-dir--allow-insecure-host"><a href="#uv-auth-dir--allow-insecure-host"><code>--allow-insecure-host</code></a>, <code>--trusted-host</code> <i>allow-insecure-host</i></dt><dd><p>允许到主机的非安全连接。</p>
 <p>可以多次提供。</p>

@@ -11,13 +11,13 @@ description: uv lock 命令的完整中文参考文档，涵盖所有 CLI 选项
 
 如果项目的依赖项没有变化，除非提供了 `--upgrade` 标志，否则锁定操作不会产生任何效果。
 
-<h3 class="cli-reference">Usage</h3>
+<h3 class="cli-reference">用法</h3>
 
 ```
 uv lock [OPTIONS]
 ```
 
-<h3 class="cli-reference">Options</h3>
+<h3 class="cli-reference">选项</h3>
 
 <dl class="cli-reference"><dt id="uv-lock--allow-insecure-host"><a href="#uv-lock--allow-insecure-host"><code>--allow-insecure-host</code></a>, <code>--trusted-host</code> <i>allow-insecure-host</i></dt><dd><p>允许与主机建立不安全连接。</p>
 <p>可多次提供。</p>

@@ -19,13 +19,13 @@ description: 本文档是 uv run 命令的完整 CLI 参考，详细介绍了如
 
 命令（或脚本）之后的参数不会被解释为 uv 的参数。所有 uv 选项必须在命令之前提供，例如 `uv run --verbose foo`。可以使用 `--` 将命令与 uv 选项分开以增加清晰度，例如 `uv run --python 3.12 -- python`。
 
-<h3 class="cli-reference">Usage</h3>
+<h3 class="cli-reference">用法</h3>
 
 ```
 uv run [OPTIONS] [COMMAND]
 ```
 
-<h3 class="cli-reference">Options</h3>
+<h3 class="cli-reference">选项</h3>
 
 <dl class="cli-reference"><dt id="uv-run--active"><a href="#uv-run--active"><code>--active</code></a></dt><dd><p>优先使用活动虚拟环境，而非项目的虚拟环境。</p>
 <p>如果项目虚拟环境已处于活动状态或没有活动虚拟环境，此选项无效。</p>
