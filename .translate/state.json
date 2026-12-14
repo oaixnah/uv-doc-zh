@@ -2,7 +2,7 @@
   "schema_version": 1,
   "prompt_version": 1,
   "glossary_version": 1,
-  "updated_at": "2026-12-14T15:12:59.346222+00:00",
+  "updated_at": "2026-12-14T16:17:14.414328+00:00",
   "pages": {
     "concepts/authentication/certificates.md": {
       "source": "concepts/authentication/certificates.md",
@@ -17788,7 +17788,7 @@
     },
     "reference/cli/auth.md": {
       "source": "reference/cli.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "cli",
       "sections": [
         {
@@ -17828,8 +17828,8 @@
           "source_level": 3,
           "target_level": 2,
           "target_key": "uv-auth-login",
-          "source_semantic_hash": "c513ad586aa910f72bcf14d8cb9270a5ca5d7a377e0c67bd60b131c49db61f5d",
-          "target_raw_hash": "5e612268f8487621ff57ecc93490516f4283d7d87efdf92d1c9f69a2b6d14d5b",
+          "source_semantic_hash": "808706e07ca13e76556fe6f8d4324d5c0b89f18c720f83c49353b64088c80063",
+          "target_raw_hash": "8ed543f95fba1f536a9014055b6021c18de4c8bead5468889dee7e12ec183f8d",
           "status": "translated",
           "blocks": [
             [
@@ -17861,15 +17861,16 @@
               6
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "uv-auth-logout",
           "source_level": 3,
           "target_level": 2,
           "target_key": "uv-auth-logout",
-          "source_semantic_hash": "ac2ab0b99bf8dabb55bf808b132d28a0c092bf9114047ac3c8a4e3e110090e4d",
-          "target_raw_hash": "fb148485cafe13f27631b6a8c7e26ca466fbb8dbd4dbadc3c380489891c6d016",
+          "source_semantic_hash": "b64d1b73683ea51fc456277fe7678e40a3efe2140ef81593630b1e1d1541aeb0",
+          "target_raw_hash": "6a483f2b77d55ff4b1996be80aea8a286a438540692f9e0a4f5400d20a675c38",
           "status": "translated",
           "blocks": [
             [
@@ -17901,15 +17902,16 @@
               6
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "uv-auth-token",
           "source_level": 3,
           "target_level": 2,
           "target_key": "uv-auth-token",
-          "source_semantic_hash": "1a0e29a47e0dbe64da3feffe0eb7e6e26d5b8d0c34d197514e306a9ebffc5f50",
-          "target_raw_hash": "5df8f69705b8573adc3235aec66a65c3848a1b491ea5c260bd5226452056a426",
+          "source_semantic_hash": "8f5e4e717ca5cdb4c20e4a3b8d594ec534cde48cedc17ba458cbe6411497ef81",
+          "target_raw_hash": "1a734d6ea01649684ca2766a164d8c06d7dccb2b0c438d41d3400916198bee79",
           "status": "translated",
           "blocks": [
             [
@@ -17941,15 +17943,16 @@
               6
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "uv-auth-dir",
           "source_level": 3,
           "target_level": 2,
           "target_key": "uv-auth-dir",
-          "source_semantic_hash": "c1e2fcda893a961512603a2caa6575cc12bfa516a6005eb91c883b87c5ad0161",
-          "target_raw_hash": "55576a019def90f51e123adacff65806876a0c163f2bb74f07f0b7b085bc0bd2",
+          "source_semantic_hash": "44ac00e4c44b24c5224492017f06660751a6a9816903d9b7caa0af6c992182fa",
+          "target_raw_hash": "3630a708cb35920bfbdd3e396b1a183e31dd207146547a6842ae80b0914b8ba9",
           "status": "translated",
           "blocks": [
             [
@@ -17993,7 +17996,8 @@
               9
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
@@ -19255,7 +19259,7 @@
     },
     "reference/cli/venv.md": {
       "source": "reference/cli.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "cli",
       "sections": [
         {
@@ -19263,8 +19267,8 @@
           "source_level": 2,
           "target_level": 1,
           "target_key": "uv-venv",
-          "source_semantic_hash": "1aae516cdc8e8ee3c3ecdb1594ef9f9d9a36ce10148f9708796a6090d9aa9369",
-          "target_raw_hash": "d5a8085088978f336ede5dbefc6ac49daf96a2b3b2ee96fdc4d20e7ae277a6ff",
+          "source_semantic_hash": "a6d5cd55d0d53c599b50fbfcb8e80ecfa8435159a9fbc9c6658b5b4306522cf5",
+          "target_raw_hash": "e804f981afcaf188f77a2222aa640f9ad8d1ad5e79832352c04babbbbdc3316b",
           "status": "translated",
           "blocks": [
             [
@@ -19312,13 +19316,14 @@
               10
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
     "reference/cli/build.md": {
       "source": "reference/cli.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "cli",
       "sections": [
         {
@@ -19326,8 +19331,8 @@
           "source_level": 2,
           "target_level": 1,
           "target_key": "uv-build",
-          "source_semantic_hash": "fc170ae3ad6591a9129aa63327316fbf131b8f00200569eec736f35d7d167201",
-          "target_raw_hash": "9874694dc95e5cc2e071ba079f7ea23a950ad0b6a051262dfdf662236bacc08f",
+          "source_semantic_hash": "30b5518ee4394c1312413ede30a21dc6b7aac89e44453d7ebdf1e5f66f12c402",
+          "target_raw_hash": "c2f9dfcc30176623805e9e5d3a96495b8fcd206f2032e8d34bd9c81b7b86b5ed",
           "status": "translated",
           "blocks": [
             [
@@ -19375,13 +19380,14 @@
               10
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
     "reference/cli/publish.md": {
       "source": "reference/cli.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "cli",
       "sections": [
         {
@@ -19389,8 +19395,8 @@
           "source_level": 2,
           "target_level": 1,
           "target_key": "uv-publish",
-          "source_semantic_hash": "9af9395f1df785d19d5c0cb65f7d819e6792b3d5f9f097254acdfeefd4974d64",
-          "target_raw_hash": "b8dd94ccc0d67687e048b786abbc2035e48b4b958909a9f264adfccaa4cff0b3",
+          "source_semantic_hash": "d2380f574d1297bab576956384383ceb91ec7715ccfd60fbe8aa98fd17d8730e",
+          "target_raw_hash": "ac309517402c56dc34237fc909e6566f92c229591f3a3964bdd8ebfaddad08b3",
           "status": "translated",
           "blocks": [
             [
@@ -19422,13 +19428,14 @@
               6
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
     "reference/cli/workspace.md": {
       "source": "reference/cli.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "cli",
       "sections": [
         {
@@ -19468,8 +19475,8 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "uv-workspace-metadata",
-          "source_semantic_hash": "766f4d16a46453d3041f47ea340c37d3a352b7fdf4114b431cf20f74d7899878",
-          "target_raw_hash": "96071bffe449bdc8eb8586aadecf137c4c0ce0abba55805843b4922299020e2b",
+          "source_semantic_hash": "a7354d5c9f52cd923766b08af562a95bd50c6e41c2f75576cc6cce15c464697a",
+          "target_raw_hash": "6b598d04386d6885df1211268533a0606d555439d215641d96b9379e8b70c95c",
           "status": "translated",
           "blocks": [
             [
@@ -19497,7 +19504,8 @@
               5
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "uv-workspace-dir",
@@ -19544,8 +19552,8 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "uv-workspace-list",
-          "source_semantic_hash": "82889ad85b87a3fa40ca3dc43a6be25a0a2914db3f51569e9e4029c820925a4e",
-          "target_raw_hash": "fb5bcbe0529c30154c0e6e2653d70c93720892783fcf06ac358c7ad5931a7ae2",
+          "source_semantic_hash": "dd9707e275467319ad624a4373acbf475fe24ec078ecc07ba5726fecf78aa7d7",
+          "target_raw_hash": "e2cbc9cd104d02c0f449560c1690320d5cd3607e4d81b25fd9b5842fbda567af",
           "status": "translated",
           "blocks": [
             [
@@ -19573,13 +19581,14 @@
               5
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
     "reference/cli/cache.md": {
       "source": "reference/cli.md",
-      "source_ref": "0.11.23",
+      "source_ref": "0.13.15",
       "target_kind": "cli",
       "sections": [
         {
@@ -19587,8 +19596,8 @@
           "source_level": 2,
           "target_level": 1,
           "target_key": "uv-cache",
-          "source_semantic_hash": "a41092a2b59f175c9ce245ac3a2ad13c58208595a4a0a113221f326f3d9de20f",
-          "target_raw_hash": "39c86a7f710c434992519d31aad25e0c2c6a3505a1cf31955f9e0fa4b6b8f15c",
+          "source_semantic_hash": "4ec344602769bfda3f2de5177167bc658ea54b9ea8007bf53761f824554f7dcc",
+          "target_raw_hash": "1da4385a099b3ba1c31d9ef00afb334de9d7f44c08073c33bc2596eedfd135c2",
           "status": "translated",
           "blocks": [
             [
@@ -19612,7 +19621,8 @@
               4
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "uv-cache-clean",
@@ -19659,8 +19669,8 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "uv-cache-prune",
-          "source_semantic_hash": "3b8730ad0c678574119d450763ebcbe153cda867f6a0eeb03318dfdfb81aff30",
-          "target_raw_hash": "cc5fce7e6d3c1733d5ff403c95bab6eca05e7836a5a8c1db0bd45cfa46dc0965",
+          "source_semantic_hash": "c9069f6b0b8130a3490e0c9df5cffe648abff182f960443d589ad872c401cf59",
+          "target_raw_hash": "58a4226f515d7966e6ff94ea7af3f3fd33010e9876747754215d2f5e04fcdc08",
           "status": "translated",
           "blocks": [
             [
@@ -19684,7 +19694,8 @@
               4
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         },
         {
           "key": "uv-cache-dir",
@@ -19739,8 +19750,8 @@
           "source_level": 3,
           "target_level": 3,
           "target_key": "uv-cache-size",
-          "source_semantic_hash": "df2bfb54b5d03bca2cdeb217d94f31e97a8b258c5e1db4831a34f0107735b72b",
-          "target_raw_hash": "b69bcd06840d16f7b756163992b5de7e03b7302423e9f3177958beb1df915cf3",
+          "source_semantic_hash": "6ef5f993cfbbdeb598db6ebd0abba003798511aa743f18e28313601592dbf7e2",
+          "target_raw_hash": "fb1ec77662d98eaa6fd374a6745f0d82abe4ffe40a7048e6c7dd9da4c6fa3815",
           "status": "translated",
           "blocks": [
             [
@@ -19768,7 +19779,8 @@
               5
             ]
           ],
-          "manual_drift": false
+          "manual_drift": false,
+          "translated_at_ref": "0.13.15"
         }
       ]
     },
