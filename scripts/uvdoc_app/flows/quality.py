@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from .. import actions
+from ..commands import PR_BASE_BRANCH
 from ..context import RepoContext
 from ..process import Runner
 from ..session import CheckReport, Session
@@ -71,16 +72,19 @@ def run_test_gate(ctx: RepoContext, ui: ConsoleUI, runner: Runner, session: Sess
 
 
 def run_quality_flow(ctx: RepoContext, ui: ConsoleUI, runner: Runner, session: Session) -> None:
+    base_ref = f"origin/{PR_BASE_BRANCH}"
     scope = ui.select(
         "检查范围",
-        ["仅检查变更页（origin/han）", "全量检查", "返回"],
-        default="仅检查变更页（origin/han）",
+        [f"仅检查变更页（{base_ref}）", "全量检查", "返回"],
+        default=f"仅检查变更页（{base_ref}）",
     )
     if scope == "返回":
         return
-    changed_from = "origin/han" if scope.startswith("仅检查") else None
+    changed_from = base_ref if scope.startswith("仅检查") else None
     if changed_from and actions.git_rev_parse(ctx, runner, changed_from) is None:
-        ui.error("找不到 origin/han；请先 git fetch origin han，或明确选择全量检查")
+        ui.error(
+            f"找不到 {base_ref}；请先 git fetch origin {PR_BASE_BRANCH}，或明确选择全量检查"
+        )
         return
     report = actions.run_check(ctx, runner, changed_from=changed_from)
     show_check_report(ui, report)

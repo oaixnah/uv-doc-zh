@@ -15,7 +15,7 @@ BUILD_ENV = {
 
 GH_WORKFLOW_SYNC = "sync-upstream.yml"
 GH_WORKFLOW_CI = "ci.yml"
-PR_BASE_BRANCH = "han"
+PR_BASE_BRANCH = "main"
 
 
 def _script(ctx: RepoContext, name: str) -> list[str]:

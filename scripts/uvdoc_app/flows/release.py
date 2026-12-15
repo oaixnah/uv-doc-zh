@@ -6,7 +6,7 @@ import json
 import time
 
 from .. import actions, preflight
-from ..commands import GH_WORKFLOW_CI
+from ..commands import GH_WORKFLOW_CI, PR_BASE_BRANCH
 from ..context import RepoContext
 from ..preflight import Check
 from ..process import Runner
@@ -34,30 +34,31 @@ def collect_release_checks(
     checks: list[Check] = []
     head = actions.git_rev_parse(ctx, runner, "HEAD")
     worktree = actions.git_worktree_state(ctx, runner)
-    fetch = actions.git_fetch(ctx, runner, "han")
+    fetch = actions.git_fetch(ctx, runner, PR_BASE_BRANCH)
     target = None
+    base_ref = f"origin/{PR_BASE_BRANCH}"
     if fetch.returncode != 0:
         checks.append(
             Check(
                 "目标分支",
                 preflight.BLOCK,
-                f"git fetch origin/han 失败：{fetch.stderr.strip() or f'exit={fetch.returncode}'}",
+                f"git fetch {base_ref} 失败：{fetch.stderr.strip() or f'exit={fetch.returncode}'}",
                 "请检查网络与 origin 权限后重试",
             )
         )
     else:
-        target = actions.git_rev_parse(ctx, runner, "origin/han")
+        target = actions.git_rev_parse(ctx, runner, base_ref)
         if target is None:
             checks.append(
-                Check("目标分支", preflight.BLOCK, "找不到 origin/han", "请检查远程分支")
+                Check("目标分支", preflight.BLOCK, f"找不到 {base_ref}", "请检查远程分支")
             )
         elif head != target:
             checks.append(
                 Check(
                     "目标提交",
                     preflight.BLOCK,
-                    f"HEAD {(head or '')[:7]} 与 origin/han {target[:7]} 不一致",
-                    "请先切到 han 并同步远程提交后再发布",
+                    f"HEAD {(head or '')[:7]} 与 {base_ref} {target[:7]} 不一致",
+                    f"请先切到 {PR_BASE_BRANCH} 并同步远程提交后再发布",
                 )
             )
         else:

@@ -72,7 +72,7 @@ def test_run_check_reads_report_on_exit_one(tmp_path):
         )
         return RunResult(1)
 
-    report = actions.run_check(make_ctx(tmp_path), FakeRunner(handler), changed_from="origin/han")
+    report = actions.run_check(make_ctx(tmp_path), FakeRunner(handler), changed_from="origin/main")
     assert not report.ok
     assert report.returncode == 1
     assert report.errors == 1 and report.warnings == 2

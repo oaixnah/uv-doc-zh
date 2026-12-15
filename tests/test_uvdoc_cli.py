@@ -14,6 +14,7 @@ def test_parser_has_subcommands():
     assert parser.parse_args(["status"]).command == "status"
     assert parser.parse_args(["translate", "--execute"]).execute is True
     assert parser.parse_args(["release", "0.13.15"]).version == "0.13.15"
+    assert parser.parse_args(["pr", "--create"]).base == "main"
 
 
 def test_no_args_non_tty_returns_help(capsys):
@@ -36,7 +37,7 @@ def test_status_json_subcommand(capsys, tmp_path):
             )
             return RunResult(0)
         if "rev-parse" in argv and "--abbrev-ref" in argv:
-            return RunResult(0, stdout="han\n")
+            return RunResult(0, stdout="main\n")
         if "rev-parse" in argv and argv[-1] == "HEAD":
             return RunResult(0, stdout="abc\n")
         return RunResult(0)
@@ -50,7 +51,7 @@ def test_status_json_subcommand(capsys, tmp_path):
     assert code == 0
     payload = json.loads(capsys.readouterr().out)
     assert payload["snapshot"]["version"] == "0.9.9"
-    assert payload["snapshot"]["branch"] == "han"
+    assert payload["snapshot"]["branch"] == "main"
 
 
 def test_translate_subcommand_builds_expected_argv(tmp_path):

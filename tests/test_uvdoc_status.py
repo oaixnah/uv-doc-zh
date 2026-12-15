@@ -43,7 +43,7 @@ def test_collect_status(tmp_path):
         if "status" in argv and "--porcelain" in argv:
             return RunResult(0, stdout="")
         if "rev-parse" in argv and "--abbrev-ref" in argv:
-            return RunResult(0, stdout="han\n")
+            return RunResult(0, stdout="main\n")
         if "rev-parse" in argv and argv[-1] == "HEAD":
             return RunResult(0, stdout="abc1234567\n")
         if "tag" in argv:
@@ -55,12 +55,12 @@ def test_collect_status(tmp_path):
     assert snapshot.upstream_ref == "0.13.15"
     assert snapshot.local_base_commit == "5b14c06"
     assert snapshot.translate_ref == "0.13.15"
-    assert snapshot.branch == "han"
+    assert snapshot.branch == "main"
     assert snapshot.dirty is False
     assert snapshot.recent_tags == ["0.12.0", "0.13.15"]
     assert snapshot.sync_summary == {"changed": 1}
     summary = format_summary(snapshot)
-    assert "v0.13.15" in summary and "han" in summary and "干净" in summary
+    assert "v0.13.15" in summary and "main" in summary and "干净" in summary
 
 
 def test_collect_status_dirty(tmp_path):

@@ -124,7 +124,7 @@ def release_handler(
             return RunResult(0)
         if argv[:1] == ["git"] and "fetch" in argv:
             return RunResult(fetch_rc, stderr="network error" if fetch_rc else "")
-        if "rev-parse" in argv and argv[-1] == "origin/han":
+        if "rev-parse" in argv and argv[-1] == "origin/main":
             return RunResult(0, stdout=f"{target}\n")
         if "rev-parse" in argv and argv[-1] == "HEAD":
             return RunResult(0, stdout=f"{head}\n")
