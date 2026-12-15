@@ -12,7 +12,9 @@ dependencies = [
     "mkdocs-redirects>=1.2.2",
     "mkdocs-static-i18n>=1.3.0",
     "oauth2client>=4.1.3",
+    "questionary>=2.1.1",
     "requests>=2.32.4",
+    "rich>=15.0.0",
 ]
 
 [dependency-groups]

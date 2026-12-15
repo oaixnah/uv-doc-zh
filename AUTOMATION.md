@@ -124,9 +124,60 @@ gh workflow run sync-upstream.yml --ref main -f ref=0.13.15 -f translate=true
    - 上传报告 artifact；`dry_run` 时跳过 PR；
    - 否则由 `peter-evans/create-pull-request` 创建**草稿 PR**：分支 `auto/upstream-<run_id>`，**base 为 `han`**，只包含 `source/`、`docs/`、`mkdocs.yml`、状态文件等。
 
-自动同步 PR 不会自动合并，也不会自动打 tag。合并同步 PR 后，再按第 4 节翻译或直接进入发布（如本批次无内容变更）。
+自动同步 PR 不会自动合并，也不会自动打 tag。合并同步 PR 后，再按第 5 节翻译或直接进入发布（如本批次无内容变更）。
 
-## 4. 日常翻译流程
+## 4. 交互式 CLI（uvdoc）
+
+入口：`uv run scripts/uvdoc.py`。CLI 通过子进程调用前述维护脚本，不改变脚本和工作流的行为；所有写操作与远程操作都会先展示计划再确认。
+
+**启动前置条件**
+
+- 交互菜单需要终端（TTY）；无参数在非交互终端下只打印帮助并退出。
+- 远程操作（PR、Actions、tag）需要本机 `gh` 已安装并完成 `gh auth login`。
+- 翻译需要本机 `claude` CLI 可用；真实搜索推送至少需要一个搜索服务凭据。
+- `uv sync --frozen` 确保 `rich` / `questionary` 等依赖已安装。
+
+**主菜单**
+
+| 菜单 | 作用 |
+|---|---|
+| 状态与报告 | 仪表盘（版本、上游/译文基线、分支、工作区）、刷新/查看待翻译页面、同步报告、allowlist |
+| 同步上游文档 | 本地同步（dry-run 预览 → 确认写入）或 CI 同步（dispatch `sync-upstream.yml` 并定位新运行） |
+| 翻译待处理内容 | 预览待翻译页面；按全部/顶层目录/自定义 `--files`/多选目标页选择范围；确认后执行；失败后重新计算剩余 |
+| 质量门禁与构建 | 变更页或全量 QA、`mkdocs build --strict`、`pytest` |
+| Git 与 PR | 基于 `origin/han` 创建分支、按路径暂存并提交、push、创建草稿 PR、查看检查、确认合并 |
+| 发布版本（tag） | 发布检查清单（工作区、版本、标签、目标提交、QA、构建、测试），输入完整标签名确认后打 tag/push |
+| 搜索引擎推送 | 人工补推/重试；先 dry-run 再确认真实推送 |
+| GitHub Actions | 最近运行列表、等待运行、查看失败日志、触发 `sync-upstream.yml` |
+| 帮助 | 指向本手册与底层脚本 `--help` |
+
+**安全约束**
+
+- 同步前要求工作区干净；翻译、发布、合并、打 tag 前展示计划并要求确认。
+- `--allow-drift`、`--prune`、`--seed` 等高级参数不放入主流程，仍使用原脚本。
+- PR 创建默认草稿、base 为 `han`；合并要求检查全部通过并单独确认。
+- 发布检查绑定当前 HEAD 与 `origin/han`，tag 指向已验证的远端提交；推送 tag 后不自动执行搜索推送（由部署工作流完成）。
+- 搜索推送是人工入口：先以相同参数 dry-run，再确认真实推送；`--all` 需要二次确认；两个凭据都缺失时阻止执行。
+- 临时 JSON 报告在仓库外生成并清理，不污染工作区。
+
+**非交互子命令**
+
+```bash
+uv run scripts/uvdoc.py status [--json]
+uv run scripts/uvdoc.py sync [--ref REF] [--generated-dir DIR] [--dry-run] [--check] [--prune] [--no-version]
+uv run scripts/uvdoc.py translate [--files ...] [--targets ...] [--dry-run|--execute] [--mock] [--model ...]
+uv run scripts/uvdoc.py check [--changed-from REF] [--build] [--strict-links] [--json PATH]
+uv run scripts/uvdoc.py build
+uv run scripts/uvdoc.py test
+uv run scripts/uvdoc.py pr [--list | --create ... | --checks PR | --merge PR]
+uv run scripts/uvdoc.py release VERSION [--check-only]
+uv run scripts/uvdoc.py search-push [--since REF | --all] [--dry-run] [--max-google N]
+uv run scripts/uvdoc.py workflow list|run|watch|logs
+```
+
+子命令只执行单个明确动作，不再隐式串联后续步骤；退出码沿用底层脚本（0/1/2）。
+
+## 5. 日常翻译流程
 
 同步 PR 合并（或检出待翻译分支）后，在本地执行：
 
@@ -176,7 +227,7 @@ uv run scripts/translate.py --seed
 
 **调试**：`--mock` 使用伪翻译（不调用模型），用于测试流程与结构。
 
-## 5. 命令速查
+## 6. 命令速查
 
 ### `scripts/sync_upstream.py`
 
@@ -244,7 +295,7 @@ uv run scripts/check_translation.py --build --json .translate/check.json
 
 运行前需要先构建站点（生成 `site/sitemap.xml`），并设置 `BING_NOW_API_KEY`、`GOOGLE_SERVICE_ACCOUNT_JSON`。仓库根目录的 `push_urls_to_search_engines.py` 是旧的**全量**推送脚本，仅作手动备用，CI 已改用 `scripts/push_changed_urls.py`。
 
-## 6. 配置与状态文件
+## 7. 配置与状态文件
 
 | 文件 | 作用 | 说明 |
 |---|---|---|
@@ -272,7 +323,7 @@ uv run scripts/check_translation.py --build --json .translate/check.json
 
 **`.translate/memory.json`**：由 `translate.py` 写出，但当前**尚未用于复用**（只记录源块，不读取缓存），可视为占位文件。
 
-## 7. 翻译规则与结构约定
+## 8. 翻译规则与结构约定
 
 - 只翻译自然语言；代码、命令、URL、路径、版本号、选项名、环境变量名保持原样；代码块中的自然语言注释允许翻译，但注释符号保留。
 - 链接 `[文本](链接)` 只翻译文本；显式英文锚点 `{#english-anchor}` 必须保留；admonition（`!!!`、`???`）、tab（`=== "..."`）、表格与 HTML 属性保持。
@@ -291,7 +342,7 @@ uv run scripts/check_translation.py --build --json .translate/check.json
 5. 重建后刷新 `.translate/state.json` 的 `target_key` 与哈希，确保下一次 dry-run 为 0。
 6. 对拆分的 CLI 页，使用条目级 `translate_cli_dl` 补齐缺失选项，避免整表重译。
 
-## 8. 质量门禁与 allowlist
+## 9. 质量门禁与 allowlist
 
 `check_translation.py` 检查（规则名即 JSON 报告中的 `rule`）：
 
@@ -318,7 +369,7 @@ entries:
 - 过期条目会被忽略（不再豁免）。
 - 发布前建议清理已不再触发的条目。
 
-## 9. 发布与回滚
+## 10. 发布与回滚
 
 ### 发布前检查清单
 
@@ -368,7 +419,7 @@ gh run watch <run-id> --exit-status
 - 搜索引擎已推送的 URL 无法撤回；`push_changed_urls.py` 目前不发送 `URL_DELETED`。
 - 若部署失败，先看 Actions 日志；修复后重新打一个 patch tag 发布。
 
-## 10. 故障排查
+## 11. 故障排查
 
 | 现象 | 排查与处理 |
 |---|---|
@@ -378,7 +429,7 @@ gh run watch <run-id> --exit-status
 | Claude CLI 报 `--json-schema is not a valid JSON Schema` | 检查 `schemas/translate.schema.json` 是否包含 `$schema`（需移除）；确认使用本项目 schema |
 | 翻译超时 / 认证失败 | 确认本机 `claude` 已登录；CI 需 `ANTHROPIC_API_KEY`；`--model` 可切换模型 |
 | `translate.py --dry-run` 显示大量页面 | 确认 `--base-ref` / `.upstream/state.json` 的 `local_base_commit` 指向同步前的提交；首次追赶按批次使用 `--files` 或 `--targets` |
-| QA 报 `section-missing` / 代码块错位 | 按第 7 节结构异常流程修复；不要用 `--allow-drift` 盲目覆盖，先核对源结构 |
+| QA 报 `section-missing` / 代码块错位 | 按第 8 节结构异常流程修复；不要用 `--allow-drift` 盲目覆盖，先核对源结构 |
 | QA 报 `cli-entry-count` | 用条目级逻辑补齐/移除选项；必要时直接调用 `translate_cli_dl`，不要整表重译 |
 | 自动同步没有在周一运行 | 定时工作流从**默认分支**（`main`）运行；确认 `main` 上有 `.github/workflows/sync-upstream.yml` 且仓库 Actions 未禁用 |
 | 自动同步 PR 目标分支不是 `main` | 设计如此：PR base 固定为 `han`，合并后再按需把 `han` 合到 `main` |
@@ -386,7 +437,7 @@ gh run watch <run-id> --exit-status
 | Google 推送部分失败 / 跳过 | 默认每日配额 200；检查 `--max-google` 与日志中的失败 URL；`--strict` 可将失败变为非零退出 |
 | Bing 推送失败 | 检查 `BING_NOW_API_KEY` 及 `https://uv.oaix.tech/<key>.txt` 是否存在 |
 
-## 11. 已知限制与注意事项
+## 12. 已知限制与注意事项
 
 - `.translate/memory.json` 仅写出、未用于复用，翻译成本主要依靠块级/条目级 diff 控制。
 - CI 翻译（`translate=true`）目前不传 `--bare`，依赖 `ANTHROPIC_API_KEY` 环境变量；本地翻译默认使用 Claude Code 登录。
@@ -396,7 +447,7 @@ gh run watch <run-id> --exit-status
 - 仓库根目录的 `push_urls_to_search_engines.py` 仅作手动全量备用，CI 使用 `scripts/push_changed_urls.py`。
 - 自动流程不会自动合并 PR 或自动打 tag，这两个动作保留为人工确认。
 
-## 12. 文件索引
+## 13. 文件索引
 
 | 路径 | 说明 |
 |---|---|

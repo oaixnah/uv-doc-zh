@@ -7,6 +7,8 @@ on:
       - "source/**"
       - "scripts/**"
       - "tests/**"
+      - "pyproject.toml"
+      - "uv.lock"
       - "sync-map.yml"
       - "glossary.yml"
       - "translation-allowlist.yml"
