@@ -140,5 +140,6 @@ jobs:
             - 生成文件（cli/settings/environment/preview）由 `cargo --locked dev generate-*-reference` 产出。
             - 本地/CI 翻译结果与质量门禁报告见 workflow artifact。
             - 请人工审阅后再合并；合并后手动打 tag 触发部署。
+            - 维护流程与排障说明见 [AUTOMATION.md](https://github.com/oaixnah/uv-doc-zh/blob/main/AUTOMATION.md)。
 
             > 本 PR 由 `.github/workflows/sync-upstream.yml` 创建。
