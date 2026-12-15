@@ -43,7 +43,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     sync_parser = sub.add_parser("sync", help="同步上游英文文档（等价 sync_upstream.py）")
     sync_parser.add_argument("--ref", default="latest")
-    sync_parser.add_argument("--generated-dir", default=None)
+    sync_source = sync_parser.add_mutually_exclusive_group()
+    sync_source.add_argument("--generated-dir", default=None)
+    sync_source.add_argument(
+        "--skip-generated", action="store_true", help="跳过生成文件，保留现有生成页"
+    )
     sync_parser.add_argument("--dry-run", action="store_true")
     sync_parser.add_argument("--check", action="store_true")
     sync_parser.add_argument("--allow-generated-pending", action="store_true")
@@ -53,8 +57,9 @@ def build_parser() -> argparse.ArgumentParser:
     translate_parser = sub.add_parser("translate", help="增量翻译（等价 translate.py）")
     translate_parser.add_argument("--files", nargs="*", default=None)
     translate_parser.add_argument("--targets", nargs="*", default=None)
-    translate_parser.add_argument("--dry-run", action="store_true")
-    translate_parser.add_argument("--execute", action="store_true")
+    translate_mode = translate_parser.add_mutually_exclusive_group()
+    translate_mode.add_argument("--dry-run", action="store_true")
+    translate_mode.add_argument("--execute", action="store_true")
     translate_parser.add_argument("--mock", action="store_true")
     translate_parser.add_argument("--allow-drift", action="store_true")
     translate_parser.add_argument("--model", default=None)
@@ -71,10 +76,11 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("test", help="运行 pytest")
 
     pr_parser = sub.add_parser("pr", help="PR 操作")
-    pr_parser.add_argument("--list", action="store_true")
-    pr_parser.add_argument("--create", action="store_true")
-    pr_parser.add_argument("--checks", default=None, metavar="PR")
-    pr_parser.add_argument("--merge", default=None, metavar="PR")
+    pr_action = pr_parser.add_mutually_exclusive_group()
+    pr_action.add_argument("--list", action="store_true")
+    pr_action.add_argument("--create", action="store_true")
+    pr_action.add_argument("--checks", default=None, metavar="PR")
+    pr_action.add_argument("--merge", default=None, metavar="PR")
     pr_parser.add_argument("--head", default=None)
     pr_parser.add_argument("--base", default=PR_BASE_BRANCH)
     pr_parser.add_argument("--title", default=None)
@@ -89,8 +95,9 @@ def build_parser() -> argparse.ArgumentParser:
     push_parser = sub.add_parser(
         "search-push", help="人工推送 sitemap URL 到 Bing/Google（等价 push_changed_urls.py）"
     )
-    push_parser.add_argument("--since", default=None)
-    push_parser.add_argument("--all", action="store_true")
+    push_scope = push_parser.add_mutually_exclusive_group()
+    push_scope.add_argument("--since", default=None)
+    push_scope.add_argument("--all", action="store_true")
     push_parser.add_argument("--dry-run", action="store_true")
     push_parser.add_argument("--max-google", type=int, default=None)
     push_parser.add_argument("--strict", action="store_true")
@@ -169,6 +176,9 @@ def _cmd_status(ctx, runner, ui, as_json: bool) -> int:
 def _cmd_pr(ctx, runner, ui, args) -> int:
     if args.list or not (args.create or args.checks or args.merge):
         data = actions.gh_pr_list_open(ctx, runner, head=args.head)
+        if data is None:
+            ui.error("无法读取打开的 PR 列表")
+            return 1
         print(json.dumps(data, ensure_ascii=False, indent=2))
         return 0
     if args.create:
@@ -249,6 +259,9 @@ def _cmd_workflow(ctx, runner, ui, args) -> int:
         data = actions.gh_run_list(
             ctx, runner, workflow=args.workflow, limit=args.limit
         )
+        if data is None:
+            ui.error("无法读取工作流运行列表")
+            return 1
         print(json.dumps(data, ensure_ascii=False, indent=2))
         return 0
     if args.action == "run":
@@ -316,6 +329,7 @@ def run(
             prune=args.prune,
             no_version=args.no_version,
             allow_generated_pending=args.allow_generated_pending,
+            skip_generated=args.skip_generated,
         )
         return actions.run(ctx, runner, argv_list).returncode
     if command == "translate":

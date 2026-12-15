@@ -8,12 +8,20 @@ def test_version_and_clean_tree():
     assert preflight.check_version("v0.13.15").status == preflight.BLOCK
     assert preflight.check_clean_tree(False).status == preflight.PASS
     assert preflight.check_clean_tree(True).status == preflight.BLOCK
+    assert preflight.check_clean_tree(None).status == preflight.BLOCK
+
+
+def test_site_version_matches():
+    assert preflight.check_site_version("0.13.15", "0.13.15").status == preflight.PASS
+    assert preflight.check_site_version("0.13.15", "0.13.14").status == preflight.BLOCK
+    assert preflight.check_site_version("0.13.15", None).status == preflight.BLOCK
 
 
 def test_tag_absent():
     assert preflight.check_tag_absent("0.13.15", local_exists=False, remote_exists=False).status == preflight.PASS
     assert preflight.check_tag_absent("0.13.15", local_exists=True, remote_exists=False).status == preflight.BLOCK
     assert preflight.check_tag_absent("0.13.15", local_exists=False, remote_exists=True).status == preflight.BLOCK
+    assert preflight.check_tag_absent("0.13.15", local_exists=False, remote_exists=None).status == preflight.BLOCK
 
 
 def test_generated_dir(tmp_path):

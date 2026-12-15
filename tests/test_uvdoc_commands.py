@@ -43,6 +43,13 @@ def test_sync_argv_options(tmp_path):
         assert flag in argv
 
 
+def test_sync_argv_skip_generated(tmp_path):
+    ctx = make_ctx(tmp_path)
+    argv = commands.sync_argv(ctx, skip_generated=True)
+    assert "--skip-generated" in argv
+    assert "--generated-dir" not in argv
+
+
 def test_translate_argv_mode_exclusive(tmp_path):
     ctx = make_ctx(tmp_path)
     argv = commands.translate_argv(ctx)

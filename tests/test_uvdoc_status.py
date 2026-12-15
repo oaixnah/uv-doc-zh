@@ -74,3 +74,15 @@ def test_collect_status_dirty(tmp_path):
     snapshot = collect_status(make_ctx(tmp_path), FakeRunner(handler))
     assert snapshot.dirty is True
     assert snapshot.branch == "feat"
+
+
+def test_collect_status_reports_git_failure(tmp_path):
+    def handler(spec):
+        if "status" in spec.argv and "--porcelain" in spec.argv:
+            return RunResult(128, stderr="fatal: index corrupt\n")
+        return RunResult(0)
+
+    snapshot = collect_status(make_ctx(tmp_path), FakeRunner(handler))
+    assert snapshot.error == "fatal: index corrupt"
+    summary = format_summary(snapshot)
+    assert "工作区: 未知" in summary and "fatal: index corrupt" in summary

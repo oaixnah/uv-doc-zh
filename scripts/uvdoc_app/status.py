@@ -73,9 +73,11 @@ def collect_status(ctx: RepoContext, runner: Runner) -> StatusSnapshot:
         code, branch, _ = _git(ctx, runner, "rev-parse", "--abbrev-ref", "HEAD")
         if code == 0:
             snapshot.branch = branch or None
-        code, status, _ = _git(ctx, runner, "status", "--porcelain")
+        code, status, error = _git(ctx, runner, "status", "--porcelain")
         if code == 0:
             snapshot.dirty = bool(status)
+        else:
+            snapshot.error = error or "无法读取工作区状态"
         code, head, _ = _git(ctx, runner, "rev-parse", "HEAD")
         if code == 0:
             snapshot.head = head or None
@@ -88,13 +90,16 @@ def collect_status(ctx: RepoContext, runner: Runner) -> StatusSnapshot:
 
 
 def format_summary(snapshot: StatusSnapshot) -> str:
+    worktree = "未知" if snapshot.error else ("有改动" if snapshot.dirty else "干净")
     parts = [
         f"版本: v{snapshot.version or '?'}",
         f"上游: {snapshot.upstream_ref or '?'}",
         f"译文基线: {snapshot.translate_ref or '?'}",
         f"分支: {snapshot.branch or '?'}",
-        f"工作区: {'有改动' if snapshot.dirty else '干净'}",
+        f"工作区: {worktree}",
     ]
     if snapshot.recent_tags:
         parts.append(f"最近 tag: {snapshot.recent_tags[0]}")
+    if snapshot.error:
+        parts.append(f"状态错误: {snapshot.error}")
     return "  |  ".join(parts)

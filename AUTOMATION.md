@@ -156,7 +156,7 @@ gh workflow run sync-upstream.yml --ref main -f ref=0.13.15 -f translate=true
 - 同步前要求工作区干净；翻译、发布、合并、打 tag 前展示计划并要求确认。
 - `--allow-drift`、`--prune`、`--seed` 等高级参数不放入主流程，仍使用原脚本。
 - PR 创建默认草稿、base 为 `han`；合并要求检查全部通过并单独确认。
-- 发布检查绑定当前 HEAD 与 `origin/han`，tag 指向已验证的远端提交；推送 tag 后不自动执行搜索推送（由部署工作流完成）。
+- 发布检查绑定当前 HEAD 与 `origin/han`，要求 `mkdocs.yml` 版本号与 tag 一致，tag 指向已验证的远端提交；推送 tag 后不自动执行搜索推送（由部署工作流完成）。
 - 搜索推送是人工入口：先以相同参数 dry-run，再确认真实推送；`--all` 需要二次确认；两个凭据都缺失时阻止执行。
 - 临时 JSON 报告在仓库外生成并清理，不污染工作区。
 
@@ -164,7 +164,7 @@ gh workflow run sync-upstream.yml --ref main -f ref=0.13.15 -f translate=true
 
 ```bash
 uv run scripts/uvdoc.py status [--json]
-uv run scripts/uvdoc.py sync [--ref REF] [--generated-dir DIR] [--dry-run] [--check] [--prune] [--no-version]
+uv run scripts/uvdoc.py sync [--ref REF] [--generated-dir DIR | --skip-generated] [--dry-run] [--check] [--prune] [--no-version]
 uv run scripts/uvdoc.py translate [--files ...] [--targets ...] [--dry-run|--execute] [--mock] [--model ...]
 uv run scripts/uvdoc.py check [--changed-from REF] [--build] [--strict-links] [--json PATH]
 uv run scripts/uvdoc.py build
@@ -236,6 +236,7 @@ uv run scripts/translate.py --seed
 | `--ref <tag/commit/latest>` | 上游版本，默认 `latest`（最新 release） |
 | `--repo <owner/repo>` | 覆盖 `sync-map.yml` 中的上游仓库 |
 | `--generated-dir <dir>` | cargo 生成文件所在目录（包含 `reference/...`） |
+| `--skip-generated` | 不读取生成文件，保留现有生成页（与 `--generated-dir` 互斥） |
 | `--dry-run` | 只输出差异报告，不写文件 |
 | `--check` | 基线校验；存在意外差异时非零退出 |
 | `--allow-generated-pending` | `--check` 时忽略尚未更新的生成页 |
@@ -425,7 +426,7 @@ gh run watch <run-id> --exit-status
 |---|---|
 | 本地 `uv sync` 报镜像 502 | 检查 `pyproject.toml` 的 index；腾讯云内网地址在非腾讯云环境不可用，可改用 `https://mirrors.cloud.tencent.com/pypi/simple/` |
 | Rust 工具链下载失败 / 版本不匹配 | 上游 `rust-toolchain.toml` 可能固定版本；`Cargo.toml` 的 `rust-version` 是最低要求，可用本机已安装版本 `cargo +1.99.1 --locked dev ...` 覆盖 |
-| 本地同步没有生成页 | 未提供 `--generated-dir` 时会有 `generated_pending` 警告并保留旧生成页；按第 2 节在本地生成或让 CI 生成 |
+| 本地同步没有生成页 | 生成文件目录缺失或不完整、或使用 `--skip-generated` 时会有 `generated_pending` 警告并保留旧生成页；按第 2 节在本地生成或让 CI 生成 |
 | Claude CLI 报 `--json-schema is not a valid JSON Schema` | 检查 `schemas/translate.schema.json` 是否包含 `$schema`（需移除）；确认使用本项目 schema |
 | 翻译超时 / 认证失败 | 确认本机 `claude` 已登录；CI 需 `ANTHROPIC_API_KEY`；`--model` 可切换模型 |
 | `translate.py --dry-run` 显示大量页面 | 确认 `--base-ref` / `.upstream/state.json` 的 `local_base_commit` 指向同步前的提交；首次追赶按批次使用 `--files` 或 `--targets` |

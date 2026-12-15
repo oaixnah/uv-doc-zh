@@ -1,6 +1,8 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from uvdoc_app import cli
 from uvdoc_app.process import RunResult
 
@@ -63,6 +65,21 @@ def test_translate_subcommand_builds_expected_argv(tmp_path):
     argv = runner.argvs[0]
     assert any("translate.py" in part for part in argv)
     assert "--dry-run" in argv and "--files" in argv and "concepts" in argv
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ["translate", "--execute", "--dry-run"],
+        ["pr", "--list", "--merge", "1"],
+        ["search-push", "--all", "--since", "0.13.15"],
+        ["sync", "--generated-dir", ".upstream/generated", "--skip-generated"],
+    ],
+)
+def test_conflicting_flags_exit_two(argv):
+    with pytest.raises(SystemExit) as exc:
+        cli.run(argv)
+    assert exc.value.code == 2
 
 
 def test_interactive_menu_exits(tmp_path):

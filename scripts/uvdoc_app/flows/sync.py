@@ -34,6 +34,9 @@ def trigger_sync_workflow(
     poll_interval: float = 2.0,
 ) -> dict | None:
     before = actions.gh_run_list(ctx, runner, workflow=GH_WORKFLOW_SYNC, limit=30)
+    if before is None:
+        ui.error("无法读取工作流运行列表，已中止触发（未调用 gh workflow run）")
+        return None
     before_ids = {str(run.get("databaseId")) for run in before}
     fields = {
         "ref": ref,
@@ -48,6 +51,8 @@ def trigger_sync_workflow(
         if poll_interval > 0 and attempt > 0:
             time.sleep(poll_interval)
         runs = actions.gh_run_list(ctx, runner, workflow=GH_WORKFLOW_SYNC, limit=30)
+        if runs is None:
+            continue
         new_runs = [
             run
             for run in runs
@@ -73,7 +78,9 @@ def _local_sync(ctx: RepoContext, ui: ConsoleUI, runner: Runner, session: Sessio
     if choice == "返回":
         return
     generated_dir: Path | None = None
+    skip_generated = False
     if choice == "跳过（保留现有生成页）":
+        skip_generated = True
         ui.warn(
             "将跳过 reference/cli、settings、environment、preview-features 四个生成页，"
             "它们会保留旧内容"
@@ -98,7 +105,12 @@ def _local_sync(ctx: RepoContext, ui: ConsoleUI, runner: Runner, session: Sessio
 
     ui.rule("上游同步预览（dry-run）")
     preview = actions.run_sync(
-        ctx, runner, ref=ref, generated_dir=generated_dir, dry_run=True
+        ctx,
+        runner,
+        ref=ref,
+        generated_dir=generated_dir,
+        dry_run=True,
+        skip_generated=skip_generated,
     )
     if preview.returncode != 0:
         ui.error(f"同步预览失败（exit={preview.returncode}）")
@@ -106,7 +118,13 @@ def _local_sync(ctx: RepoContext, ui: ConsoleUI, runner: Runner, session: Sessio
     if not ui.confirm(f"确认写入 source/ 并更新状态与版本号（{ref}）？", default=False):
         return
     ui.rule("执行同步")
-    result = actions.run_sync(ctx, runner, ref=ref, generated_dir=generated_dir)
+    result = actions.run_sync(
+        ctx,
+        runner,
+        ref=ref,
+        generated_dir=generated_dir,
+        skip_generated=skip_generated,
+    )
     if result.returncode != 0:
         ui.error(f"同步失败（exit={result.returncode}）")
         return
@@ -160,7 +178,11 @@ def _ci_sync(ctx: RepoContext, ui: ConsoleUI, runner: Runner, session: Session) 
 
 
 def run_sync_flow(ctx: RepoContext, ui: ConsoleUI, runner: Runner, session: Session) -> None:
-    if not actions.git_is_clean(ctx, runner):
+    worktree = actions.git_worktree_state(ctx, runner)
+    if worktree is None:
+        ui.error("无法读取工作区状态，已中止同步")
+        return
+    if not worktree:
         ui.error("工作区存在未提交改动，请先提交或清理后再同步上游")
         return
     mode = ui.select(

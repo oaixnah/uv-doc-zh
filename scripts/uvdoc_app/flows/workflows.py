@@ -16,6 +16,9 @@ def run_workflows_flow(ctx: RepoContext, ui: ConsoleUI, runner: Runner, session:
         return
     while True:
         runs = actions.gh_run_list(ctx, runner, limit=10)
+        if runs is None:
+            ui.error("无法读取工作流运行列表")
+            return
         rows = [
             (
                 run.get("databaseId"),

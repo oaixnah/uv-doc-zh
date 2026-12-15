@@ -47,7 +47,8 @@ def run_build_gate(ctx: RepoContext, ui: ConsoleUI, runner: Runner, session: Ses
     result = actions.run_build(ctx, runner)
     ok = result.returncode == 0
     head = actions.git_rev_parse(ctx, runner, "HEAD") or ""
-    session.record_gate(head, "build", ok, f"exit={result.returncode}")
+    clean = actions.git_worktree_state(ctx, runner) is True
+    session.record_gate(head, "build", ok, f"exit={result.returncode}", clean=clean)
     if ok:
         ui.success("构建通过")
     else:
@@ -60,7 +61,8 @@ def run_test_gate(ctx: RepoContext, ui: ConsoleUI, runner: Runner, session: Sess
     result = actions.run_tests(ctx, runner)
     ok = result.returncode == 0
     head = actions.git_rev_parse(ctx, runner, "HEAD") or ""
-    session.record_gate(head, "tests", ok, f"exit={result.returncode}")
+    clean = actions.git_worktree_state(ctx, runner) is True
+    session.record_gate(head, "tests", ok, f"exit={result.returncode}", clean=clean)
     if ok:
         ui.success("测试通过")
     else:
@@ -83,7 +85,11 @@ def run_quality_flow(ctx: RepoContext, ui: ConsoleUI, runner: Runner, session: S
     report = actions.run_check(ctx, runner, changed_from=changed_from)
     show_check_report(ui, report)
     head = actions.git_rev_parse(ctx, runner, "HEAD") or ""
-    session.record_gate(head, "qa", report.ok, f"errors={report.errors}")
+    scope_name = "full" if changed_from is None else "changed"
+    clean = actions.git_worktree_state(ctx, runner) is True
+    session.record_gate(
+        head, "qa", report.ok, f"errors={report.errors}", scope=scope_name, clean=clean
+    )
 
     if report.error and not report.issues:
         return

@@ -10,8 +10,8 @@ from ..commands import GH_WORKFLOW_CI
 from ..context import RepoContext
 from ..preflight import Check
 from ..process import Runner
-from ..session import Session
-from ..status import collect_status
+from ..session import GateResult, Session
+from ..status import collect_status, read_version
 from ..ui import ConsoleUI
 from .sync import gh_ready
 
@@ -33,10 +33,40 @@ def collect_release_checks(
 ) -> tuple[list[Check], str | None]:
     checks: list[Check] = []
     head = actions.git_rev_parse(ctx, runner, "HEAD")
-    actions.git_fetch(ctx, runner, "han")
-    target = actions.git_rev_parse(ctx, runner, "origin/han")
-    checks.append(preflight.check_clean_tree(not actions.git_is_clean(ctx, runner)))
+    worktree = actions.git_worktree_state(ctx, runner)
+    fetch = actions.git_fetch(ctx, runner, "han")
+    target = None
+    if fetch.returncode != 0:
+        checks.append(
+            Check(
+                "目标分支",
+                preflight.BLOCK,
+                f"git fetch origin/han 失败：{fetch.stderr.strip() or f'exit={fetch.returncode}'}",
+                "请检查网络与 origin 权限后重试",
+            )
+        )
+    else:
+        target = actions.git_rev_parse(ctx, runner, "origin/han")
+        if target is None:
+            checks.append(
+                Check("目标分支", preflight.BLOCK, "找不到 origin/han", "请检查远程分支")
+            )
+        elif head != target:
+            checks.append(
+                Check(
+                    "目标提交",
+                    preflight.BLOCK,
+                    f"HEAD {(head or '')[:7]} 与 origin/han {target[:7]} 不一致",
+                    "请先切到 han 并同步远程提交后再发布",
+                )
+            )
+        else:
+            checks.append(Check("目标提交", preflight.PASS, target[:7]))
+    checks.append(
+        preflight.check_clean_tree(None if worktree is None else not worktree)
+    )
     checks.append(preflight.check_version(version))
+    checks.append(preflight.check_site_version(version, read_version(ctx.root)))
     checks.append(
         preflight.check_tag_absent(
             version,
@@ -44,19 +74,6 @@ def collect_release_checks(
             remote_exists=actions.git_tag_exists_remote(ctx, runner, version),
         )
     )
-    if target is None:
-        checks.append(Check("目标分支", preflight.BLOCK, "找不到 origin/han", "请检查远程分支"))
-    elif head != target:
-        checks.append(
-            Check(
-                "目标提交",
-                preflight.BLOCK,
-                f"HEAD {(head or '')[:7]} 与 origin/han {target[:7]} 不一致",
-                "请先切到 han 并同步远程提交后再发布",
-            )
-        )
-    else:
-        checks.append(Check("目标提交", preflight.PASS, target[:7]))
 
     try:
         upstream = json.loads((ctx.root / ".upstream/state.json").read_text(encoding="utf-8"))
@@ -69,30 +86,37 @@ def collect_release_checks(
         )
 
     if head:
-        qa = session.gate(head, "qa")
+        cache_allowed = worktree is True
+        qa = session.gate(head, "qa") if cache_allowed else None
         if qa is None:
             report = actions.run_check(ctx, runner)
             ok = report.ok and not report.error
-            session.record_gate(head, "qa", ok, f"errors={report.errors}")
-            qa = session.gate(head, "qa")
+            session.record_gate(
+                head, "qa", ok, f"errors={report.errors}", clean=cache_allowed
+            )
+            qa = GateResult(head, "qa", ok, f"errors={report.errors}")
         checks.append(
             Check("质量门禁", preflight.PASS if qa and qa.ok else preflight.BLOCK, qa.detail if qa else "")
         )
 
-        build = session.gate(head, "build")
+        build = session.gate(head, "build") if cache_allowed else None
         if build is None:
             result = actions.run_build(ctx, runner, capture=True)
-            session.record_gate(head, "build", result.returncode == 0, f"exit={result.returncode}")
-            build = session.gate(head, "build")
+            session.record_gate(
+                head, "build", result.returncode == 0, f"exit={result.returncode}", clean=cache_allowed
+            )
+            build = GateResult(head, "build", result.returncode == 0, f"exit={result.returncode}")
         checks.append(
             Check("站点构建", preflight.PASS if build and build.ok else preflight.BLOCK, build.detail if build else "")
         )
 
-        tests = session.gate(head, "tests")
+        tests = session.gate(head, "tests") if cache_allowed else None
         if tests is None:
             result = actions.run_tests(ctx, runner, capture=True)
-            session.record_gate(head, "tests", result.returncode == 0, f"exit={result.returncode}")
-            tests = session.gate(head, "tests")
+            session.record_gate(
+                head, "tests", result.returncode == 0, f"exit={result.returncode}", clean=cache_allowed
+            )
+            tests = GateResult(head, "tests", result.returncode == 0, f"exit={result.returncode}")
         checks.append(
             Check("单元测试", preflight.PASS if tests and tests.ok else preflight.BLOCK, tests.detail if tests else "")
         )
@@ -111,6 +135,8 @@ def locate_deploy_run(
         if poll_interval > 0 and attempt > 0:
             time.sleep(poll_interval)
         runs = actions.gh_run_list(ctx, runner, workflow=GH_WORKFLOW_CI, limit=15)
+        if runs is None:
+            continue
         for run in runs:
             if run.get("event") == "push" and run.get("headBranch") == tag:
                 return run
