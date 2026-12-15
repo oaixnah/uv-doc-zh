@@ -3,7 +3,7 @@
 
 用法：
     uv run scripts/sync_upstream.py --ref 0.13.15
-    uv run scripts/sync_upstream.py --latest --dry-run
+    uv run scripts/sync_upstream.py --ref latest --dry-run
     uv run scripts/sync_upstream.py --ref 0.11.23 --check
     uv run scripts/sync_upstream.py --ref 0.13.15 --generated-dir .upstream/generated
 """
