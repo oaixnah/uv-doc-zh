@@ -9,7 +9,7 @@
 
 一个用 Rust 编写的极其快速的 Python 包和项目管理器。
 
-> **维护者说明**：本仓库的自动化同步、翻译与发布流程见 [AUTOMATION.md](./AUTOMATION.md)。
+> **维护者说明**：自动化同步、翻译与发布流程见 [AUTOMATION.md](./AUTOMATION.md)；交互式维护入口：`uv run scripts/uvdoc.py`。
 
 <p align="center">
   <picture align="center">
