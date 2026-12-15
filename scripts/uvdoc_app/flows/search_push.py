@@ -8,10 +8,13 @@ from pathlib import Path
 from .. import actions, preflight
 from ..context import RepoContext
 from ..process import Runner
+from ..session import Session
 from ..ui import ConsoleUI
 
 
-def run_search_push_flow(ctx: RepoContext, ui: ConsoleUI, runner: Runner) -> None:
+def run_search_push_flow(
+    ctx: RepoContext, ui: ConsoleUI, runner: Runner, session: Session
+) -> None:
     sitemap = ctx.root / "site/sitemap.xml"
     if not sitemap.exists():
         ui.error("未找到 site/sitemap.xml；请先完成构建或由部署工作流生成站点后再推送")

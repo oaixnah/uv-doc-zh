@@ -318,5 +318,5 @@ def test_summarize_checks():
 def test_search_push_blocks_without_sitemap(tmp_path):
     runner = FakeRunner()
     ui = make_ui(FakePrompter())
-    search_push.run_search_push_flow(make_ctx(tmp_path), ui, runner)
+    search_push.run_search_push_flow(make_ctx(tmp_path), ui, runner, Session())
     assert runner.argvs == []
