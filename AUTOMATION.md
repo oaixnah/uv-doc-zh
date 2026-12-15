@@ -120,9 +120,9 @@ gh workflow run sync-upstream.yml --ref main -f ref=0.13.15 -f translate=true
      - 合并生成页，展开 `concepts/preview.md` 的 preview snippet；
      - 生成 `.upstream/sync-report.json`，更新 `.upstream/state.json` 与 `mkdocs.yml` 版本号；
    - 可选翻译（`translate=true`）：`uv run scripts/translate.py --execute`；
-   - `check_translation.py --changed-from origin/han` 与 `mkdocs build --strict`；
+   - `check_translation.py --changed-from origin/main` 与 `mkdocs build --strict`；
    - 上传报告 artifact；`dry_run` 时跳过 PR；
-   - 否则由 `peter-evans/create-pull-request` 创建**草稿 PR**：分支 `auto/upstream-<run_id>`，**base 为 `han`**，只包含 `source/`、`docs/`、`mkdocs.yml`、状态文件等。
+   - 否则由 `peter-evans/create-pull-request` 创建**草稿 PR**：分支 `auto/upstream-<run_id>`，**base 为 `main`**，只包含 `source/`、`docs/`、`mkdocs.yml`、状态文件等。
 
 自动同步 PR 不会自动合并，也不会自动打 tag。合并同步 PR 后，再按第 5 节翻译或直接进入发布（如本批次无内容变更）。
 
@@ -145,7 +145,7 @@ gh workflow run sync-upstream.yml --ref main -f ref=0.13.15 -f translate=true
 | 同步上游文档 | 本地同步（dry-run 预览 → 确认写入）或 CI 同步（dispatch `sync-upstream.yml` 并定位新运行） |
 | 翻译待处理内容 | 预览待翻译页面；按全部/顶层目录/自定义 `--files`/多选目标页选择范围；确认后执行；失败后重新计算剩余 |
 | 质量门禁与构建 | 变更页或全量 QA、`mkdocs build --strict`、`pytest` |
-| Git 与 PR | 基于 `origin/han` 创建分支、按路径暂存并提交、push、创建草稿 PR、查看检查、确认合并 |
+| Git 与 PR | 基于 `origin/main` 创建分支、按路径暂存并提交、push、创建草稿 PR、查看检查、确认合并 |
 | 发布版本（tag） | 发布检查清单（工作区、版本、标签、目标提交、QA、构建、测试），输入完整标签名确认后打 tag/push |
 | 搜索引擎推送 | 人工补推/重试；先 dry-run 再确认真实推送 |
 | GitHub Actions | 最近运行列表、等待运行、查看失败日志、触发 `sync-upstream.yml` |
@@ -155,8 +155,8 @@ gh workflow run sync-upstream.yml --ref main -f ref=0.13.15 -f translate=true
 
 - 同步前要求工作区干净；翻译、发布、合并、打 tag 前展示计划并要求确认。
 - `--allow-drift`、`--prune`、`--seed` 等高级参数不放入主流程，仍使用原脚本。
-- PR 创建默认草稿、base 为 `han`；合并要求检查全部通过并单独确认。
-- 发布检查绑定当前 HEAD 与 `origin/han`，tag 指向已验证的远端提交；推送 tag 后不自动执行搜索推送（由部署工作流完成）。
+- PR 创建默认草稿、base 为 `main`；合并要求检查全部通过并单独确认。
+- 发布检查绑定当前 HEAD 与 `origin/main`，要求 `mkdocs.yml` 版本号与 tag 一致，tag 指向已验证的远端提交；推送 tag 后不自动执行搜索推送（由部署工作流完成）。
 - 搜索推送是人工入口：先以相同参数 dry-run，再确认真实推送；`--all` 需要二次确认；两个凭据都缺失时阻止执行。
 - 临时 JSON 报告在仓库外生成并清理，不污染工作区。
 
@@ -164,7 +164,7 @@ gh workflow run sync-upstream.yml --ref main -f ref=0.13.15 -f translate=true
 
 ```bash
 uv run scripts/uvdoc.py status [--json]
-uv run scripts/uvdoc.py sync [--ref REF] [--generated-dir DIR] [--dry-run] [--check] [--prune] [--no-version]
+uv run scripts/uvdoc.py sync [--ref REF] [--generated-dir DIR | --skip-generated] [--dry-run] [--check] [--prune] [--no-version]
 uv run scripts/uvdoc.py translate [--files ...] [--targets ...] [--dry-run|--execute] [--mock] [--model ...]
 uv run scripts/uvdoc.py check [--changed-from REF] [--build] [--strict-links] [--json PATH]
 uv run scripts/uvdoc.py build
@@ -192,14 +192,14 @@ uv run scripts/translate.py --execute --files reference/cli.md \
   --targets reference/cli/add.md reference/cli/run.md
 
 # 3) 质量门禁与构建
-uv run scripts/check_translation.py --changed-from origin/han
+uv run scripts/check_translation.py --changed-from origin/main
 UV_ANALYTICS_PROVIDER= UV_GOOGLE_ANALYTICS_KEY= UV_CLARITY_PROJECT_ID= \
   uv run mkdocs build --strict
 
 # 4) 提交并开 PR
 git add -A && git commit -m "docs(translate): ..."
 git push -u origin <branch>
-gh pr create --draft --base han --head <branch>
+gh pr create --draft --base main --head <branch>
 ```
 
 **过滤参数**
@@ -236,6 +236,7 @@ uv run scripts/translate.py --seed
 | `--ref <tag/commit/latest>` | 上游版本，默认 `latest`（最新 release） |
 | `--repo <owner/repo>` | 覆盖 `sync-map.yml` 中的上游仓库 |
 | `--generated-dir <dir>` | cargo 生成文件所在目录（包含 `reference/...`） |
+| `--skip-generated` | 不读取生成文件，保留现有生成页（与 `--generated-dir` 互斥） |
 | `--dry-run` | 只输出差异报告，不写文件 |
 | `--check` | 基线校验；存在意外差异时非零退出 |
 | `--allow-generated-pending` | `--check` 时忽略尚未更新的生成页 |
@@ -278,7 +279,7 @@ uv run scripts/sync_upstream.py --ref 0.13.15 --generated-dir /tmp/uv-src/docs
 
 ```bash
 uv run scripts/check_translation.py                     # 全量
-uv run scripts/check_translation.py --changed-from origin/han
+uv run scripts/check_translation.py --changed-from origin/main
 uv run scripts/check_translation.py --build --json .translate/check.json
 ```
 
@@ -385,15 +386,15 @@ UV_ANALYTICS_PROVIDER= UV_GOOGLE_ANALYTICS_KEY= UV_CLARITY_PROJECT_ID= \
 
 - `mkdocs.yml` 的 copyright 版本号与即将发布的 tag 一致（同步时已自动更新）；
 - `translation-allowlist.yml` 没有过期或不再需要的条目；
-- 待发布的提交已合并到 `han`（并按需同步到 `main`）。
+- 待发布的提交已合并到 `main`。
 
 ### 打 tag 与部署
 
 tag 命名与上游一致，**不带 `v` 前缀**（如 `0.13.15`）：
 
 ```bash
-git fetch origin han
-git tag -a 0.13.15 -m "uv 中文文档 0.13.15" origin/han
+git fetch origin main
+git tag -a 0.13.15 -m "uv 中文文档 0.13.15" origin/main
 git push origin 0.13.15
 ```
 
@@ -425,14 +426,14 @@ gh run watch <run-id> --exit-status
 |---|---|
 | 本地 `uv sync` 报镜像 502 | 检查 `pyproject.toml` 的 index；腾讯云内网地址在非腾讯云环境不可用，可改用 `https://mirrors.cloud.tencent.com/pypi/simple/` |
 | Rust 工具链下载失败 / 版本不匹配 | 上游 `rust-toolchain.toml` 可能固定版本；`Cargo.toml` 的 `rust-version` 是最低要求，可用本机已安装版本 `cargo +1.99.1 --locked dev ...` 覆盖 |
-| 本地同步没有生成页 | 未提供 `--generated-dir` 时会有 `generated_pending` 警告并保留旧生成页；按第 2 节在本地生成或让 CI 生成 |
+| 本地同步没有生成页 | 生成文件目录缺失或不完整、或使用 `--skip-generated` 时会有 `generated_pending` 警告并保留旧生成页；按第 2 节在本地生成或让 CI 生成 |
 | Claude CLI 报 `--json-schema is not a valid JSON Schema` | 检查 `schemas/translate.schema.json` 是否包含 `$schema`（需移除）；确认使用本项目 schema |
 | 翻译超时 / 认证失败 | 确认本机 `claude` 已登录；CI 需 `ANTHROPIC_API_KEY`；`--model` 可切换模型 |
 | `translate.py --dry-run` 显示大量页面 | 确认 `--base-ref` / `.upstream/state.json` 的 `local_base_commit` 指向同步前的提交；首次追赶按批次使用 `--files` 或 `--targets` |
 | QA 报 `section-missing` / 代码块错位 | 按第 8 节结构异常流程修复；不要用 `--allow-drift` 盲目覆盖，先核对源结构 |
 | QA 报 `cli-entry-count` | 用条目级逻辑补齐/移除选项；必要时直接调用 `translate_cli_dl`，不要整表重译 |
 | 自动同步没有在周一运行 | 定时工作流从**默认分支**（`main`）运行；确认 `main` 上有 `.github/workflows/sync-upstream.yml` 且仓库 Actions 未禁用 |
-| 自动同步 PR 目标分支不是 `main` | 设计如此：PR base 固定为 `han`，合并后再按需把 `han` 合到 `main` |
+| 自动同步 PR 目标分支不是 `main` | PR base 固定为 `main`；检查 `sync-upstream.yml` 的 `base` 配置 |
 | 发布时没有找到上一 tag | 首次发布会回退 `--all` 全量推送；之后确保 tag 形如 `0.13.15` |
 | Google 推送部分失败 / 跳过 | 默认每日配额 200；检查 `--max-google` 与日志中的失败 URL；`--strict` 可将失败变为非零退出 |
 | Bing 推送失败 | 检查 `BING_NOW_API_KEY` 及 `https://uv.oaix.tech/<key>.txt` 是否存在 |
@@ -443,7 +444,7 @@ gh run watch <run-id> --exit-status
 - CI 翻译（`translate=true`）目前不传 `--bare`，依赖 `ANTHROPIC_API_KEY` 环境变量；本地翻译默认使用 Claude Code 登录。
 - `reference/benchmarks.md` 是人工重写页（`manual`），不会自动翻译。
 - `reference/contributing.md` 被排除，相关链接重写到上游 CONTRIBUTING。
-- 定时工作流从默认分支 `main` 运行，但 PR base 是 `han`；工作流文件有改动时需同步到 `main` 才会被定时任务采用。
+- 定时工作流从默认分支 `main` 运行，PR base 也是 `main`；工作流文件有改动时合并到 `main` 后才会被定时任务采用。
 - 仓库根目录的 `push_urls_to_search_engines.py` 仅作手动全量备用，CI 使用 `scripts/push_changed_urls.py`。
 - 自动流程不会自动合并 PR 或自动打 tag，这两个动作保留为人工确认。
 

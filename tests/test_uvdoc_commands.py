@@ -43,6 +43,13 @@ def test_sync_argv_options(tmp_path):
         assert flag in argv
 
 
+def test_sync_argv_skip_generated(tmp_path):
+    ctx = make_ctx(tmp_path)
+    argv = commands.sync_argv(ctx, skip_generated=True)
+    assert "--skip-generated" in argv
+    assert "--generated-dir" not in argv
+
+
 def test_translate_argv_mode_exclusive(tmp_path):
     ctx = make_ctx(tmp_path)
     argv = commands.translate_argv(ctx)
@@ -66,7 +73,7 @@ def test_check_and_push_argv(tmp_path):
     ctx = make_ctx(tmp_path)
     argv = commands.check_argv(
         ctx,
-        changed_from="origin/han",
+        changed_from="origin/main",
         build=True,
         strict_links=True,
         json_path=Path("/tmp/check.json"),

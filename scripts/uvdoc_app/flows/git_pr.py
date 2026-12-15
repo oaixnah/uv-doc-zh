@@ -38,14 +38,25 @@ def summarize_checks(view: dict) -> tuple[bool, str]:
     failed = []
     for item in rollup:
         name = item.get("name") or item.get("context") or "check"
-        status = item.get("status") or item.get("state") or ""
-        conclusion = item.get("conclusion") or item.get("state") or ""
-        if status and status != "COMPLETED" and status not in {"SUCCESS"}:
+        status = str(item.get("status") or "").upper()
+        conclusion = str(item.get("conclusion") or "").upper()
+        state = str(item.get("state") or "").upper()
+        if status:
+            if status == "SUCCESS":
+                continue
+            if status != "COMPLETED":
+                pending.append(name)
+                continue
+            if conclusion in PASS_CONCLUSIONS:
+                continue
+            failed.append(f"{name}({conclusion or status})")
+            continue
+        if state == "SUCCESS":
+            continue
+        if state in {"PENDING", "EXPECTED"}:
             pending.append(name)
             continue
-        if conclusion in PASS_CONCLUSIONS:
-            continue
-        failed.append(f"{name}({conclusion or status})")
+        failed.append(f"{name}({state or 'unknown'})")
     if failed:
         return False, "失败：" + ", ".join(failed[:5])
     if pending:
@@ -58,7 +69,11 @@ def _current_branch(ctx: RepoContext, runner: Runner) -> str:
 
 
 def _create_branch(ctx: RepoContext, ui: ConsoleUI, runner: Runner) -> None:
-    if not actions.git_is_clean(ctx, runner):
+    worktree = actions.git_worktree_state(ctx, runner)
+    if worktree is None:
+        ui.error("无法读取工作区状态，已中止创建分支")
+        return
+    if not worktree:
         ui.error("工作区不干净，请先提交或清理后再创建分支")
         return
     branch = ui.text("新分支名称", default="")
@@ -125,6 +140,9 @@ def _create_pr(ctx: RepoContext, ui: ConsoleUI, runner: Runner) -> None:
         return
     branch = _current_branch(ctx, runner)
     existing = actions.gh_pr_list_open(ctx, runner, head=branch)
+    if existing is None:
+        ui.error("无法读取打开的 PR 列表，已中止以免重复创建")
+        return
     if existing:
         ui.info(f"该分支已有打开的 PR：{existing[0].get('url')}")
         return
@@ -150,6 +168,9 @@ def _view_checks(ctx: RepoContext, ui: ConsoleUI, runner: Runner) -> None:
     if not gh_ready(ctx, ui, runner):
         return
     open_prs = actions.gh_pr_list_open(ctx, runner)
+    if open_prs is None:
+        ui.error("无法读取打开的 PR 列表")
+        return
     if open_prs:
         rows = [(pr.get("number"), pr.get("title"), pr.get("headRefName")) for pr in open_prs]
         ui.table("打开的 PR", ["编号", "标题", "头分支"], rows)

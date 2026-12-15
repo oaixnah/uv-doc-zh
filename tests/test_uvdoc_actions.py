@@ -72,7 +72,7 @@ def test_run_check_reads_report_on_exit_one(tmp_path):
         )
         return RunResult(1)
 
-    report = actions.run_check(make_ctx(tmp_path), FakeRunner(handler), changed_from="origin/han")
+    report = actions.run_check(make_ctx(tmp_path), FakeRunner(handler), changed_from="origin/main")
     assert not report.ok
     assert report.returncode == 1
     assert report.errors == 1 and report.warnings == 2
@@ -91,3 +91,15 @@ def test_load_allowlist(tmp_path):
     )
     assert actions.load_allowlist(tmp_path)[0]["rule"] == "x"
     assert actions.load_allowlist(tmp_path / "missing") == []
+
+
+def test_gh_list_distinguishes_failure_from_empty(tmp_path):
+    ctx = make_ctx(tmp_path)
+    failed = actions.gh_run_list(ctx, FakeRunner(lambda spec: RunResult(1, stderr="auth failed")))
+    assert failed is None
+    empty = actions.gh_run_list(ctx, FakeRunner(lambda spec: RunResult(0, stdout="[]")))
+    assert empty == []
+    failed_prs = actions.gh_pr_list_open(
+        ctx, FakeRunner(lambda spec: RunResult(0, stdout="{bad"))
+    )
+    assert failed_prs is None

@@ -6,6 +6,7 @@
     uv run scripts/sync_upstream.py --ref latest --dry-run
     uv run scripts/sync_upstream.py --ref 0.11.23 --check
     uv run scripts/sync_upstream.py --ref 0.13.15 --generated-dir .upstream/generated
+    uv run scripts/sync_upstream.py --ref 0.13.15 --skip-generated
 """
 
 from __future__ import annotations
@@ -96,6 +97,34 @@ def update_version(mkdocs_path: Path, tag: str) -> bool:
     return True
 
 
+def load_generated_files(
+    config: dict, generated_dir: Path, *, skip: bool = False
+) -> tuple[dict[str, str], list[str], bool]:
+    """读取生成文件；返回 (文件, warning, 是否缺少部分或全部生成页)。"""
+    files = config.get("providers", {}).get("generated", {}).get("files", {})
+    expected = set(files.values())
+    if skip:
+        return {}, ["已跳过生成文件，保留现有生成页"], True
+    generated, warnings = load_generated_dir(generated_dir, config)
+    pending = not generated or not expected.issubset(generated)
+    return generated, warnings, pending
+
+
+def restore_pending_generated(
+    new_docs: dict[str, str],
+    old_docs: dict[str, str],
+    generated_files: set[str],
+    *,
+    pending: bool,
+) -> None:
+    """生成文件不全时，仅回填缺失的旧生成页；已有新文件保持更新。"""
+    if not pending:
+        return
+    for rel in generated_files:
+        if rel not in new_docs and rel in old_docs:
+            new_docs[rel] = old_docs[rel]
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ref", default="latest", help="上游 tag/commit，默认 latest release")
@@ -104,7 +133,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--source-dir", default="source")
     parser.add_argument("--state", default=".upstream/state.json")
     parser.add_argument("--report", default=".upstream/sync-report.json")
-    parser.add_argument("--generated-dir", default=None, help="cargo 生成文件目录")
+    generated_source = parser.add_mutually_exclusive_group()
+    generated_source.add_argument("--generated-dir", default=None, help="cargo 生成文件目录")
+    generated_source.add_argument(
+        "--skip-generated", action="store_true", help="跳过生成文件，保留现有生成页"
+    )
     parser.add_argument("--dry-run", action="store_true", help="只输出报告，不落盘")
     parser.add_argument("--check", action="store_true", help="基线校验：有差异则非零退出")
     parser.add_argument("--allow-generated-pending", action="store_true")
@@ -117,7 +150,6 @@ def main(argv: list[str] | None = None) -> int:
     repo = args.repo or config.get("providers", {}).get("github", {}).get("repo", "astral-sh/uv")
     source_dir = Path(args.source_dir)
     old_docs = read_source_dir(source_dir)
-    generated_pending = False
     warnings: list[str] = []
 
     try:
@@ -138,12 +170,12 @@ def main(argv: list[str] | None = None) -> int:
     generated_dir = Path(args.generated_dir) if args.generated_dir else Path(
         config.get("providers", {}).get("generated", {}).get("artifact_dir", ".upstream/generated")
     )
-    generated, generated_warnings = load_generated_dir(generated_dir, config)
+    generated, generated_warnings, generated_pending = load_generated_files(
+        config, generated_dir, skip=args.skip_generated
+    )
     warnings.extend(generated_warnings)
     if generated:
         new_docs.update(generated)
-    else:
-        generated_pending = True
 
     snippet_warnings = expand_snippets(new_docs, generated, config)
     warnings.extend(snippet_warnings)
@@ -151,10 +183,9 @@ def main(argv: list[str] | None = None) -> int:
     generated_files = set(
         config.get("providers", {}).get("generated", {}).get("files", {}).values()
     )
-    if generated_pending:
-        for rel in generated_files:
-            if rel not in new_docs and rel in old_docs:
-                new_docs[rel] = old_docs[rel]
+    restore_pending_generated(
+        new_docs, old_docs, generated_files, pending=generated_pending
+    )
 
     report = build_report(
         old_docs,

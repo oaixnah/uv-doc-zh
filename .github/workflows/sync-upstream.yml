@@ -101,8 +101,8 @@ jobs:
         run: uv run scripts/translate.py --execute
       - name: Check changed translations
         run: |
-          git fetch origin han
-          uv run scripts/check_translation.py --changed-from origin/han --json translation-check.json
+          git fetch origin main
+          uv run scripts/check_translation.py --changed-from origin/main --json translation-check.json
       - name: Build docs
         env:
           UV_ANALYTICS_PROVIDER: ""
@@ -123,7 +123,7 @@ jobs:
         uses: peter-evans/create-pull-request@v7
         with:
           branch: auto/upstream-${{ github.run_id }}
-          base: han
+          base: main
           title: "docs(sync): 同步上游文档 ${{ needs.resolve.outputs.ref }}"
           draft: true
           delete-branch: true

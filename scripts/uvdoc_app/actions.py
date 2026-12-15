@@ -43,6 +43,7 @@ def run_sync(
     check: bool = False,
     prune: bool = False,
     no_version: bool = False,
+    skip_generated: bool = False,
 ) -> RunResult:
     argv = sync_argv(
         ctx,
@@ -52,6 +53,7 @@ def run_sync(
         check=check,
         prune=prune,
         no_version=no_version,
+        skip_generated=skip_generated,
     )
     return run(ctx, runner, argv)
 
@@ -244,8 +246,16 @@ def git_rev_parse(ctx: RepoContext, runner: Runner, ref: str) -> str | None:
     return result.stdout.strip() or None
 
 
+def git_worktree_state(ctx: RepoContext, runner: Runner) -> bool | None:
+    """返回 True（干净）、False（有改动）或 None（无法判断）。"""
+    result = git(ctx, runner, "status", "--porcelain")
+    if result.returncode != 0:
+        return None
+    return not result.stdout.strip()
+
+
 def git_is_clean(ctx: RepoContext, runner: Runner) -> bool:
-    return not git_status_short(ctx, runner).strip()
+    return git_worktree_state(ctx, runner) is True
 
 
 def git_switch_new_branch(ctx: RepoContext, runner: Runner, branch: str, start: str) -> RunResult:
@@ -268,9 +278,12 @@ def git_tag_exists_local(ctx: RepoContext, runner: Runner, tag: str) -> bool:
     return git(ctx, runner, "rev-parse", "--verify", f"refs/tags/{tag}").returncode == 0
 
 
-def git_tag_exists_remote(ctx: RepoContext, runner: Runner, tag: str) -> bool:
+def git_tag_exists_remote(ctx: RepoContext, runner: Runner, tag: str) -> bool | None:
+    """返回 True/False；无法查询远端时返回 None。"""
     result = git(ctx, runner, "ls-remote", "--tags", "origin", f"refs/tags/{tag}")
-    return result.returncode == 0 and bool(result.stdout.strip())
+    if result.returncode != 0:
+        return None
+    return bool(result.stdout.strip())
 
 
 def git_create_tag(ctx: RepoContext, runner: Runner, tag: str, target: str, message: str) -> RunResult:
@@ -293,14 +306,19 @@ def gh_authenticated(ctx: RepoContext, runner: Runner) -> bool:
     return result.returncode == 0
 
 
+class GhQueryError(RuntimeError):
+    """gh 查询失败或返回了无法解析的数据。"""
+
+
 def _gh_json(ctx: RepoContext, runner: Runner, args: Sequence[str]):
     result = runner.run(RunSpec(argv=["gh", *args], cwd=ctx.root, capture=True))
     if result.returncode != 0:
-        return None
+        detail = result.stderr.strip() or result.stdout.strip()
+        raise GhQueryError(detail or f"gh 命令失败（exit={result.returncode}）")
     try:
         return json.loads(result.stdout)
-    except json.JSONDecodeError:
-        return None
+    except json.JSONDecodeError as exc:
+        raise GhQueryError(f"gh 返回的 JSON 无法解析：{exc}") from exc
 
 
 def gh_run_list(
@@ -309,13 +327,16 @@ def gh_run_list(
     *,
     workflow: str | None = None,
     limit: int = 15,
-) -> list[dict]:
+) -> list[dict] | None:
     fields = "databaseId,workflowName,displayTitle,status,conclusion,event,headBranch,headSha,createdAt,url"
     args = ["run", "list", "--limit", str(limit), "--json", fields]
     if workflow:
         args[1:1] = ["--workflow", workflow]
-    data = _gh_json(ctx, runner, args)
-    return data if isinstance(data, list) else []
+    try:
+        data = _gh_json(ctx, runner, args)
+    except GhQueryError:
+        return None
+    return data if isinstance(data, list) else None
 
 
 def gh_workflow_run(
@@ -339,12 +360,15 @@ def gh_run_log_failed(ctx: RepoContext, runner: Runner, run_id: str | int) -> Ru
     return run(ctx, runner, ["gh", "run", "view", str(run_id), "--log-failed"])
 
 
-def gh_pr_list_open(ctx: RepoContext, runner: Runner, head: str | None = None) -> list[dict]:
+def gh_pr_list_open(ctx: RepoContext, runner: Runner, head: str | None = None) -> list[dict] | None:
     args = ["pr", "list", "--state", "open", "--json", "number,url,title,headRefName,baseRefName"]
     if head:
         args[2:2] = ["--head", head]
-    data = _gh_json(ctx, runner, args)
-    return data if isinstance(data, list) else []
+    try:
+        data = _gh_json(ctx, runner, args)
+    except GhQueryError:
+        return None
+    return data if isinstance(data, list) else None
 
 
 def gh_pr_create(
@@ -364,17 +388,20 @@ def gh_pr_create(
 
 
 def gh_pr_view(ctx: RepoContext, runner: Runner, pr: str | int) -> dict | None:
-    data = _gh_json(
-        ctx,
-        runner,
-        [
-            "pr",
-            "view",
-            str(pr),
-            "--json",
-            "number,url,title,state,headRefName,baseRefName,mergeStateStatus,statusCheckRollup",
-        ],
-    )
+    try:
+        data = _gh_json(
+            ctx,
+            runner,
+            [
+                "pr",
+                "view",
+                str(pr),
+                "--json",
+                "number,url,title,state,headRefName,baseRefName,mergeStateStatus,statusCheckRollup",
+            ],
+        )
+    except GhQueryError:
+        return None
     return data if isinstance(data, dict) else None
 
 

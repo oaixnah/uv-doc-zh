@@ -15,7 +15,7 @@ BUILD_ENV = {
 
 GH_WORKFLOW_SYNC = "sync-upstream.yml"
 GH_WORKFLOW_CI = "ci.yml"
-PR_BASE_BRANCH = "han"
+PR_BASE_BRANCH = "main"
 
 
 def _script(ctx: RepoContext, name: str) -> list[str]:
@@ -32,10 +32,13 @@ def sync_argv(
     prune: bool = False,
     no_version: bool = False,
     allow_generated_pending: bool = False,
+    skip_generated: bool = False,
 ) -> list[str]:
     argv = _script(ctx, "sync_upstream.py") + ["--ref", ref]
     if generated_dir is not None:
         argv += ["--generated-dir", str(generated_dir)]
+    if skip_generated:
+        argv.append("--skip-generated")
     if dry_run:
         argv.append("--dry-run")
     if check:

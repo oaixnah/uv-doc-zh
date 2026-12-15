@@ -55,11 +55,23 @@ class Session:
     def invalidate_gates(self) -> None:
         self.gates.clear()
 
-    def _key(self, head: str, name: str) -> str:
-        return f"{head}:{name}"
+    def _key(self, head: str, name: str, scope: str) -> str:
+        return f"{head}:{scope}:{name}"
 
-    def record_gate(self, head: str, name: str, ok: bool, detail: str = "") -> None:
-        self.gates[self._key(head, name)] = GateResult(head, name, ok, detail)
+    def record_gate(
+        self,
+        head: str,
+        name: str,
+        ok: bool,
+        detail: str = "",
+        *,
+        scope: str = "full",
+        clean: bool = True,
+    ) -> None:
+        # 脏工作区上的结果无法代表提交内容，不进入可复用缓存。
+        if not clean:
+            return
+        self.gates[self._key(head, name, scope)] = GateResult(head, name, ok, detail)
 
-    def gate(self, head: str, name: str) -> GateResult | None:
-        return self.gates.get(self._key(head, name))
+    def gate(self, head: str, name: str, *, scope: str = "full") -> GateResult | None:
+        return self.gates.get(self._key(head, name, scope))
