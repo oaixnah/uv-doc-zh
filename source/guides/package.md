@@ -17,6 +17,10 @@ If your project does not include a `[build-system]` definition in the `pyproject
 build it during `uv sync` operations in the project, but will fall back to the legacy setuptools
 build system during `uv build`.
 
+!!! note
+
+    Projects created with `uv init` include a `[build-system]` definition by default.
+
 We strongly recommend configuring a build system. Read more about build systems in the
 [project configuration](../concepts/projects/config.md#build-systems) documentation.
 
@@ -38,8 +42,9 @@ Alternatively, `uv build <SRC>` will build the package in the specified director
 
     By default, `uv build` respects `tool.uv.sources` when resolving build dependencies from the
     `build-system.requires` section of the `pyproject.toml`. When publishing a package, we recommend
-    running `uv build --no-sources` to ensure that the package builds correctly when `tool.uv.sources`
-    is disabled, as is the case when using other build tools, like [`pypa/build`](https://github.com/pypa/build).
+    running `uv build --no-sources` to ensure that the package builds correctly when
+    `tool.uv.sources` is disabled, as is the case when using other build tools, like
+    [`pypa/build`](https://github.com/pypa/build).
 
 ## Updating your version
 
@@ -63,7 +68,7 @@ $ uv version
 hello-world 1.0.0
 ```
 
-To increase the version of your package semantics, use the `--bump` option:
+To increment a component of your package version, use the `--bump` option:
 
 ```console
 $ uv version --bump minor
@@ -111,7 +116,7 @@ hello-world 1.3.1b2 => 1.3.1
 !!! info
 
     By default, when `uv version` modifies the project it will perform a lock and sync. To
-    prevent locking and syncing, use `--frozen`, or,  to just prevent syncing, use `--no-sync`.
+    prevent locking and syncing, use `--frozen`. To prevent only syncing, use `--no-sync`.
 
 ## Publishing your package
 
@@ -131,6 +136,13 @@ Set a PyPI token with `--token` or `UV_PUBLISH_TOKEN`, or set a username with `-
 PyPI from GitHub Actions or another Trusted Publisher, you don't need to set any credentials.
 Instead,
 [add a trusted publisher to the PyPI project](https://docs.pypi.org/trusted-publishers/adding-a-publisher/).
+
+When using trusted publishing, uv will attempt to invalidate the short-lived PyPI token after
+publishing, even if publishing fails. This further reduces the exposure period for the short-lived
+token, beyond its already short lifetime.
+
+If invalidation fails, uv emits a warning without changing the publishing result. Tokens provided
+explicitly with `--token` or `UV_PUBLISH_TOKEN` are not revoked.
 
 !!! note
 
@@ -156,11 +168,11 @@ explicit = true
 
 Even though `uv publish` retries failed uploads, it can happen that publishing fails in the middle,
 with some files uploaded and some files still missing. With PyPI, you can retry the exact same
-command, existing identical files will be ignored. With other registries, use
+command; existing identical files will be ignored. With other registries, use
 `--check-url <index url>` with the index URL (not the publishing URL) the packages belong to. When
 using `--index`, the index URL is used as check URL. uv will skip uploading files that are identical
 to files in the registry, and it will also handle raced parallel uploads. Note that existing files
-need to match exactly with those previously uploaded to the registry, this avoids accidentally
+need to match exactly with those previously uploaded to the registry. This avoids accidentally
 publishing source distribution and wheels with different contents for the same version.
 
 ### Uploading attestations with your package

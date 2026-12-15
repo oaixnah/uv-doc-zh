@@ -81,7 +81,7 @@ a = "example_plugin_a"
 ```python title="example/__init__.py"
 from importlib.metadata import entry_points
 
-for plugin in entry_points(group='example.plugins'):
+for plugin in entry_points(group="example.plugins"):
     plugin.load()
 ```
 
@@ -95,7 +95,7 @@ for plugin in entry_points(group='example.plugins'):
 
 uv 通过是否存在构建系统来判断项目是否包含应安装到项目虚拟环境中的包。如果未定义构建系统，uv 将不会尝试构建或安装项目本身，仅安装其依赖项。如果定义了构建系统，uv 将构建项目并将其安装到项目环境中。
 
-可以在 `uv init` 时使用 `--build-backend` 选项来创建具有适当布局的打包项目。可以在 `uv init` 时使用 `--package` 选项来创建使用默认构建系统的打包项目。
+默认情况下，`uv init` 会使用 [uv 构建后端](../build-backend.md) 创建一个打包项目。可以提供 `--build-backend` 选项来选择其他构建后端，也可以提供 `--no-package` 选项来创建一个扁平的、未打包的项目。
 
 !!! note
 
@@ -178,7 +178,6 @@ $ python -c "import sysconfig; print(sysconfig.get_config_var('prefix'))"
 在可能的情况下，我们建议扩充构建依赖项而非完全禁用构建隔离，因为后一种方法要求在安装包*之前*将构建依赖项安装到项目环境中，这可能导致更复杂的安装步骤、项目环境中包含多余的包，以及在其他环境中难以重现项目环境。
 
 ### 扩充构建依赖项 {#augmenting-build-dependencies}
-
 要为特定包扩充构建依赖项列表，请将其添加到 `pyproject.toml` 中的 [`extra-build-dependencies`](../../reference/settings/configuration.md#extra-build-dependencies) 列表。
 
 例如，要构建 `cchardet` 并添加 `cython` 作为额外的构建依赖项，请在 `pyproject.toml` 中包含以下内容：
@@ -213,6 +212,10 @@ deepspeed = [{ requirement = "torch", match-runtime = true }]
 
 这将确保 `deepspeed` 使用与项目环境中安装的相同版本的 `torch` 进行构建。
 
+!!! tip
+
+    `deepspeed` 的预构建 wheel 也可从 [Astral GPU 索引](../../guides/integration/pytorch.md#installing-gpu-enabled-pytorch-extensions) 获取。
+
 同样，要构建 `flash-attn` 并添加 `torch` 作为额外的构建依赖项，请在 `pyproject.toml` 中包含以下内容：
 
 ```toml title="pyproject.toml"
@@ -237,6 +240,10 @@ flash-attn = { FLASH_ATTENTION_SKIP_CUDA_BUILD = "TRUE" }
 
     如果在解析期间 CUDA 工具包可用，我们建议省略 `FLASH_ATTENTION_SKIP_CUDA_BUILD` 变量，因为将 `FLASH_ATTENTION_SKIP_CUDA_BUILD` 设置为 `TRUE` 时，如果没有针对目标 PyTorch 版本、GPU 版本和平台的兼容预构建 wheel，可能导致安装不兼容。
 
+!!! tip
+
+    `flash-attn` 的预构建 wheel 也可从 [Astral GPU 索引](../../guides/integration/pytorch.md#installing-gpu-enabled-pytorch-extensions) 获取。
+
 同样，[`deep_gemm`](https://github.com/deepseek-ai/DeepGEMM) 遵循相同的模式：
 
 ```toml title="pyproject.toml"
@@ -254,6 +261,10 @@ deep_gemm = { git = "https://github.com/deepseek-ai/DeepGEMM" }
 [tool.uv.extra-build-dependencies]
 deep_gemm = [{ requirement = "torch", match-runtime = true }]
 ```
+
+!!! tip
+
+    `deep_gemm` 的预构建 wheel 也可从 [Astral GPU 索引](../../guides/integration/pytorch.md#installing-gpu-enabled-pytorch-extensions) 获取。
 
 `extra-build-dependencies` 和 `extra-build-variables` 的使用会被 uv 缓存跟踪，因此对这些设置的更改将触发受影响包的重新安装和重新构建。例如，在 `flash-attn` 的情况下，升级项目中使用的 `torch` 版本将随后触发使用新版本 `torch` 重新构建 `flash-attn`。
 
@@ -282,7 +293,7 @@ deepspeed = ["torch==2.6.0"]
 flash-attn = ["torch==2.6.0"]
 ```
 
-同样，旧版本的 `flash-attn` 没有声明静态元数据，因此开箱即用不支持 `match-runtime = true`。但与 `axolotl` 不同的是，`flash-attn` 不会根据构建环境的动态属性来改变其依赖项。因此，用户可以通过 [`dependency-metadata`](../../reference/settings/project-metadata.md) 设置预先提供 `flash-attn` 元数据，从而避免在依赖项解析阶段构建包。例如，要预先提供 `flash-attn` 元数据：
+同样，旧版本的 `flash-attn` 没有声明静态元数据，因此开箱即用不支持 `match-runtime = true`。但与 `axolotl` 不同的是，`flash-attn` 不会根据构建环境的动态属性来改变其依赖项。因此，用户可以通过 [`dependency-metadata`](../../reference/settings/configuration.md) 设置预先提供 `flash-attn` 元数据，从而避免在依赖项解析阶段构建包。例如，要预先提供 `flash-attn` 元数据：
 
 ```toml title="pyproject.toml"
 [[tool.uv.dependency-metadata]]
@@ -413,7 +424,7 @@ $ uv pip install torch setuptools
 $ uv sync
 ```
 
-或者，用户可以通过 [`dependency-metadata`](../../reference/settings/project-metadata.md) 设置预先提供 `flash-attn` 元数据，从而避免在依赖项解析阶段构建包。例如，要预先提供 `flash-attn` 元数据：
+或者，用户可以通过 [`dependency-metadata`](../../reference/settings/configuration.md) 设置预先提供 `flash-attn` 元数据，从而避免在依赖项解析阶段构建包。例如，要预先提供 `flash-attn` 元数据：
 
 ```toml title="pyproject.toml"
 [[tool.uv.dependency-metadata]]
@@ -484,3 +495,6 @@ required-environments = [
 `required-environments` 设置仅适用于不发布源代码分发版的包（如 PyTorch），因为此类包*只能*在该包发布的预构建二进制分发版（wheel）集合所覆盖的环境中安装。
 
 更多信息请参阅[解析文档](../resolution.md#required-environments)。
+
+在 Linux 上，使用 [`minimum-libc-version`](../resolution.md#minimum-libc-version) 配合
+`required-environments`，选择要支持的 libc 实现及最低版本。

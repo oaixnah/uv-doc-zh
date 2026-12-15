@@ -86,11 +86,11 @@ ModuleNotFoundError: No module named 'distutils'
 
 ## uv 为什么需要构建包？ {#why-does-uv-build-a-package}
 
-在生成跨平台锁文件时，uv 需要确定所有包的依赖关系，即使是那些仅在其他平台上安装的包。uv 尝试在解析过程中避免构建包。它会使用该版本的任何可用 wheel，然后尝试在源码分发版中查找静态元数据（主要是包含静态 `project.version`、`project.dependencies` 和 `project.optional-dependencies` 的 pyproject.toml 或 METADATA v2.2+）。只有在所有这些都失败时，它才会构建包。
+在生成跨平台锁文件时，uv 需要确定所有包的依赖项，即使是那些仅在其他平台上安装的包。uv 尝试在解析过程中避免构建包。如果该版本存在 wheel，它会使用该 wheel，然后尝试在源代码分发版中查找静态元数据（主要是包含静态 `project.version`、`project.dependencies` 和 `project.optional-dependencies` 的 pyproject.toml 或 METADATA v2.2+）。如果这两种方式都失败，uv 会构建该包。
 
 在安装时，uv 需要为每个包获取当前平台的 wheel。如果索引中没有匹配的 wheel，uv 会尝试构建源码分发版。
 
-你可以在 PyPI 项目的 "Download Files" 下查看存在哪些 wheel，例如 <https://pypi.org/project/numpy/2.1.1.md#files>。文件名为 `...-py3-none-any.whl` 的 wheel 适用于所有平台，其他 wheel 的文件名中包含操作系统和平台信息。在链接的 `numpy` 示例中，你可以看到有针对 Python 3.10 到 3.13 的 macOS、Linux 和 Windows 预构建分发版。
+你可以在 PyPI 项目的 "Download Files" 下查看存在哪些 wheel，例如 [NumPy 2.1.1](https://pypi.org/project/numpy/2.1.1/#files)。文件名为 `...-py3-none-any.whl` 的 wheel 适用于所有平台，其他 wheel 的文件名中包含操作系统和平台信息。在链接的 `numpy` 示例中，你可以看到有针对 Python 3.10 到 3.13 的 macOS、Linux 和 Windows 预构建分发版。
 
 ## 常见构建失败 {#common-build-failures}
 
@@ -172,7 +172,7 @@ $ apt install gcc
   compilation terminated.
   error: command '/usr/bin/gcc' failed with exit code 1
 
-  hint: This error likely indicates that you need to install a library that provides "graphviz/cgraph.h" for `pygraphviz@1.14`
+  hint: This error likely indicates that you need to install a library that provides `graphviz/cgraph.h` for `pygraphviz@1.14`
 ```
 
 要在 Debian 上解决此错误，你需要安装 `libgraphviz-dev` 包：

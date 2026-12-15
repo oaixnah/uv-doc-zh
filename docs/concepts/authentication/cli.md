@@ -33,7 +33,7 @@ $ uv auth login example.com
 
 !!! note
 
-    凭证不会进行验证，即错误的凭证不会导致失败。
+    uv 不会验证凭证，因此即使凭证不正确，命令也会成功。
 
 ## 登出服务 {#logging-out-of-a-service}
 
@@ -45,7 +45,7 @@ $ uv auth logout example.com
 
 !!! note
 
-    凭证不会在远程服务器上失效，即它们只会从本地存储中移除，不会使其变得不可用。
+    凭证会从本地存储中移除，但不会在远程服务器上失效。
 
 ## 查看服务的凭证 {#showing-credentials-for-a-service}
 

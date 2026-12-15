@@ -58,7 +58,11 @@ uv 还接受 `--config-file` 命令行参数，该参数接受一个 `uv.toml` �
 
 ## 设置
 
+如果你的项目依赖较新版本中引入的某项设置，请使用 [`required-version`](../reference/settings/configuration.md#required-version)，以防止旧版本的 uv 在缺少该设置的情况下运行。
+
 请参阅[设置参考](../reference/settings/project-metadata.md)了解可用设置的完整列表。
+
+当 uv 在 `uv.toml` 的顶层或 `[tool.uv]` 中发现未知的键时，它会发出警告并继续使用其能够识别的设置。`pip` 和 `audit` 表中的键也同样如此。uv 仍会校验已知设置的取值，包括依赖项元数据和源条目中的字段。
 
 ## 环境变量文件
 

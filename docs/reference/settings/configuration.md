@@ -5,7 +5,8 @@ description: 本文档是 uv 包管理器的完整配置参考，涵盖所有可
 
 # 配置
 
-## [`add-bounds`](#add-bounds) {: #add-bounds }
+
+## add-bounds
 
 添加依赖项时的默认版本约束符。
 
@@ -41,7 +42,7 @@ description: 本文档是 uv 包管理器的完整配置参考，涵盖所有可
 
 ---
 
-## [`allow-insecure-host`](#allow-insecure-host) {: #allow-insecure-host }
+## allow-insecure-host
 
 允许到主机的非安全连接。
 
@@ -70,17 +71,45 @@ description: 本文档是 uv 包管理器的完整配置参考，涵盖所有可
 
 ---
 
-## [`cache-dir`](#cache-dir) {: #cache-dir }
+## attestations
 
+控制何时生成 PEP 740 发布证明。
+
+启用 `pypi-attestations` 预览功能后，在 PyPI 或 TestPyPI 上使用可信发布时，uv 默认会对分发包进行签名。使用 `always` 可要求必须签名，即使在其他索引上也是如此；使用 `never` 则仅上传已存在的证明。
+
+签名会将文件名和摘要发送到 Sigstore 的公共实例，并在其公共透明度日志中记录签名身份和签名。
+
+**默认值**：`never`
+
+**类型**：`str`
+
+**示例用法**：
+
+=== "pyproject.toml"
+
+    ```toml
+    [tool.uv]
+    attestations = "always"
+    ```
+
+=== "uv.toml"
+
+    ```toml
+    attestations = "always"
+    ```
+
+---
+
+## cache-dir
 缓存目录的路径。
 
-在 Linux 和 macOS 上默认为 `$XDG_CACHE_HOME/uv` 或 `$HOME/.cache/uv`，在 Windows 上为 `%LOCALAPPDATA%\uv\cache`。
+在 Linux 和 macOS 上默认为 `$XDG_CACHE_HOME/uv` 或 `$HOME/.cache/uv`，在 Windows 上默认为 `%LOCALAPPDATA%\uv\cache`。
 
 **默认值**：`None`
 
 **类型**：`str`
 
-**使用示例**：
+**用法示例**：
 
 ```toml title="uv.toml"
 
@@ -89,7 +118,7 @@ cache-dir = "./.uv_cache"
 
 ---
 
-## [`cache-keys`](#cache-keys) {: #cache-keys }
+## cache-keys
 
 缓存项目构建时考虑的键。
 
@@ -103,7 +132,7 @@ cache-keys = [{ file = "pyproject.toml" }, { file = "setup.py" }, { file = "setu
 
 支持 glob 模式，遵循 [`glob`](https://docs.rs/glob/0.3.1/glob/struct.Pattern.html) crate 的语法。例如，要在项目目录或其任何子目录中的 `.toml` 文件被修改时使缓存失效，您可以指定 `cache-keys = [{ file = "**/*.toml" }]`。请注意，使用 glob 可能会带来性能开销，因为 uv 可能需要遍历文件系统来确定是否有文件发生了变化。
 
-缓存键还可以包含版本控制信息。例如，如果项目使用 `setuptools_scm` 从 Git 提交读取其版本，您可以指定 `cache-keys = [{ git = { commit = true }, { file = "pyproject.toml" }]` 来将当前 Git 提交哈希包含在缓存键中（除了 `pyproject.toml`）。也支持 Git 标签，通过 `cache-keys = [{ git = { commit = true, tags = true } }]` 指定。
+缓存键还可以包含版本控制信息。例如，如果项目使用 `setuptools_scm` 从 Git 提交读取其版本，您可以指定 `cache-keys = [{ git = { commit = true } }, { file = "pyproject.toml" }]` 来将当前 Git 提交哈希包含在缓存键中（除了 `pyproject.toml`）。也支持 Git 标签，通过 `cache-keys = [{ git = { commit = true, tags = true } }]` 指定。
 
 缓存键还可以包含环境变量。例如，如果项目依赖 `MACOSX_DEPLOYMENT_TARGET` 或其他环境变量来确定其行为，您可以指定 `cache-keys = [{ env = "MACOSX_DEPLOYMENT_TARGET" }]` 来在环境变量变化时使缓存失效。
 
@@ -130,7 +159,7 @@ cache-keys = [{ file = "pyproject.toml" }, { file = "setup.py" }, { file = "setu
 
 ---
 
-## [`check-url`](#check-url) {: #check-url }
+## check-url
 
 检查索引 URL 中是否存在已有文件，以跳过重复上传。
 
@@ -163,7 +192,7 @@ cache-keys = [{ file = "pyproject.toml" }, { file = "setup.py" }, { file = "setu
 
 ---
 
-## [`compile-bytecode`](#compile-bytecode) {: #compile-bytecode }
+## compile-bytecode
 
 安装后将 Python 文件编译为字节码。
 
@@ -192,7 +221,7 @@ cache-keys = [{ file = "pyproject.toml" }, { file = "setup.py" }, { file = "setu
 
 ---
 
-## [`concurrent-builds`](#concurrent-builds) {: #concurrent-builds }
+## concurrent-builds
 
 uv 在任何给定时间并发构建源分发包的最大数量。
 
@@ -219,7 +248,7 @@ uv 在任何给定时间并发构建源分发包的最大数量。
 
 ---
 
-## [`concurrent-downloads`](#concurrent-downloads) {: #concurrent-downloads }
+## concurrent-downloads
 
 uv 在任何给定时间执行的最大并发下载数。
 
@@ -244,7 +273,7 @@ uv 在任何给定时间执行的最大并发下载数。
 
 ---
 
-## [`concurrent-installs`](#concurrent-installs) {: #concurrent-installs }
+## concurrent-installs
 
 安装和解压包时使用的线程数。
 
@@ -271,7 +300,7 @@ uv 在任何给定时间执行的最大并发下载数。
 
 ---
 
-## [`config-settings`](#config-settings) {: #config-settings }
+## config-settings
 
 传递给 [PEP 517](https://peps.python.org/pep-0517/) 构建后端的设置，以 `KEY=VALUE` 对形式指定。
 
@@ -296,7 +325,7 @@ uv 在任何给定时间执行的最大并发下载数。
 
 ---
 
-## [`config-settings-package`](#config-settings-package) {: #config-settings-package }
+## config-settings-package
 
 传递给特定包的 [PEP 517](https://peps.python.org/pep-0517/) 构建后端的设置，以 `KEY=VALUE` 对形式指定。
 
@@ -323,7 +352,7 @@ uv 在任何给定时间执行的最大并发下载数。
 
 ---
 
-## [`dependency-metadata`](#dependency-metadata) {: #dependency-metadata }
+## dependency-metadata
 
 项目依赖项（直接或传递依赖）的预定义静态元数据。提供后，解析器可以使用指定的元数据，而无需查询注册表或从源代码构建相关包。
 
@@ -360,7 +389,7 @@ uv 在任何给定时间执行的最大并发下载数。
 
 ---
 
-## [`exclude-newer`](#exclude-newer) {: #exclude-newer }
+## exclude-newer
 
 将候选包限制为在给定日期之前上传的版本。
 
@@ -370,11 +399,13 @@ uv 在任何给定时间执行的最大并发下载数。
 
 时长不遵循本地时区的语义，始终以一天为 24 小时解析为固定秒数（例如，忽略夏令时转换）。不允许使用月和年等日历单位。
 
+设置为 `false` 以禁用 `exclude-newer`。
+
 **默认值**：`None`
 
-**类型**：`str`
+**类型**：`str | false`
 
-**使用示例**：
+**示例用法**：
 
 === "pyproject.toml"
 
@@ -391,7 +422,7 @@ uv 在任何给定时间执行的最大并发下载数。
 
 ---
 
-## [`exclude-newer-package`](#exclude-newer-package) {: #exclude-newer-package }
+## exclude-newer-package
 
 将特定包的候选包限制为在给定日期之前上传的版本。
 
@@ -422,7 +453,7 @@ uv 在任何给定时间执行的最大并发下载数。
 
 ---
 
-## [`extra-build-dependencies`](#extra-build-dependencies) {: #extra-build-dependencies }
+## extra-build-dependencies
 
 包的额外构建依赖项。
 
@@ -449,7 +480,7 @@ uv 在任何给定时间执行的最大并发下载数。
 
 ---
 
-## [`extra-build-variables`](#extra-build-variables) {: #extra-build-variables }
+## extra-build-variables
 
 构建特定包时设置的额外环境变量。
 
@@ -476,7 +507,7 @@ uv 在任何给定时间执行的最大并发下载数。
 
 ---
 
-## [`extra-index-url`](#extra-index-url) {: #extra-index-url }
+## extra-index-url
 
 除 `--index-url` 之外使用的额外包索引 URL。
 
@@ -509,7 +540,7 @@ uv 在任何给定时间执行的最大并发下载数。
 
 ---
 
-## [`find-links`](#find-links) {: #find-links }
+## find-links
 
 除注册表索引中找到的之外，用于搜索候选分发包的位置。
 
@@ -538,7 +569,7 @@ uv 在任何给定时间执行的最大并发下载数。
 
 ---
 
-## [`fork-strategy`](#fork-strategy) {: #fork-strategy }
+## fork-strategy
 
 在跨 Python 版本和平台时为给定包选择多个版本所使用的策略。
 
@@ -570,7 +601,30 @@ uv 在任何给定时间执行的最大并发下载数。
 
 ---
 
-## [`http-proxy`](#http-proxy) {: #http-proxy }
+## graalpy-install-mirror
+
+用于下载托管 GraalPy 安装的镜像 URL。
+
+默认情况下，托管 GraalPy 安装从 [GitHub](https://github.com/oracle/graalpython/releases) 下载。
+可将此变量设为镜像 URL，以便为 GraalPy 安装使用其他来源。
+所提供的 URL 将替换 `https://github.com/oracle/graalpython/releases/download`，例如在 `https://github.com/oracle/graalpython/releases/download/graal-24.2.2/graalpy-24.2.2-macos-aarch64.tar.gz` 中。
+
+可以通过 `file://` URL scheme 从本地目录读取发行版。
+
+**默认值**：`None`
+
+**类型**：`str`
+
+**示例用法**：
+
+```toml title="uv.toml"
+
+graalpy-install-mirror = "https://github.com/oracle/graalpython/releases/download"
+```
+
+---
+
+## http-proxy
 
 要使用的 HTTP 代理的 URL。
 
@@ -587,15 +641,14 @@ http-proxy = "http://proxy.example.com"
 
 ---
 
-## [`https-proxy`](#https-proxy) {: #https-proxy }
-
+## https-proxy
 要使用的 HTTPS 代理的 URL。
 
 **默认值**：`None`
 
 **类型**：`str`
 
-**使用示例**：
+**示例用法**：
 
 ```toml title="uv.toml"
 
@@ -604,7 +657,7 @@ https-proxy = "https://proxy.example.com"
 
 ---
 
-## [`index`](#index) {: #index }
+## index
 
 解析依赖项时使用的包索引。
 
@@ -643,14 +696,14 @@ torch = { index = "pytorch" }
 === "uv.toml"
 
     ```toml
-    [[tool.uv.index]]
+    [[index]]
     name = "pytorch"
     url = "https://download.pytorch.org/whl/cu130"
     ```
 
 ---
 
-## [`index-strategy`](#index-strategy) {: #index-strategy }
+## index-strategy
 
 针对多个索引 URL 进行解析时使用的策略。
 
@@ -681,7 +734,7 @@ torch = { index = "pytorch" }
 
 ---
 
-## [`index-url`](#index-url) {: #index-url }
+## index-url
 
 Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
@@ -712,7 +765,7 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-## [`keyring-provider`](#keyring-provider) {: #keyring-provider }
+## keyring-provider
 
 尝试使用 `keyring` 进行索引 URL 的身份验证。
 
@@ -739,7 +792,7 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-## [`link-mode`](#link-mode) {: #link-mode }
+## link-mode
 
 从全局缓存安装包时使用的方法。
 
@@ -773,7 +826,7 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-## [`native-tls`](#native-tls) {: #native-tls }
+## native-tls
 
 !!! warning "已弃用"
     此选项已弃用，请改用 `system-certs`。
@@ -797,7 +850,7 @@ native-tls = true
 
 ---
 
-## [`no-binary`](#no-binary) {: #no-binary }
+## no-binary
 
 不安装预构建的 wheel。
 
@@ -824,7 +877,7 @@ native-tls = true
 
 ---
 
-## [`no-binary-package`](#no-binary-package) {: #no-binary-package }
+## no-binary-package
 
 不为特定包安装预构建的 wheel。
 
@@ -849,11 +902,11 @@ native-tls = true
 
 ---
 
-## [`no-build`](#no-build) {: #no-build }
+## no-build
 
-不构建源分发包。
+不构建源代码分发版。
 
-启用后，解析将不会运行任意 Python 代码。已构建的源分发包的缓存 wheel 将被重用，但需要构建分发包的操作将以错误退出。
+启用后，uv 将重用之前构建的源代码分发版的缓存 wheel，但需要构建源代码分发版的操作将以错误退出。第一方包（例如工作空间中的项目）仍会被构建。uv 仍会构建可编辑需求，并且其构建后端可能会运行任意 Python 代码。
 
 **默认值**：`false`
 
@@ -876,7 +929,7 @@ native-tls = true
 
 ---
 
-## [`no-build-isolation`](#no-build-isolation) {: #no-build-isolation }
+## no-build-isolation
 
 构建源分发包时禁用隔离。
 
@@ -903,7 +956,7 @@ native-tls = true
 
 ---
 
-## [`no-build-isolation-package`](#no-build-isolation-package) {: #no-build-isolation-package }
+## no-build-isolation-package
 
 为特定包构建源分发包时禁用隔离。
 
@@ -930,9 +983,11 @@ native-tls = true
 
 ---
 
-## [`no-build-package`](#no-build-package) {: #no-build-package }
+## no-build-package
 
 不为特定包构建源分发包。
+
+第一方包，例如工作空间中的项目，仍会被构建。
 
 **默认值**：`[]`
 
@@ -955,7 +1010,7 @@ native-tls = true
 
 ---
 
-## [`no-cache`](#no-cache) {: #no-cache }
+## no-cache
 
 避免读取或写入缓存，而是在操作期间使用临时目录。
 
@@ -980,7 +1035,7 @@ native-tls = true
 
 ---
 
-## [`no-index`](#no-index) {: #no-index }
+## no-index
 
 忽略所有注册表索引（例如 PyPI），改为依赖直接 URL 依赖项和通过 `--find-links` 提供的依赖项。
 
@@ -1005,7 +1060,7 @@ native-tls = true
 
 ---
 
-## [`no-proxy`](#no-proxy) {: #no-proxy }
+## no-proxy
 
 要从代理中排除的主机列表。
 
@@ -1022,7 +1077,7 @@ no-proxy = ["localhost", "127.0.0.1"]
 
 ---
 
-## [`no-sources`](#no-sources) {: #no-sources }
+## no-sources
 
 解析依赖项时忽略 `tool.uv.sources` 表。用于根据符合标准的、可发布的包元数据进行锁定，而不是使用任何本地或 Git 源。
 
@@ -1047,7 +1102,7 @@ no-proxy = ["localhost", "127.0.0.1"]
 
 ---
 
-## [`no-sources-package`](#no-sources-package) {: #no-sources-package }
+## no-sources-package
 
 忽略指定包的 `tool.uv.sources`。
 
@@ -1072,7 +1127,7 @@ no-proxy = ["localhost", "127.0.0.1"]
 
 ---
 
-## [`offline`](#offline) {: #offline }
+## offline
 
 禁用网络访问，仅依赖本地缓存数据和本地可用文件。
 
@@ -1097,21 +1152,21 @@ no-proxy = ["localhost", "127.0.0.1"]
 
 ---
 
-## [`prerelease`](#prerelease) {: #prerelease }
+## prerelease
 
 考虑预发布版本时使用的策略。
 
-默认情况下，uv 将接受那些*仅*发布预发布版本的包的预发布版本，以及在声明的约束符中包含显式预发布标记的第一方需求（`if-necessary-or-explicit`）。
+默认情况下，uv 会优先选择稳定版本，只有在所有满足当前约束的稳定候选版本都被拒绝后，才会回退到预发布版本（`if-necessary`）。
 
-**默认值**：`"if-necessary-or-explicit"`
+**默认值**：`"if-necessary"`
 
 **可选值**：
 
 - `"disallow"`：禁止所有预发布版本
 - `"allow"`：允许所有预发布版本
-- `"if-necessary"`：如果包的所有版本都是预发布版本，则允许预发布版本
-- `"explicit"`：对于版本需求中包含显式预发布标记的第一方包，允许预发布版本
-- `"if-necessary-or-explicit"`：如果包的所有版本都是预发布版本，或者包的版本需求中包含显式预发布标记，则允许预发布版本
+- `"if-necessary"`：优先选择稳定版本，必要时回退到预发布版本
+- `"explicit"`：对于带有显式预发布版本说明符的第一方包，优先选择稳定版本，必要时回退到预发布版本。对于所有其他包，禁止预发布版本
+- `"if-necessary-or-explicit"`：`if-necessary` 的已弃用别名
 
 **使用示例**：
 
@@ -1130,7 +1185,35 @@ no-proxy = ["localhost", "127.0.0.1"]
 
 ---
 
-## [`preview-features`](#preview-features) {: #preview-features }
+## prerelease-package
+
+在为特定包考虑预发布版本时所采用的策略。
+
+针对特定包的模式优先于全局 [`prerelease`](#prerelease) 模式。
+接受一个将包名映射到任意受支持的预发布模式的字典。
+
+**默认值**：`{}`
+
+**类型**：`dict`
+
+**示例用法**：
+
+=== "pyproject.toml"
+
+    ```toml
+    [tool.uv]
+    prerelease-package = { numpy = "allow", scipy = "disallow" }
+    ```
+
+=== "uv.toml"
+
+    ```toml
+    prerelease-package = { numpy = "allow", scipy = "disallow" }
+    ```
+
+---
+
+## preview-features
 
 是否启用特定或全部实验性预览功能。
 
@@ -1147,21 +1230,67 @@ no-proxy = ["localhost", "127.0.0.1"]
     ```toml
     [tool.uv]
     preview-features = true
-    # 或
-    preview-features = ["python-upgrade"]
+    # or
+    preview-features = ["json-output"]
     ```
 
 === "uv.toml"
 
     ```toml
     preview-features = true
-    # 或
-    preview-features = ["python-upgrade"]
+    # or
+    preview-features = ["json-output"]
     ```
 
 ---
 
-## [`publish-url`](#publish-url) {: #publish-url }
+## proxy-index
+
+解析和下载包时使用的代理索引。
+
+`proxy-for` 通过名称或 Simple API URL 选择上游索引。uv 在代理的 `url` 处查找包，并从代理的 `artifact-base-url` 下载文件。
+
+在锁文件中，uv 记录上游索引 URL。对于包文件 URL，uv 会将代理的 `artifact-base-url` 替换为上游索引的 `artifact-base-url`。
+
+**默认值**：`"[]"`
+
+**类型**：`dict`
+
+**示例用法**：
+
+=== "pyproject.toml"
+
+    ```toml
+    [[tool.uv.index]]
+    name = "pypi"
+    url = "https://pypi.org/simple/"
+    default = true
+
+    [[tool.uv.proxy-index]]
+    name = "socket"
+    url = "https://proxy.example.com/simple/"
+    artifact-base-url = "https://proxy.example.com/files/"
+    proxy-for = "pypi"
+    ```
+
+=== "uv.toml"
+
+    ```toml
+    [[index]]
+    name = "pypi"
+    url = "https://pypi.org/simple/"
+    default = true
+
+    [[proxy-index]]
+    name = "socket"
+    url = "https://proxy.example.com/simple/"
+    artifact-base-url = "https://proxy.example.com/files/"
+    proxy-for = "pypi"
+    ```
+
+---
+
+## publish-url
 
 用于将包发布到 Python 包索引的 URL（默认：<https://upload.pypi.org/legacy/>）。
 
@@ -1186,19 +1315,43 @@ no-proxy = ["localhost", "127.0.0.1"]
 
 ---
 
-## [`pypy-install-mirror`](#pypy-install-mirror) {: #pypy-install-mirror }
+## pyodide-install-mirror
 
-用于下载托管的 PyPy 安装的镜像 URL。
+用于下载受管 Pyodide 安装的镜像 URL。
 
-默认情况下，托管的 PyPy 安装从 [downloads.python.org](https://downloads.python.org/) 下载。此变量可以设置为镜像 URL，以使用不同的源来获取 PyPy 安装。提供的 URL 将替换例如 `https://downloads.python.org/pypy/pypy3.8-v7.3.7-osx64.tar.bz2` 中的 `https://downloads.python.org/pypy`。
+默认情况下，受管 Pyodide 安装从 [GitHub](https://github.com/pyodide/pyodide/releases) 下载。
+可将该变量设置为镜像 URL，以便为 Pyodide 安装使用不同的来源。
+所提供的 URL 将替换 `https://github.com/pyodide/pyodide/releases/download`，例如在 `https://github.com/pyodide/pyodide/releases/download/0.29.5/xbuildenv-0.29.5.tar.gz` 中。
 
-可以使用 `file://` URL 方案从本地目录读取分发包。
+通过 `file://` URL scheme 可从本地目录读取分发包。
 
 **默认值**：`None`
 
 **类型**：`str`
 
-**使用示例**：
+**示例用法**：
+
+```toml title="uv.toml"
+
+pyodide-install-mirror = "https://github.com/pyodide/pyodide/releases/download"
+```
+
+---
+
+## pypy-install-mirror
+用于下载受管理的 PyPy 安装的镜像 URL。
+
+默认情况下，受管理的 PyPy 安装从 [downloads.python.org](https://downloads.python.org/) 下载。
+可以将该变量设置为镜像 URL，以便为 PyPy 安装使用不同的源。
+提供的 URL 将替换例如 `https://downloads.python.org/pypy/pypy3.8-v7.3.7-osx64.tar.bz2` 中的 `https://downloads.python.org/pypy`。
+
+使用 `file://` URL 方案可以从本地目录读取发行版。
+
+**默认值**：`None`
+
+**类型**：`str`
+
+**示例用法**：
 
 ```toml title="uv.toml"
 
@@ -1207,7 +1360,7 @@ pypy-install-mirror = "https://downloads.python.org/pypy"
 
 ---
 
-## [`python-downloads`](#python-downloads) {: #python-downloads }
+## python-downloads
 
 是否允许下载 Python。
 
@@ -1236,15 +1389,14 @@ pypy-install-mirror = "https://downloads.python.org/pypy"
 
 ---
 
-## [`python-downloads-json-url`](#python-downloads-json-url) {: #python-downloads-json-url }
-
-指向自定义 Python 安装 JSON 的 URL。
+## python-downloads-json-url
+指向自定义 Python 安装的 JSON 的 URL。
 
 **默认值**：`None`
 
 **类型**：`str`
 
-**使用示例**：
+**示例用法**：
 
 ```toml title="uv.toml"
 
@@ -1253,7 +1405,7 @@ python-downloads-json-url = "/etc/uv/python-downloads.json"
 
 ---
 
-## [`python-install-mirror`](#python-install-mirror) {: #python-install-mirror }
+## python-install-mirror
 
 用于下载托管 Python 安装的镜像 URL。
 
@@ -1274,20 +1426,19 @@ python-install-mirror = "https://github.com/astral-sh/python-build-standalone/re
 
 ---
 
-## [`python-preference`](#python-preference) {: #python-preference }
-
-是优先使用系统上已存在的 Python 安装，还是优先使用由 uv 下载和安装的 Python。
+## python-preference
+是优先使用系统上已有的 Python 安装，还是优先使用由 uv 下载并安装的 Python 安装。
 
 **默认值**：`"managed"`
 
 **可选值**：
 
-- `"only-managed"`：仅使用托管的 Python 安装；从不使用系统 Python 安装
-- `"managed"`：优先使用托管的 Python 安装而非系统 Python 安装
-- `"system"`：优先使用系统 Python 安装而非托管的 Python 安装
-- `"only-system"`：仅使用系统 Python 安装；从不使用托管的 Python 安装
+- `"only-managed"`：仅使用 uv 管理的 Python 安装；绝不使用系统 Python 安装
+- `"managed"`：优先使用 uv 管理的 Python 安装，而非系统 Python 安装
+- `"system"`：优先使用系统 Python 安装，而非 uv 管理的 Python 安装
+- `"only-system"`：仅使用系统 Python 安装；绝不使用 uv 管理的 Python 安装
 
-**使用示例**：
+**示例用法**：
 
 === "pyproject.toml"
 
@@ -1295,7 +1446,6 @@ python-install-mirror = "https://github.com/astral-sh/python-build-standalone/re
     [tool.uv]
     python-preference = "managed"
     ```
-
 === "uv.toml"
 
     ```toml
@@ -1304,7 +1454,7 @@ python-install-mirror = "https://github.com/astral-sh/python-build-standalone/re
 
 ---
 
-## [`reinstall`](#reinstall) {: #reinstall }
+## reinstall
 
 重新安装所有包，无论它们是否已安装。隐含 `refresh`。
 
@@ -1329,7 +1479,7 @@ python-install-mirror = "https://github.com/astral-sh/python-build-standalone/re
 
 ---
 
-## [`reinstall-package`](#reinstall-package) {: #reinstall-package }
+## reinstall-package
 
 重新安装特定包，无论它是否已安装。隐含 `refresh-package`。
 
@@ -1354,7 +1504,36 @@ python-install-mirror = "https://github.com/astral-sh/python-build-standalone/re
 
 ---
 
-## [`required-version`](#required-version) {: #required-version }
+## require-build-hashes
+要求所有构建依赖项提供哈希。
+
+uv 在下载构建依赖项时，会检查 `build-constraint-dependencies` 中提供的哈希。启用此设置可要求每个构建依赖项（包括传递依赖项）都提供哈希。你也可以在 `build-system.requires` 中以 URL 片段的形式提供哈希。构建后端返回的哈希不计入其中。
+
+uv 内置的 `uv_build` 构建后端不要求提供哈希。禁用构建隔离时，构建依赖项必须已经安装，且不会检查其哈希。已安装的包和之前构建的 wheel 不会被检查。
+
+此设置同样适用于 `uv pip` 命令，可在 `[tool.uv.pip]` 中覆盖。
+
+**默认值**：`false`
+
+**类型**：`bool`
+
+**示例用法**：
+
+=== "pyproject.toml"
+
+    ```toml
+    [tool.uv]
+    require-build-hashes = true
+    ```
+=== "uv.toml"
+
+    ```toml
+    require-build-hashes = true
+    ```
+
+---
+
+## required-version
 
 强制要求 uv 的版本。
 
@@ -1383,7 +1562,7 @@ python-install-mirror = "https://github.com/astral-sh/python-build-standalone/re
 
 ---
 
-## [`resolution`](#resolution) {: #resolution }
+## resolution
 
 在给定包需求的不同兼容版本之间进行选择时使用的策略。
 
@@ -1414,7 +1593,7 @@ python-install-mirror = "https://github.com/astral-sh/python-build-standalone/re
 
 ---
 
-## [`system-certs`](#system-certs) {: #system-certs }
+## system-certs
 
 是否从平台的原生证书存储加载 TLS 证书。
 
@@ -1433,7 +1612,7 @@ system-certs = true
 
 ---
 
-## [`torch-backend`](#torch-backend) {: #torch-backend }
+## torch-backend
 
 获取 PyTorch 生态系统中的包时使用的后端。
 
@@ -1468,7 +1647,7 @@ system-certs = true
 
 ---
 
-## [`trusted-publishing`](#trusted-publishing) {: #trusted-publishing }
+## trusted-publishing
 
 配置可信发布（trusted publishing）。
 
@@ -1497,15 +1676,14 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-### [`upgrade`](#upgrade) {: #upgrade }
-
+## upgrade
 允许包升级，忽略任何现有输出文件中的固定版本。
 
 **默认值**：`false`
 
 **类型**：`bool`
 
-**使用示例**：
+**示例用法**：
 
 === "pyproject.toml"
 
@@ -1513,7 +1691,6 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
     [tool.uv]
     upgrade = true
     ```
-
 === "uv.toml"
 
     ```toml
@@ -1522,7 +1699,7 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-## [`upgrade-package`](#upgrade-package) {: #upgrade-package }
+## upgrade-package
 
 允许特定包升级，忽略任何现有输出文件中的固定版本。
 
@@ -1549,9 +1726,11 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-## `audit`
+## audit
 
-### [`ignore`](#audit_ignore) {: #audit_ignore }
+
+### ignore
+
 <span id="ignore"></span>
 
 审计期间要忽略的漏洞 ID 列表。
@@ -1580,7 +1759,8 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-### [`ignore-until-fixed`](#audit_ignore-until-fixed) {: #audit_ignore-until-fixed }
+### ignore-until-fixed
+
 <span id="ignore-until-fixed"></span>
 
 审计期间要忽略的漏洞 ID 列表，但仅在尚无修复版本时忽略。
@@ -1609,13 +1789,66 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-## `pip`
+### malware-check
+<span id="malware-check"></span>
+
+是否在同步操作期间运行自动恶意软件检查。
+
+**默认值**：`false`
+
+**类型**：`bool`
+
+**示例用法**：
+
+=== "pyproject.toml"
+
+    ```toml
+    [tool.uv.audit]
+    malware-check = true
+    ```
+=== "uv.toml"
+
+    ```toml
+    [audit]
+    malware-check = true
+    ```
+
+---
+
+### malware-check-url
+<span id="malware-check-url"></span>
+
+用于自动恶意软件检查的漏洞服务 URL。
+
+**默认值**：`"https://api.osv.dev/"`
+
+**类型**：`str`
+
+**示例用法**：
+
+=== "pyproject.toml"
+
+    ```toml
+    [tool.uv.audit]
+    malware-check-url = "https://example.com"
+    ```
+=== "uv.toml"
+
+    ```toml
+    [audit]
+    malware-check-url = "https://example.com"
+    ```
+
+---
+
+## pip
 
 特定于 `uv pip` 命令行接口的设置。
 
 这些值在运行 `uv pip` 命名空间之外的命令（例如 `uv lock`、`uvx`）时将被忽略。
 
-### [`all-extras`](#pip_all-extras) {: #pip_all-extras }
+### all-extras
+
 <span id="all-extras"></span>
 
 包含所有可选依赖项。
@@ -1644,7 +1877,8 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-### [`allow-empty-requirements`](#pip_allow-empty-requirements) {: #pip_allow-empty-requirements }
+### allow-empty-requirements
+
 <span id="allow-empty-requirements"></span>
 
 允许 `uv pip sync` 使用空的需求列表，这将清除环境中的所有包。
@@ -1671,7 +1905,8 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-### [`annotation-style`](#pip_annotation-style) {: #pip_annotation-style }
+### annotation-style
+
 <span id="annotation-style"></span>
 
 输出文件中包含的注释标注的样式，用于指示每个包的来源。
@@ -1701,7 +1936,8 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-### [`break-system-packages`](#pip_break-system-packages) {: #pip_break-system-packages }
+### break-system-packages
+
 <span id="break-system-packages"></span>
 
 允许 uv 修改 `EXTERNALLY-MANAGED` Python 安装。
@@ -1730,7 +1966,8 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-### [`compile-bytecode`](#pip_compile-bytecode) {: #pip_compile-bytecode }
+### compile-bytecode
+
 <span id="compile-bytecode"></span>
 
 安装后将 Python 文件编译为字节码。
@@ -1761,16 +1998,17 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-### [`config-settings`](#pip_config-settings) {: #pip_config-settings }
-<span id="config-settings"></span>
+### config-settings
 
-传递给 [PEP 517](https://peps.python.org/pep-0517/) 构建后端的设置，以 `KEY=VALUE` 对形式指定。
+<span id="malware-check"></span>
 
-**默认值**：`{}`
+是否在同步操作期间运行自动恶意软件检查。
 
-**类型**：`dict`
+**默认值**：`false`
 
-**使用示例**：
+**类型**：`bool`
+
+**示例用法**：
 
 === "pyproject.toml"
 
@@ -1788,16 +2026,17 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-### [`config-settings-package`](#pip_config-settings-package) {: #pip_config-settings-package }
-<span id="config-settings-package"></span>
+### config-settings-package
 
-传递给特定包的 [PEP 517](https://peps.python.org/pep-0517/) 构建后端的设置，以 `KEY=VALUE` 对形式指定。
+<span id="malware-check-url"></span>
 
-**默认值**：`{}`
+用于自动恶意软件检查的漏洞服务 URL。
 
-**类型**：`dict`
+**默认值**：`"https://api.osv.dev/"`
 
-**使用示例**：
+**类型**：`str`
+
+**示例用法**：
 
 === "pyproject.toml"
 
@@ -1815,7 +2054,8 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-### [`custom-compile-command`](#pip_custom-compile-command) {: #pip_custom-compile-command }
+### custom-compile-command
+
 <span id="custom-compile-command"></span>
 
 在 `uv pip compile` 生成的输出文件顶部包含的标题注释。
@@ -1844,7 +2084,8 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-### [`dependency-metadata`](#pip_dependency-metadata) {: #pip_dependency-metadata }
+### dependency-metadata
+
 <span id="dependency-metadata"></span>
 
 项目依赖项（直接或传递依赖）的预定义静态元数据。提供后，解析器可以使用指定的元数据，而无需查询注册表或从源代码构建相关包。
@@ -1883,7 +2124,8 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-### [`emit-build-options`](#pip_emit-build-options) {: #pip_emit-build-options }
+### emit-build-options
+
 <span id="emit-build-options"></span>
 
 在 `uv pip compile` 生成的输出文件中包含 `--no-binary` 和 `--only-binary` 条目。
@@ -1910,7 +2152,8 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-### [`emit-find-links`](#pip_emit-find-links) {: #pip_emit-find-links }
+### emit-find-links
+
 <span id="emit-find-links"></span>
 
 在 `uv pip compile` 生成的输出文件中包含 `--find-links` 条目。
@@ -1937,7 +2180,8 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-### [`emit-index-annotation`](#pip_emit-index-annotation) {: #pip_emit-index-annotation }
+### emit-index-annotation
+
 <span id="emit-index-annotation"></span>
 
 包含注释标注，指示用于解析每个包的索引（例如 `# from https://pypi.org/simple`）。
@@ -1964,7 +2208,8 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-### [`emit-index-url`](#pip_emit-index-url) {: #pip_emit-index-url }
+### emit-index-url
+
 <span id="emit-index-url"></span>
 
 在 `uv pip compile` 生成的输出文件中包含 `--index-url` 和 `--extra-index-url` 条目。
@@ -1991,7 +2236,8 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-### [`emit-marker-expression`](#pip_emit-marker-expression) {: #pip_emit-marker-expression }
+### emit-marker-expression
+
 <span id="emit-marker-expression"></span>
 
 是否输出一个标记字符串，指示固定依赖项集在何种条件下有效。
@@ -2020,7 +2266,8 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-### [`exclude-newer`](#pip_exclude-newer) {: #pip_exclude-newer }
+### exclude-newer
+
 <span id="exclude-newer"></span>
 
 将候选包限制为在给定时间点之前上传的版本。
@@ -2031,11 +2278,13 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 时长不遵循本地时区的语义，始终以一天为 24 小时解析为固定秒数（例如，忽略夏令时转换）。不允许使用月和年等日历单位。
 
+设置为 `false` 以禁用 `exclude-newer`。
+
 **默认值**：`None`
 
-**类型**：`str`
+**类型**：`str | false`
 
-**使用示例**：
+**示例用法**：
 
 === "pyproject.toml"
 
@@ -2053,7 +2302,8 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-### [`exclude-newer-package`](#pip_exclude-newer-package) {: #pip_exclude-newer-package }
+### exclude-newer-package
+
 <span id="exclude-newer-package"></span>
 
 将特定包的候选包限制为在给定日期之前上传的版本。
@@ -2086,7 +2336,8 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-### [`extra`](#pip_extra) {: #pip_extra }
+### extra
+
 <span id="extra"></span>
 
 包含来自指定 extra 的可选依赖项；可以多次提供。
@@ -2115,7 +2366,8 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-### [`extra-build-dependencies`](#pip_extra-build-dependencies) {: #pip_extra-build-dependencies }
+### extra-build-dependencies
+
 <span id="extra-build-dependencies"></span>
 
 包的额外构建依赖项。
@@ -2144,7 +2396,8 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-### [`extra-build-variables`](#pip_extra-build-variables) {: #pip_extra-build-variables }
+### extra-build-variables
+
 <span id="extra-build-variables"></span>
 
 构建特定包时设置的额外环境变量。
@@ -2173,7 +2426,8 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-### [`extra-index-url`](#pip_extra-index-url) {: #pip_extra-index-url }
+### extra-index-url
+
 <span id="extra-index-url"></span>
 
 除 `--index-url` 之外使用的额外包索引 URL。
@@ -2206,7 +2460,8 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-### [`find-links`](#pip_find-links) {: #pip_find-links }
+### find-links
+
 <span id="find-links"></span>
 
 除注册表索引中找到的之外，用于搜索候选分发包的位置。
@@ -2237,7 +2492,8 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-### [`fork-strategy`](#pip_fork-strategy) {: #pip_fork-strategy }
+### fork-strategy
+
 <span id="fork-strategy"></span>
 
 在跨 Python 版本和平台时为给定包选择多个版本所使用的策略。
@@ -2271,7 +2527,8 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-### [`generate-hashes`](#pip_generate-hashes) {: #pip_generate-hashes }
+### generate-hashes
+
 <span id="generate-hashes"></span>
 
 在输出文件中包含分发包哈希。
@@ -2298,7 +2555,8 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-### [`group`](#pip_group) {: #pip_group }
+### group
+
 <span id="group"></span>
 
 包含以下依赖组。
@@ -2325,7 +2583,8 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-### [`index-strategy`](#pip_index-strategy) {: #pip_index-strategy }
+### index-strategy
+
 <span id="index-strategy"></span>
 
 针对多个索引 URL 进行解析时使用的策略。
@@ -2358,7 +2617,8 @@ uv 支持的可信发布环境包括 GitHub Actions 和 GitLab CI/CD。
 
 ---
 
-### [`index-url`](#pip_index-url) {: #pip_index-url }
+### index-url
+
 <span id="index-url"></span>
 
 Python 包索引的 URL（默认：<https://pypi.org/simple>）。
@@ -2389,7 +2649,8 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`keyring-provider`](#pip_keyring-provider) {: #pip_keyring-provider }
+### keyring-provider
+
 <span id="keyring-provider"></span>
 
 尝试使用 `keyring` 进行索引 URL 的身份验证。
@@ -2418,7 +2679,8 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`link-mode`](#pip_link-mode) {: #pip_link-mode }
+### link-mode
+
 <span id="link-mode"></span>
 
 从全局缓存安装包时使用的方法。
@@ -2454,7 +2716,8 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`no-annotate`](#pip_no-annotate) {: #pip_no-annotate }
+### no-annotate
+
 <span id="no-annotate"></span>
 
 从 `uv pip compile` 生成的输出文件中排除指示每个包来源的注释标注。
@@ -2481,7 +2744,8 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`no-binary`](#pip_no-binary) {: #pip_no-binary }
+### no-binary
+
 <span id="no-binary"></span>
 
 不安装预构建的 wheel。
@@ -2512,12 +2776,13 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`no-build`](#pip_no-build) {: #pip_no-build }
+### no-build
+
 <span id="no-build"></span>
 
-不构建源分发包。
+不构建源代码分发版。
 
-启用后，解析将不会运行任意 Python 代码。已构建的源分发包的缓存 wheel 将被重用，但需要构建分发包的操作将以错误退出。
+启用后，uv 将重用此前构建的源代码分发版的缓存 wheel，但需要构建源代码分发版的操作将以错误退出。uv 仍可能构建可编辑依赖，而其构建后端可能运行任意 Python 代码。
 
 是 `--only-binary :all:` 的别名。
 
@@ -2543,7 +2808,8 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`no-build-isolation`](#pip_no-build-isolation) {: #pip_no-build-isolation }
+### no-build-isolation
+
 <span id="no-build-isolation"></span>
 
 构建源分发包时禁用隔离。
@@ -2572,7 +2838,8 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`no-build-isolation-package`](#pip_no-build-isolation-package) {: #pip_no-build-isolation-package }
+### no-build-isolation-package
+
 <span id="no-build-isolation-package"></span>
 
 为特定包构建源分发包时禁用隔离。
@@ -2601,7 +2868,8 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`no-deps`](#pip_no-deps) {: #pip_no-deps }
+### no-deps
+
 <span id="no-deps"></span>
 
 忽略包依赖项，仅将命令行上显式列出的包添加到生成的 requirements 文件中。
@@ -2628,7 +2896,8 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`no-emit-package`](#pip_no-emit-package) {: #pip_no-emit-package }
+### no-emit-package
+
 <span id="no-emit-package"></span>
 
 指定要从输出解析结果中省略的包。其依赖项仍将包含在解析结果中。等同于 pip-compile 的 `--unsafe-package` 选项。
@@ -2655,7 +2924,8 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`no-extra`](#pip_no-extra) {: #pip_no-extra }
+### no-extra
+
 <span id="no-extra"></span>
 
 如果提供了 `all-extras`，则排除指定的可选依赖项。
@@ -2684,7 +2954,8 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`no-header`](#pip_no-header) {: #pip_no-header }
+### no-header
+
 <span id="no-header"></span>
 
 从 `uv pip compile` 生成的输出文件顶部排除注释标题。
@@ -2711,7 +2982,8 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`no-index`](#pip_no-index) {: #pip_no-index }
+### no-index
+
 <span id="no-index"></span>
 
 忽略所有注册表索引（例如 PyPI），改为依赖直接 URL 依赖项和通过 `--find-links` 提供的依赖项。
@@ -2738,7 +3010,8 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`no-sources`](#pip_no-sources) {: #pip_no-sources }
+### no-sources
+
 <span id="no-sources"></span>
 
 解析依赖项时忽略 `tool.uv.sources` 表。用于根据符合标准的、可发布的包元数据进行锁定，而不是使用任何本地或 Git 源。
@@ -2765,7 +3038,8 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`no-sources-package`](#pip_no-sources-package) {: #pip_no-sources-package }
+### no-sources-package
+
 <span id="no-sources-package"></span>
 
 忽略指定包的 `tool.uv.sources`。
@@ -2792,7 +3066,8 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`no-strip-extras`](#pip_no-strip-extras) {: #pip_no-strip-extras }
+### no-strip-extras
+
 <span id="no-strip-extras"></span>
 
 在输出文件中包含 extras。
@@ -2821,7 +3096,8 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`no-strip-markers`](#pip_no-strip-markers) {: #pip_no-strip-markers }
+### no-strip-markers
+
 <span id="no-strip-markers"></span>
 
 在 `uv pip compile` 生成的输出文件中包含环境标记（environment markers）。
@@ -2850,12 +3126,13 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`only-binary`](#pip_only-binary) {: #pip_only-binary }
+### only-binary
+
 <span id="only-binary"></span>
 
-仅使用预构建的 wheel；不构建源分发包。
+仅使用预构建的 wheel；不构建源代码分发版。
 
-启用后，解析将不会运行给定包的代码。已构建的源分发包的缓存 wheel 将被重用，但需要构建分发包的操作将以错误退出。
+启用后，uv 将重用此前构建的源代码分发版的缓存 wheel，但需要为给定包构建源代码分发版的操作将以错误退出。uv 仍可能构建可编辑需求，且其构建后端可能会运行任意 Python 代码。
 
 可以指定多个包。使用 `:all:` 禁用所有包的二进制文件。使用 `:none:` 清除之前指定的包。
 
@@ -2881,7 +3158,8 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`output-file`](#pip_output-file) {: #pip_output-file }
+### output-file
+
 <span id="output-file"></span>
 
 将 `uv pip compile` 生成的 requirements 写入给定的 `requirements.txt` 文件。
@@ -2910,7 +3188,8 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`prefix`](#pip_prefix) {: #pip_prefix }
+### prefix
+
 <span id="prefix"></span>
 
 将包安装到指定目录下的 `lib`、`bin` 和其他顶层文件夹中，就像在该位置存在虚拟环境一样。
@@ -2939,22 +3218,23 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`prerelease`](#pip_prerelease) {: #pip_prerelease }
+### prerelease
+
 <span id="prerelease"></span>
 
 考虑预发布版本时使用的策略。
 
-默认情况下，uv 将接受那些*仅*发布预发布版本的包的预发布版本，以及在声明的约束符中包含显式预发布标记的第一方需求（`if-necessary-or-explicit`）。
+默认情况下，uv 将优先选择稳定版本，只有在所有满足当前生效约束的稳定候选版本都被拒绝后，才会回退到预发布版本（`if-necessary`）。
 
-**默认值**：`"if-necessary-or-explicit"`
+**默认值**：`"if-necessary"`
 
 **可选值**：
 
 - `"disallow"`：禁止所有预发布版本
 - `"allow"`：允许所有预发布版本
-- `"if-necessary"`：如果包的所有版本都是预发布版本，则允许预发布版本
-- `"explicit"`：对于版本需求中包含显式预发布标记的第一方包，允许预发布版本
-- `"if-necessary-or-explicit"`：如果包的所有版本都是预发布版本，或者包的版本需求中包含显式预发布标记，则允许预发布版本
+- `"if-necessary"`：优先选择稳定版本，必要时回退到预发布版本
+- `"explicit"`：对于带有显式预发布约束符的第一方包，优先选择稳定版本，必要时回退到预发布版本。对所有其他包禁止预发布版本
+- `"if-necessary-or-explicit"`：`if-necessary` 的已弃用别名
 
 **使用示例**：
 
@@ -2974,7 +3254,8 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`python`](#pip_python) {: #pip_python }
+### python
+
 <span id="python"></span>
 
 包应安装到的 Python 解释器。
@@ -3008,7 +3289,8 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`python-platform`](#pip_python-platform) {: #pip_python-platform }
+### python-platform
+
 <span id="python-platform"></span>
 
 应为其解析需求的目标平台。
@@ -3037,7 +3319,8 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`python-version`](#pip_python-version) {: #pip_python-version }
+### python-version
+
 <span id="python-version"></span>
 
 已解析的需求应支持的最低 Python 版本（例如 `3.8` 或 `3.8.17`）。
@@ -3066,7 +3349,8 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`reinstall`](#pip_reinstall) {: #pip_reinstall }
+### reinstall
+
 <span id="reinstall"></span>
 
 重新安装所有包，无论它们是否已安装。隐含 `refresh`。
@@ -3093,7 +3377,8 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`reinstall-package`](#pip_reinstall-package) {: #pip_reinstall-package }
+### reinstall-package
+
 <span id="reinstall-package"></span>
 
 重新安装特定包，无论它是否已安装。隐含 `refresh-package`。
@@ -3120,7 +3405,36 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`require-hashes`](#pip_require-hashes) {: #pip_require-hashes }
+### require-build-hashes
+<span id="require-build-hashes"></span>
+
+要求 `uv pip` 命令中所有构建依赖项都提供哈希值。
+
+覆盖 `[tool.uv]` 中的 `require-build-hashes`。这不会要求运行时依赖项提供哈希值；请对这些依赖项使用 `require-hashes`。
+
+**默认值**：`false`
+
+**类型**：`bool`
+
+**示例用法**：
+
+=== "pyproject.toml"
+
+    ```toml
+    [tool.uv.pip]
+    require-build-hashes = true
+    ```
+=== "uv.toml"
+
+    ```toml
+    [pip]
+    require-build-hashes = true
+    ```
+
+---
+
+### require-hashes
+
 <span id="require-hashes"></span>
 
 要求每个需求都有匹配的哈希。
@@ -3155,7 +3469,8 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`resolution`](#pip_resolution) {: #pip_resolution }
+### resolution
+
 <span id="resolution"></span>
 
 在给定包需求的不同兼容版本之间进行选择时使用的策略。
@@ -3188,7 +3503,8 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`strict`](#pip_strict) {: #pip_strict }
+### strict
+
 <span id="strict"></span>
 
 验证 Python 环境，以检测缺少依赖项的包和其他问题。
@@ -3215,7 +3531,8 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`system`](#pip_system) {: #pip_system }
+### system
+
 <span id="system"></span>
 
 将包安装到系统 Python 环境中。
@@ -3246,7 +3563,8 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`target`](#pip_target) {: #pip_target }
+### target
+
 <span id="target"></span>
 
 将包安装到指定目录中，而不是安装到虚拟环境或系统 Python 环境中。包将安装在该目录的顶层。
@@ -3273,7 +3591,8 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`torch-backend`](#pip_torch-backend) {: #pip_torch-backend }
+### torch-backend
+
 <span id="torch-backend"></span>
 
 获取 PyTorch 生态系统中的包时使用的后端。
@@ -3310,7 +3629,8 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`universal`](#pip_universal) {: #pip_universal }
+### universal
+
 <span id="universal"></span>
 
 执行通用解析，尝试生成一个与所有操作系统、架构和 Python 实现兼容的单一 `requirements.txt` 输出文件。
@@ -3339,7 +3659,8 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`upgrade`](#pip_upgrade) {: #pip_upgrade }
+### upgrade
+
 <span id="upgrade"></span>
 
 允许包升级，忽略任何现有输出文件中的固定版本。
@@ -3366,18 +3687,19 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`upgrade-package`](#pip_upgrade-package) {: #pip_upgrade-package }
-<span id="upgrade-package"></span>
+### upgrade-package
 
-允许特定包升级，忽略任何现有输出文件中的固定版本。
+<span id="require-build-hashes"></span>
 
-接受独立的包名（`ruff`）和版本约束符（`ruff<0.5.0`）。
+要求为 `uv pip` 命令中的所有构建依赖项提供哈希值。
 
-**默认值**：`[]`
+覆盖 `[tool.uv]` 中的 `require-build-hashes`。此选项不要求为运行时依赖项提供哈希值；运行时依赖项请使用 `require-hashes`。
 
-**类型**：`list[str]`
+**默认值**：`false`
 
-**使用示例**：
+**类型**：`bool`
+
+**示例用法**：
 
 === "pyproject.toml"
 
@@ -3395,7 +3717,7 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
 
 ---
 
-### [`verify-hashes`](#pip_verify-hashes) {: #pip_verify-hashes }
+### verify-hashes
 <span id="verify-hashes"></span>
 
 验证 requirements 文件中提供的任何哈希。
@@ -3421,3 +3743,4 @@ Python 包索引的 URL（默认：<https://pypi.org/simple>）。
     [pip]
     verify-hashes = true
     ```
+

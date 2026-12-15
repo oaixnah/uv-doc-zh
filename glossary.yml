@@ -1,0 +1,50 @@
+version: 1
+terms:
+  - en: package
+    zh: 包
+    aliases: [packages]
+  - en: project
+    zh: 项目
+  - en: lockfile
+    zh: 锁文件
+  - en: workspace
+    zh: 工作空间
+    aliases: [workspaces]
+  - en: tool
+    zh: 工具
+  - en: resolver
+    zh: 解析器
+  - en: resolution
+    zh: 解析
+  - en: virtual environment
+    zh: 虚拟环境
+  - en: dependency
+    zh: 依赖项
+    aliases: [dependencies]
+  - en: source distribution
+    zh: 源代码分发版
+  - en: build backend
+    zh: 构建后端
+  - en: cache
+    zh: 缓存
+  - en: preview feature
+    zh: 预览功能
+    aliases: [preview features]
+  - en: index
+    zh: 索引
+  - en: constraint
+    zh: 约束
+  - en: override
+    zh: 覆盖
+  - en: wheel
+    zh: wheel
+    do_not_translate: true
+  - en: PyPI
+    zh: PyPI
+    do_not_translate: true
+  - en: PyTorch
+    zh: PyTorch
+    do_not_translate: true
+  - en: pip
+    zh: pip
+    do_not_translate: true

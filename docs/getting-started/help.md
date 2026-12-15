@@ -63,7 +63,7 @@ uv self version
 
 ```console
 uv --version      # 与 `uv self version` 输出相同
-uv -V             # 不会包括构建提交和日期
+uv -V             # 与 `uv self version` 输出相同
 ```
 
 !!! note

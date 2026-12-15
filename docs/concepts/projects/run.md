@@ -67,7 +67,7 @@ uv 支持[旧式 setuptools 脚本](https://packaging.python.org/en/latest/guide
 
 目前仅支持扩展名为 `.ps1`、`.cmd` 和 `.bat` 的旧式脚本。
 
-例如，以下是运行命令提示符（Command Prompt）脚本的示例：
+例如，要运行命令提示符（Command Prompt）脚本：
 
 ```console
 $ uv run --with nuitka==2.6.7 -- nuitka.cmd --version

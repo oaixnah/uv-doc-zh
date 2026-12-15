@@ -36,24 +36,24 @@ description: 了解如何为 uv 项目创建最小可复现例子（MRE），包
 
 !!! note
 
-    使用 Docker 镜像仅在问题可在 Linux 上复现时才可行。在使用 macOS 时，建议先确认你的镜像在 Linux 上是否无法复现——但有些 bug 确实只针对特定操作系统。虽然使用 Docker 运行 Windows 容器是可行的，但并不常见。这类 bug 建议改用[脚本](#script)方式报告。
+    使用 Docker 镜像仅在问题可在 Linux 上复现时才可行。在使用 macOS 时，建议先确认该问题是否也会在 Linux 上出现。有些 bug 确实只针对特定操作系统。虽然使用 Docker 运行 Windows 容器是可行的，但并不常见。这类 bug 建议改用[脚本](#script)方式报告。
 
 在使用 uv 编写 Docker MRE 时，最好从 [uv 的 Docker 镜像](../../guides/integration/docker.md#available-images)之一开始。这样做时，请务必锁定到 uv 的特定版本。
 
 ```Dockerfile
-FROM ghcr.io/astral-sh/uv:0.5.24-debian-slim
+FROM ghcr.io/astral-sh/uv:0.13.15-debian-slim
 ```
 
 虽然 Docker 镜像与系统隔离，但构建默认会使用你系统的架构。在分享复现例子时，你可以显式设置平台（platform），以确保复现者获得预期的行为。uv 发布了 `linux/amd64`（例如 Intel 或 AMD）和 `linux/arm64`（例如 Apple M 系列或 ARM）的镜像。
 
 ```Dockerfile
-FROM --platform=linux/amd64 ghcr.io/astral-sh/uv:0.5.24-debian-slim
+FROM --platform=linux/amd64 ghcr.io/astral-sh/uv:0.13.15-debian-slim
 ```
 
 Docker 镜像最适合复现可以通过命令构建的问题，例如：
 
 ```Dockerfile
-FROM --platform=linux/amd64 ghcr.io/astral-sh/uv:0.5.24-debian-slim
+FROM --platform=linux/amd64 ghcr.io/astral-sh/uv:0.13.15-debian-slim
 
 RUN uv init /mre
 WORKDIR /mre
@@ -65,7 +65,7 @@ RUN uv run -v python -c "import pydantic"
 不过，你也可以在镜像中内联写入文件：
 
 ```Dockerfile
-FROM --platform=linux/amd64 ghcr.io/astral-sh/uv:0.5.24-debian-slim
+FROM --platform=linux/amd64 ghcr.io/astral-sh/uv:0.13.15-debian-slim
 
 COPY <<EOF /mre/pyproject.toml
 [project]

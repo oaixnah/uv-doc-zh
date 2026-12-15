@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "text"],
+        "properties": {
+          "id": {"type": "string"},
+          "text": {"type": "string"}
+        }
+      }
+    },
+    "heading": {"type": ["string", "null"]},
+    "body": {"type": "string"},
+    "front_matter": {"type": "object"},
+    "notes": {"type": "string"}
+  }
+}

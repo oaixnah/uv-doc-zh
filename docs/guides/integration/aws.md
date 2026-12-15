@@ -38,7 +38,7 @@ export AWS_CODEARTIFACT_TOKEN="$(
 
 !!! note
 
-    你可能需要传递额外参数（如 `--region`）才能正确生成令牌，以上仅为基本示例。
+    以上仅为基本示例；你可能需要传递额外参数（如 `--region`）才能生成令牌。
 
 然后为索引设置凭据：
 
@@ -53,7 +53,7 @@ export UV_INDEX_PRIVATE_REGISTRY_PASSWORD="$AWS_CODEARTIFACT_TOKEN"
 
 ## 使用 `keyring` 和 `keyrings.codeartifact` 进行身份验证
 
-你也可以使用 [`keyring`](https://github.com/jaraco/keyring) 包及其 [`keyrings.codeartifact` 插件](https://github.com/jmkeyes/keyrings.codeartifact) 对 Artifact Registry 进行身份验证。由于这两个包是向 Artifact Registry 认证所必需的，因此必须从 Artifact Registry 以外的源预先安装。
+你也可以使用 [`keyring`](https://github.com/jaraco/keyring) 包及其 [`keyrings.codeartifact` 插件](https://github.com/jmkeyes/keyrings.codeartifact) 对 CodeArtifact 进行身份验证。由于这两个包是向 CodeArtifact 认证所必需的，因此必须从 CodeArtifact 以外的源预先安装。
 
 `keyrings.codeartifact` 插件封装了 [boto3](https://pypi.org/project/boto3/)，用于生成短期访问令牌，将其安全存储在系统密钥环（keyring）中，并在令牌过期时自动刷新。
 

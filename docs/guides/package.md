@@ -14,7 +14,10 @@ uv 支持通过 `uv build` 将 Python 包构建为源码分发包和二进制分
 
 如果你的项目在 `pyproject.toml` 中没有包含 `[build-system]` 定义，uv 在执行 `uv sync` 操作时不会构建它，但在执行 `uv build` 时会回退到传统的 setuptools 构建系统。
 
-我们强烈建议配置构建系统。有关构建系统的更多信息，请参阅[项目配置](../concepts/projects/config.md#build-systems)文档。
+!!! note
+
+    使用 `uv init` 创建的项目默认包含 `[build-system]` 定义。
+
 
 ## 构建你的包 {#building-your-package}
 
@@ -53,7 +56,7 @@ $ uv version
 hello-world 1.0.0
 ```
 
-要按语义化版本递增包的版本号，请使用 `--bump` 选项：
+要递增包版本号的某个组成部分，请使用 `--bump` 选项：
 
 ```console
 $ uv version --bump minor
@@ -94,9 +97,11 @@ hello-world 1.3.1b2 => 1.3.1
 
 !!! info
 
-    默认情况下，当 `uv version` 修改项目时，它会执行锁定（lock）和同步（sync）操作。要阻止锁定和同步，请使用 `--frozen`；如果只想阻止同步，请使用 `--no-sync`。
+    默认情况下，当 `uv version` 修改项目时，它会执行锁定（lock）和同步（sync）操作。要阻止锁定和同步，请使用 `--frozen`。如果只想阻止同步，请使用 `--no-sync`。
 
 ## 发布你的包 {#publishing-your-package}
+
+尽管 `uv publish` 会重试失败的上传，但发布过程仍可能在中间失败，导致部分文件已上传而部分文件缺失。对于 PyPI，你可以重试完全相同的命令，已存在的相同文件将被忽略。对于其他注册中心，请使用 `--check-url <index url>` 并指定包所属的索引 URL（而非发布 URL）。当使用 `--index` 时，索引 URL 将被用作检查 URL。uv 将跳过上传与注册中心中已有文件完全相同的文件，并且还会处理并发的竞态上传。请注意，现有文件必须与之前上传到注册中心的文件完全匹配。这可以避免意外发布同一版本的源代码分发版和 wheel 包内容不一致的情况。
 
 !!! note
 
@@ -110,11 +115,8 @@ $ uv publish
 
 通过 `--token` 或 `UV_PUBLISH_TOKEN` 设置 PyPI 令牌（token），或者通过 `--username` 或 `UV_PUBLISH_USERNAME` 设置用户名，并通过 `--password` 或 `UV_PUBLISH_PASSWORD` 设置密码。对于从 GitHub Actions 或其他受信任发布者（Trusted Publisher）发布到 PyPI，你无需设置任何凭据。相反，请[为 PyPI 项目添加受信任发布者](https://docs.pypi.org/trusted-publishers/adding-a-publisher/)。
 
-!!! note
-
-    PyPI 已不再支持使用用户名和密码进行发布，你需要生成一个令牌。使用令牌等同于设置 `--username __token__` 并将令牌作为密码使用。
-
-如果你通过 `[[tool.uv.index]]` 使用自定义索引，请添加 `publish-url` 并使用 `uv publish --index <name>`。例如：
+使用可信发布时，uv 会在发布后尝试使短期 PyPI 令牌失效，即使发布失败也不例外。这在短期令牌本已很短的生命周期之外，进一步缩短了其暴露时间。
+如果失效失败，uv 会发出警告，但不会改变发布结果。通过 `--token` 或 `UV_PUBLISH_TOKEN` 显式提供的令牌不会被撤销。
 
 ```toml
 [[tool.uv.index]]

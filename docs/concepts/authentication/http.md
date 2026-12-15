@@ -24,9 +24,9 @@ uv 支持在查询包注册表时通过 HTTP 传递凭证。
 
 ## netrc 文件 {#netrc-files}
 
-[`.netrc`](https://everything.curl.dev/usingcurl/netrc) 文件是一种历史悠久的纯文本格式，用于在系统上存储凭证。
+[`.netrc`](https://everything.curl.dev/usingcurl/netrc.html) 文件是一种历史悠久的纯文本格式，用于在系统上存储凭证。
 
-从 `.netrc` 文件中读取凭证始终处于启用状态。目标文件路径将优先从 `NETRC` 环境变量加载（如果已定义），否则回退到 `~/.netrc`。
+从 `.netrc` 文件中读取凭证始终处于启用状态。uv 会使用 `NETRC` 环境变量中的文件路径（如果已定义），否则使用 `~/.netrc`。
 
 ## uv 凭证存储 {#the-uv-credentials-store}
 

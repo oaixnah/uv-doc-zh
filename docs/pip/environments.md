@@ -111,4 +111,4 @@ uv 本身不依赖 Python，但它确实需要定位一个 Python 环境来（1�
 
 如果未找到虚拟环境，uv 将提示用户通过 `uv venv` 在当前目录中创建一个。
 
-如果包含了 `--system` 标志，uv 将跳过虚拟环境搜索，转而查找已安装的 Python 版本。类似地，当运行不会修改环境的命令时（如 `uv pip compile`），uv 并不_要求_虚拟环境——但 Python 解释器仍然是必需的。有关已安装 Python 版本发现的详细信息，请参阅 [Python 发现](../concepts/python-versions.md#discovery-of-python-versions) 文档。
+如果包含了 `--system` 标志，uv 将跳过虚拟环境，转而搜索已安装的 Python 版本。类似地，当运行不会修改环境的命令时（如 `uv pip compile`），uv 并不_要求_虚拟环境——但 Python 解释器仍然是必需的。有关已安装 Python 版本发现的详细信息，请参阅 [Python 发现](../concepts/python-versions.md#discovery-of-python-versions) 文档。

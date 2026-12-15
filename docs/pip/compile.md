@@ -5,7 +5,7 @@ description: 本文详细介绍了如何使用 uv pip compile 命令锁定 Pytho
 
 # 锁定环境 {#locking-environments}
 
-锁定（Locking）是指将一个依赖项（例如 `ruff`）及其要使用的确切版本写入文件。当处理多个依赖项时，锁定确切版本非常有用，可以确保环境能够被复现（reproduce）。如果不进行锁定，依赖项的版本可能会随时间推移、使用不同工具或跨平台而发生变化。
+锁定一个依赖项（例如 `ruff`）是指将其要使用的确切版本写入文件。当处理多个依赖项时，锁定确切版本可以确保环境能够被复现。如果不进行锁定，依赖项的版本可能会随时间推移、使用不同工具或跨平台而发生变化。
 
 ## 锁定依赖项 {#locking-requirements}
 
@@ -17,7 +17,7 @@ uv 允许以 `requirements.txt` 格式锁定依赖项。推荐使用标准的 `p
 $ uv pip compile pyproject.toml -o requirements.txt
 ```
 
-请注意，默认情况下 `uv pip compile` 的输出仅会显示在屏幕上，需要使用 `--output-file` / `-o` 参数才能写入文件。
+默认情况下，`uv pip compile` 会显示其输出。使用 `--output-file` / `-o` 参数可将其写入文件。
 
 要锁定 `requirements.in` 中声明的依赖项：
 
@@ -129,7 +129,7 @@ $ uv pip sync pylock.toml
 
 要定义一个约束，为某个包定义一个版本边界：
 
-```python title="constraints.txt"
+```requirements title="constraints.txt"
 pydantic<2.0
 ```
 
@@ -145,11 +145,11 @@ uv 还会从工作区根目录的 `pyproject.toml` 中读取 `constraint-depende
 
 ## 添加构建约束 {#adding-build-constraints}
 
+此选项仅适用于构建依赖项。要使用 `uv pip install` 或 `uv pip sync` 检查运行时依赖项，请使用 `--require-hashes`。有关详细信息和限制，请参阅[项目构建依赖项哈希](../concepts/projects/build.md#project-build-dependency-hashes)。
+
+然后使用 `--require-build-hashes` 传递该文件：
+
 与 `constraints` 类似，但专门针对构建时依赖项（build-time dependencies），包括构建运行时依赖项时所需的依赖项。
-
-构建约束文件是类似于 `requirements.txt` 的文件，仅控制构建时依赖项的_版本_。然而，在构建约束文件中包含某个包_不会_在构建时触发其安装；相反，约束仅在包被作为直接或传递性构建时依赖项需要时才会生效。构建约束可用于为未显式声明为当前项目构建时依赖项的依赖项添加版本边界。
-
-例如，如果一个包定义了如下构建依赖项：
 
 ```toml title="pyproject.toml"
 [build-system]
@@ -157,14 +157,27 @@ requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
 ```
 
+构建约束文件是类似于 `requirements.txt` 的文件，用于约束构建时依赖项。然而，在构建约束文件中包含某个包_不会_在构建时触发其安装；相反，约束仅在包被作为直接或传递性构建时依赖项需要时才会生效。构建约束可用于为未显式声明为当前项目构建时依赖项的依赖项添加版本边界。
+
+```requirements title="build-constraints.txt"
+setuptools==75.0.0
+```
+
+例如，如果一个包定义了如下构建依赖项：
+
 可以使用构建约束来确保工作区中的每个包都使用特定版本的 `setuptools`：
 
-```python title="build-constraints.txt"
-setuptools==75.0.0
+```requirements title="build-constraints.txt"
+setuptools==83.0.0 --hash=sha256:29b23c360f22f414dc7336bb39178cc7bcbf6021ed2733cde173f09dba19abb3
 ```
 
 uv 还会从工作区根目录的 `pyproject.toml` 中读取 `build-constraint-dependencies`，并将其追加到构建约束文件中指定的那些约束之后。
 
+```console
+$ uv pip compile requirements.in --build-constraint build-constraints.txt --require-build-hashes
+```
+
+要为构建依赖项要求哈希值，请将其添加到构建约束文件中：
 ## 覆盖依赖项版本 {#overriding-dependency-versions}
 
 覆盖文件（overrides files）是类似于 `requirements.txt` 的文件，强制安装某个依赖项的特定版本，无论任何组成包声明了什么要求，也无论这是否会被视为无效的解析结果。
@@ -175,7 +188,7 @@ uv 还会从工作区根目录的 `pyproject.toml` 中读取 `build-constraint-d
 
 要定义一个覆盖，为有问题的包定义新的要求：
 
-```python title="overrides.txt"
+```requirements title="overrides.txt"
 c>=2.0
 ```
 

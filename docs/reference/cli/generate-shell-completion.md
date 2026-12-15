@@ -1,4 +1,5 @@
 ---
+title: uv generate-shell-completion
 subtitle: 生成 shell 补全脚本
 description: uv generate-shell-completion 命令用于生成指定 shell 的自动补全脚本，支持 bash、zsh、fish 等常见 shell，帮助用户在命令行中高效使用 uv 工具。
 ---

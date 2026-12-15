@@ -58,6 +58,11 @@ uv 定义并遵循以下环境变量：
 
 设置 uv 在任何给定时间同时构建的源码分发的最大数量。
 
+### `UV_CONCURRENT_CACHE_READS`
+<small class="added-in">added in `0.11.29`</small>
+
+控制用于读取缓存 HTTP 响应的线程数。
+
 ### `UV_CONCURRENT_DOWNLOADS`
 <small class="added-in">added in `0.1.43`</small>
 
@@ -93,7 +98,12 @@ uv 定义并遵循以下环境变量：
 ### `UV_DEFAULT_INDEX`
 <small class="added-in">added in `0.4.23`</small>
 
-等同于 `--default-index` 命令行参数。如果设置，uv 将使用此 URL 作为搜索包时的默认索引。
+等同于 `--default-index` 命令行参数。如果设置，uv 将使用此索引作为搜索包时的默认索引。
+
+### `UV_DEFAULT_INDEX_IS_PROXY`
+<small class="added-in">added in `0.13.13`</small>
+
+如果默认索引只是某个已配置代理的 URL，则以相同的优先级使用其上游。这样，较旧的客户端可以继续将代理 URL 作为默认索引，同时 uv 会在锁文件中记录上游 URL。
 
 ### `UV_DEV`
 <small class="added-in">added in `0.8.7`</small>
@@ -118,7 +128,7 @@ uv 定义并遵循以下环境变量：
 ### `UV_EXCLUDE_NEWER`
 <small class="added-in">added in `0.2.12`</small>
 
-等同于 `--exclude-newer` 命令行参数。如果设置，uv 将排除在指定日期之后发布的分发。
+等同于 `--exclude-newer` 命令行参数。如果设置，uv 将排除在指定日期之后发布的分发。设置为 `false` 可禁用 `exclude-newer`。
 
 ### `UV_EXTRA_INDEX_URL`
 <small class="added-in">added in `0.1.3`</small>
@@ -156,6 +166,16 @@ uv 定义并遵循以下环境变量：
 
 启用从 Git 仓库安装包时获取存储在 Git LFS 中的文件。
 
+### ### `UV_GRAALPY_INSTALL_MIRROR`
+<small class="added-in">added in `0.12.24`</small>
+
+托管的 GraalPy 安装从 [GitHub](https://github.com/oracle/graalpython/releases) 下载。
+
+可以将此变量设置为镜像 URL，以便为 GraalPy 安装使用不同的源。
+提供的 URL 将替换 `https://github.com/oracle/graalpython/releases/download`，例如在
+`https://github.com/oracle/graalpython/releases/download/graal-24.2.2/graalpy-24.2.2-macos-aarch64.tar.gz` 中。
+使用 `file://` URL scheme 可以从本地目录读取发行版。
+
 ### `UV_HIDE_BUILD_OUTPUT`
 <small class="added-in">added in `0.9.15`</small>
 
@@ -181,7 +201,7 @@ HTTP 读取的超时时间（秒）。（默认值：30 秒）
 ### `UV_INDEX`
 <small class="added-in">added in `0.4.23`</small>
 
-等同于 `--index` 命令行参数。如果设置，uv 将使用此空格分隔的 URL 列表作为搜索包时的额外索引。
+等同于 `--index` 命令行参数。如果设置，uv 将使用此空格分隔的额外索引列表来搜索包。
 
 ### `UV_INDEX_STRATEGY`
 <small class="added-in">added in `0.1.29`</small>
@@ -195,6 +215,12 @@ HTTP 读取的超时时间（秒）。（默认值：30 秒）
 
 等同于 `--index-url` 命令行参数。如果设置，uv 将使用此 URL 作为搜索包时的默认索引。
 （已弃用：请改用 `UV_DEFAULT_INDEX`。）
+
+### `UV_INDEX_{name}_ARTIFACT_BASE_URL`
+<small class="added-in">added in `0.13.13`</small>
+
+为指定索引设置或覆盖 `artifact-base-url`。
+对于名为 `my-index` 的索引，设置 `UV_INDEX_MY_INDEX_ARTIFACT_BASE_URL`。
 
 ### `UV_INDEX_{name}_PASSWORD`
 <small class="added-in">added in `0.4.23`</small>
@@ -261,6 +287,12 @@ HTTP 读取的超时时间（秒）。（默认值：30 秒）
 
 等同于 `--keyring-provider` 命令行参数。如果设置，uv 将使用此值作为 keyring 提供程序。
 
+### `UV_LEGACY_TAR_BACKEND`
+<small class="added-in">在 `0.13.0` 中新增</small>
+
+使用旧版后端读取和写入 tar 归档。
+设置为真值（例如 `1`）即可启用此兼容回退。
+
 ### `UV_LIBC`
 <small class="added-in">added in `0.7.22`</small>
 
@@ -283,12 +315,12 @@ uv 等待文件锁可用的时间（秒）。
 
 默认为 300 秒（5 分钟）。
 
-### `UV_LOG_CONTEXT`
-<small class="added-in">added in `0.6.4`</small>
+### `UV_LOG_CONTEXT` {#uv-log-context}
+<small class="added-in">于 `0.6.4` 中添加</small>
 
-为日志消息添加额外的上下文和结构。
+为日志消息添加额外的上下文与结构。
 
-如果未启用日志记录（例如通过 `RUST_LOG` 或 `-v`），此设置无效。
+如果未启用日志记录（例如通过 `RUST_LOG` 或 `-v`），则此项设置不会生效。
 
 ### `UV_MALWARE_CHECK`
 <small class="added-in">added in `0.11.16`</small>
@@ -328,7 +360,7 @@ uv 等待文件锁可用的时间（秒）。
 ### `UV_NO_BUILD`
 <small class="added-in">added in `0.1.40`</small>
 
-等同于 `--no-build` 命令行参数。如果设置，uv 将不会构建源码分发。
+等同于 `--no-build` 命令行参数。如果设置，uv 将不会构建源码分发。第一方包（例如工作空间中的项目）仍会被构建。
 
 ### `UV_NO_BUILD_ISOLATION`
 <small class="added-in">added in `0.1.40`</small>
@@ -338,7 +370,7 @@ uv 等待文件锁可用的时间（秒）。
 ### `UV_NO_BUILD_PACKAGE`
 <small class="added-in">added in `0.6.5`</small>
 
-等同于 `--no-build-package` 命令行参数。如果设置，uv 将不会为给定的空格分隔包列表构建源码分发。
+等同于 `--no-build-package` 命令行参数。如果设置，uv 将不会为给定的空格分隔包列表构建源代码分发版。第一方包，例如工作空间中的项目，仍会被构建。
 
 ### `UV_NO_CACHE`
 <small class="added-in">added in `0.1.2`</small>
@@ -492,6 +524,29 @@ uv 等待文件锁可用的时间（秒）。
 
 请参阅[项目文档](../concepts/projects/config.md#project-environment-path)了解更多详情。
 
+### `UV_PROXY_INDEX`
+<small class="added-in">新增于 `0.13.13`</small>
+
+以空白分隔的命名[代理索引](../concepts/indexes.md#proxy-indexes)列表，格式为 `name=URL`。对于每个代理，请设置 `UV_PROXY_INDEX_{name}_PROXY_FOR` 和 `UV_PROXY_INDEX_{name}_ARTIFACT_BASE_URL`。
+
+### `UV_PROXY_INDEX_{name}_ARTIFACT_BASE_URL`
+<small class="added-in">于 `0.13.13` 添加</small>
+
+用于从 `UV_PROXY_INDEX` 中声明的代理下载包的 URL 前缀。
+对于名为 `my-mirror` 的代理，设置 `UV_PROXY_INDEX_MY_MIRROR_ARTIFACT_BASE_URL`。
+
+### `UV_PROXY_INDEX_{name}_PROXY_FOR`
+<small class="added-in">新增于 `0.13.13`</small>
+
+`UV_PROXY_INDEX` 中所声明代理对应的上游索引名称或 Simple API URL。
+对于名为 `my-mirror` 的代理，请设置 `UV_PROXY_INDEX_MY_MIRROR_PROXY_FOR`。
+
+### `UV_PUBLISH_ATTESTATIONS`
+<small class="added-in">于 `0.13.14` 添加</small>
+
+等同于 `uv publish` 中的 `--attestations` 命令行参数。
+控制 uv 何时生成 PEP 740 发布证明。
+
 ### `UV_PUBLISH_CHECK_URL`
 <small class="added-in">added in `0.4.30`</small>
 
@@ -505,7 +560,7 @@ uv 等待文件锁可用的时间（秒）。
 ### `UV_PUBLISH_NO_ATTESTATIONS`
 <small class="added-in">added in `0.9.12`</small>
 
-等同于 `uv publish` 中的 `--no-attestations` 命令行参数。如果设置，uv 将跳过上传任何已收集的发布分发的证明。
+等同于 `uv publish` 中的 `--no-attestations` 命令行参数。如果设置，uv 将跳过生成并上传证明。
 
 ### `UV_PUBLISH_PASSWORD`
 <small class="added-in">added in `0.4.16`</small>
@@ -517,30 +572,42 @@ uv 等待文件锁可用的时间（秒）。
 
 等同于 `uv publish` 中的 `--token` 命令行参数。如果设置，uv 将使用此令牌（用户名为 `__token__`）进行发布。
 
-### `UV_PUBLISH_URL`
-<small class="added-in">added in `0.4.16`</small>
+### `UV_PUBLISH_URL` {#uv-publish-url}
+<small class="added-in">在 `0.4.16` 中新增</small>
 
-等同于 `--publish-url` 命令行参数。与 `uv publish` 一起使用的索引上传端点的 URL。
+等同于 `--publish-url` 命令行参数。用于 `uv publish` 的索引上传端点的 URL。
 
-### `UV_PUBLISH_USERNAME`
-<small class="added-in">added in `0.4.16`</small>
+### `UV_PUBLISH_USERNAME` {#uv-publish-username}
+<small class="added-in">于 `0.4.16` 添加</small>
 
-等同于 `uv publish` 中的 `--username` 命令行参数。如果设置，uv 将使用此用户名进行发布。
+等价于 `uv publish` 中的 `--username` 命令行参数。如果设置了该变量，uv 将使用此用户名进行发布。
 
-### `UV_PYPY_INSTALL_MIRROR`
-<small class="added-in">added in `0.2.35`</small>
+### `UV_PYODIDE_INSTALL_MIRROR`
+<small class="added-in">于 `0.12.24` 中添加</small>
 
-托管的 PyPy 安装从 [python.org](https://downloads.python.org/) 下载。
+受管理的 Pyodide 安装从 [GitHub](https://github.com/pyodide/pyodide/releases) 下载。
 
-此变量可以设置为镜像 URL，以使用不同的源进行 PyPy 安装。提供的 URL 将替换
-`https://downloads.python.org/pypy`，例如在
-`https://downloads.python.org/pypy/pypy3.8-v7.3.7-osx64.tar.bz2` 中。
-可以使用 `file://` URL 方案从本地目录读取分发文件。
+可以将此变量设置为镜像 URL，以便为 Pyodide 安装使用其他来源。
+所提供的 URL 会替换 `https://github.com/pyodide/pyodide/releases/download`，例如在
+`https://github.com/pyodide/pyodide/releases/download/0.29.5/xbuildenv-0.29.5.tar.gz` 中。
+使用 `file://` URL scheme 可以从本地目录读取发行包。
 
-### `UV_PYTHON`
-<small class="added-in">added in `0.1.40`</small>
+### `UV_PYPY_INSTALL_MIRROR` {#uv-pypy-install-mirror}
+<small class="added-in">于 `0.2.35` 中添加</small>
 
-等同于 `--python` 命令行参数。如果设置为路径，uv 将在所有操作中使用此 Python 解释器。
+uv 管理的 PyPy 安装从 [python.org](https://downloads.python.org/) 下载。
+
+可以将此变量设置为镜像 URL，以便为 PyPy 安装使用不同的来源。例如，提供的 URL 将替换 `https://downloads.python.org/pypy/pypy3.8-v7.3.7-osx64.tar.bz2` 中的 `https://downloads.python.org/pypy`。使用 `file://` URL scheme 可以从本地目录读取发行版。
+
+### UV_PYTHON {#uv-python}
+<small class="added-in">在 `0.1.40` 中新增</small>
+
+等同于 `--python` 命令行参数。如果将其设置为某个路径，uv 将在所有操作中使用该 Python 解释器。
+
+### `UV_PYTHON_ARCH`
+<small class="added-in">于 `0.12.22` 新增</small>
+
+为未指定架构的 Python 请求选择架构，例如 `x86_64` 或 `aarch64`。指定了解释器可执行文件的请求优先。
 
 ### `UV_PYTHON_BIN_DIR`
 <small class="added-in">added in `0.4.29`</small>
@@ -562,7 +629,7 @@ uv 等待文件锁可用的时间（秒）。
 ### `UV_PYTHON_DOWNLOADS`
 <small class="added-in">added in `0.3.2`</small>
 
-等同于 [`python-downloads`](../reference/settings/configuration.md#python-downloads) 设置，以及在禁用时等同于 `--no-python-downloads` 选项。控制 uv 是否应允许 Python 下载。
+等同于 [`python-downloads`](settings/configuration.md#python-downloads) 设置，以及在禁用时等同于 `--no-python-downloads` 选项。控制 uv 是否应允许 Python 下载。
 
 ### `UV_PYTHON_DOWNLOADS_JSON_URL`
 <small class="added-in">added in `0.6.13`</small>
@@ -585,10 +652,10 @@ uv 等待文件锁可用的时间（秒）。
 
 是否将 Python 可执行文件安装到 `UV_PYTHON_BIN_DIR` 目录中。
 
-### `UV_PYTHON_INSTALL_DIR`
-<small class="added-in">added in `0.2.22`</small>
+### `UV_PYTHON_INSTALL_DIR` {#uv-python-install-dir}
+<small class="added-in">新增于 `0.2.22`</small>
 
-指定用于存储托管 Python 安装的目录。
+指定用于存储受管理 Python 安装的目录。
 
 ### `UV_PYTHON_INSTALL_MIRROR`
 <small class="added-in">added in `0.2.35`</small>
@@ -607,12 +674,12 @@ uv 等待文件锁可用的时间（秒）。
 
 是否将 Python 可执行文件安装到 Windows 注册表中。
 
-### `UV_PYTHON_NO_REGISTRY`
-<small class="added-in">added in `0.11.8`</small>
+### `UV_PYTHON_NO_REGISTRY` {#uv-python-no-registry}
+<small class="added-in">于 `0.11.8` 新增</small>
 
-禁用使用 Windows 注册表进行 Python 发现和注册。
+禁止使用 Windows 注册表进行 Python 的发现和注册。
 
-设置后，uv 将不会从 Windows 注册表或 Microsoft Store 位置发现 Python 解释器，并且托管 Python 安装将不会注册到 Windows 注册表中。
+设置后，uv 将不会从 Windows 注册表或 Microsoft Store 位置发现 Python 解释器，并且由 uv 管理的 Python 安装也不会注册到 Windows 注册表中。
 
 ### `UV_PYTHON_PREFERENCE`
 <small class="added-in">added in `0.3.2`</small>
@@ -645,6 +712,11 @@ uv 是否应优先选择系统 Python 版本还是托管 Python 版本。
 
 HTTP 请求的超时时间（秒）。等同于 `UV_HTTP_TIMEOUT`。
 
+### `UV_REQUIRE_BUILD_HASHES`
+<small class="added-in">新增于 `0.13.0`</small>
+
+在项目、构建、工具和 pip 命令中，要求为构建依赖项提供哈希值。
+
 ### `UV_REQUIRE_HASHES`
 <small class="added-in">added in `0.1.34`</small>
 
@@ -654,6 +726,13 @@ HTTP 请求的超时时间（秒）。等同于 `UV_HTTP_TIMEOUT`。
 <small class="added-in">added in `0.1.27`</small>
 
 等同于 `--resolution` 命令行参数。例如，如果设置为 `lowest-direct`，uv 将安装所有直接依赖项的最低兼容版本。
+
+### `UV_RUN_RLIMIT_NOFILE`
+<small class="added-in">于 `0.12.3` 添加</small>
+
+设置由 `uv run` 执行的命令的打开文件描述符软限制。
+
+该限制在 uv 准备好环境之后、命令启动之前立即应用。打开文件描述符硬限制保持不变。如果无法应用该限制，uv 将报错退出，而不会运行命令。仅在 Unix 上受支持。
 
 ### `UV_S3_ENDPOINT_URL`
 <small class="added-in">added in `0.8.21`</small>
@@ -686,11 +765,6 @@ HTTP 请求的超时时间（秒）。等同于 `UV_HTTP_TIMEOUT`。
 
 警告：`UV_SYSTEM_PYTHON=true` 适用于持续集成（CI）或容器化环境，应谨慎使用，因为修改系统 Python 可能导致意外行为。
 
-### `UV_TEST_NO_HTTP_RETRY_DELAY`
-<small class="added-in">added in `0.7.21`</small>
-
-用于在测试中禁用 HTTP 重试延迟。
-
 ### `UV_TOOL_BIN_DIR`
 <small class="added-in">added in `0.3.0`</small>
 
@@ -706,10 +780,10 @@ HTTP 请求的超时时间（秒）。等同于 `UV_HTTP_TIMEOUT`。
 
 等同于 `--torch-backend` 命令行参数（例如 `cpu`、`cu126` 或 `auto`）。
 
-### `UV_UNMANAGED_INSTALL`
-<small class="added-in">added in `0.5.0`</small>
+### `UV_UNMANAGED_INSTALL` {#uv-unmanaged-install}
+<small class="added-in">在 `0.5.0` 中新增</small>
 
-用于 CI 等临时环境，将 uv 安装到特定路径，同时防止安装器修改 shell 配置文件或环境变量。
+用于在 CI 等临时环境中将 uv 安装到指定路径，同时阻止安装程序修改 shell 配置文件或环境变量。
 
 ### `UV_UPLOAD_HTTP_TIMEOUT`
 <small class="added-in">added in `0.9.1`</small>
@@ -721,10 +795,10 @@ HTTP 请求的超时时间（秒）。等同于 `UV_HTTP_TIMEOUT`。
 
 等同于 `--clear` 命令行参数。如果设置，uv 将删除目标路径上任何现有的文件或目录。
 
-### `UV_VENV_RELOCATABLE`
-<small class="added-in">added in `0.10.8`</small>
+### `UV_VENV_RELOCATABLE` {#uv-venv-relocatable}
+<small class="added-in">于 `0.10.8` 新增</small>
 
-等同于 `--relocatable` 命令行参数。如果设置，虚拟环境将是可重定位的。
+等同于 `--relocatable` 命令行参数。如果设置了该变量，虚拟环境将可重定位。
 
 ### `UV_VENV_SEED`
 <small class="added-in">added in `0.5.21`</small>
@@ -977,25 +1051,10 @@ HTTP 请求的超时时间（秒）。等同于 `UV_HTTP_TIMEOUT`。
 
 pyx API 密钥（例如 `sk-pyx-...`）。
 
-### `PYX_API_URL`
-<small class="added-in">added in `0.8.15`</small>
-
-pyx Simple API 服务器的 URL。
-
 ### `PYX_AUTH_TOKEN`
 <small class="added-in">added in `0.8.15`</small>
 
 pyx 身份验证令牌（例如 `eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...`），由 `uv auth token` 输出。
-
-### `PYX_CDN_DOMAIN`
-<small class="added-in">added in `0.8.15`</small>
-
-pyx CDN 的域名。
-
-### `PYX_CREDENTIALS_DIR`
-<small class="added-in">added in `0.8.15`</small>
-
-指定 uv 存储 pyx 凭据的目录。
 
 ### `RUFF`
 <small class="added-in">added in `0.11.22`</small>

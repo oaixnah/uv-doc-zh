@@ -41,7 +41,7 @@ cli = [
 
 在 `requirements.in` 文件中定义依赖项：
 
-```python title="requirements.in"
+```requirements title="requirements.in"
 httpx
 ruff>=0.3.0
 ```

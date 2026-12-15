@@ -56,7 +56,7 @@ $ uv run --with jupyter jupyter lab
 
 例如，从 notebook 内部运行 `!uv add pydantic` 会将 `pydantic` 添加到项目的依赖和虚拟环境中，使得 `import pydantic` 立即生效，无需进一步配置或重启服务器。
 
-但是，由于 Jupyter 服务器是"活动"环境，`!uv pip install` 会将包安装到 *Jupyter* 的环境中，而不是项目环境中。这些依赖将在 Jupyter 服务器的生命周期内持续存在，但在后续 `jupyter` 调用中可能会消失。
+但是，由于 Jupyter 服务器是"活动"环境，`!uv pip install` 会将包安装到 *Jupyter* 的环境中，而不是项目环境中。这些依赖项将在 Jupyter 服务器的生命周期内持续存在，但在后续 `jupyter` 调用中可能会消失。
 
 如果你使用的 notebook 依赖 pip（例如，通过 `%pip` 魔法命令），可以在启动 Jupyter 服务器之前运行 `uv venv --seed` 来将 pip 包含在项目的虚拟环境中。例如：
 
