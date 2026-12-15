@@ -99,3 +99,17 @@ def test_interactive_menu_exits(tmp_path):
         any("translate.py" in part or "sync_upstream.py" in part for part in argv)
         for argv in runner.argvs
     )
+
+
+def test_interactive_menu_search_push_without_sitemap(tmp_path):
+    runner = FakeRunner()
+    ui = make_ui(FakePrompter(selects=["搜索引擎推送", "退出"]))
+    code = cli.run(
+        [],
+        ctx=make_ctx(tmp_path),
+        runner=runner,
+        ui=ui,
+        stdin_isatty=True,
+    )
+    assert code == 0
+    assert runner.matching("push_changed_urls.py") == []
