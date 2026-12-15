@@ -9,6 +9,8 @@
 
 一个用 Rust 编写的极其快速的 Python 包和项目管理器。
 
+> **维护者说明**：本仓库的自动化同步、翻译与发布流程见 [AUTOMATION.md](./AUTOMATION.md)。
+
 <p align="center">
   <picture align="center">
     <source media="(prefers-color-scheme: dark)" srcset="https://github.com/astral-sh/uv/assets/1309177/03aa9163-1c79-4a87-a31d-7a9311ed9310">
