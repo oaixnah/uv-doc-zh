@@ -113,10 +113,18 @@ uv auth login [OPTIONS] <SERVICE>
 <p>This setting has no effect when used in the <code>uv pip</code> interface.</p>
 <p>May also be set with the <code>UV_PROJECT</code> environment variable.</p></dd><dt id="uv-auth-login--quiet"><a href="#uv-auth-login--quiet"><code>--quiet</code></a>, <code>-q</code></dt><dd><p>Use quiet output.</p>
 <p>Repeating this option, e.g., <code>-qq</code>, will enable a silent mode in which uv will write no output to stdout.</p>
-</dd><dt id="uv-auth-login--system-certs"><a href="#uv-auth-login--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-auth-login--token"><a href="#uv-auth-login--token"><code>--token</code></a>, <code>-t</code> <i>token</i></dt><dd><p>The token to use for the service.</p>
+</dd><dt id="uv-auth-login--system-certs"><a href="#uv-auth-login--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-auth-login--tls-ca-store"><a href="#uv-auth-login--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-auth-login--token"><a href="#uv-auth-login--token"><code>--token</code></a>, <code>-t</code> <i>token</i></dt><dd><p>The token to use for the service.</p>
 <p>The username will be set to <code>__token__</code>.</p>
 <p>Use <code>-</code> to read the token from stdin.</p>
 </dd><dt id="uv-auth-login--username"><a href="#uv-auth-login--username"><code>--username</code></a>, <code>-u</code> <i>username</i></dt><dd><p>The username to use for the service</p>
@@ -180,10 +188,18 @@ uv auth logout [OPTIONS] <SERVICE>
 <p>This setting has no effect when used in the <code>uv pip</code> interface.</p>
 <p>May also be set with the <code>UV_PROJECT</code> environment variable.</p></dd><dt id="uv-auth-logout--quiet"><a href="#uv-auth-logout--quiet"><code>--quiet</code></a>, <code>-q</code></dt><dd><p>Use quiet output.</p>
 <p>Repeating this option, e.g., <code>-qq</code>, will enable a silent mode in which uv will write no output to stdout.</p>
-</dd><dt id="uv-auth-logout--system-certs"><a href="#uv-auth-logout--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-auth-logout--username"><a href="#uv-auth-logout--username"><code>--username</code></a>, <code>-u</code> <i>username</i></dt><dd><p>The username to logout</p>
+</dd><dt id="uv-auth-logout--system-certs"><a href="#uv-auth-logout--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-auth-logout--tls-ca-store"><a href="#uv-auth-logout--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-auth-logout--username"><a href="#uv-auth-logout--username"><code>--username</code></a>, <code>-u</code> <i>username</i></dt><dd><p>The username to logout</p>
 </dd><dt id="uv-auth-logout--verbose"><a href="#uv-auth-logout--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
@@ -244,10 +260,18 @@ uv auth token [OPTIONS] <SERVICE>
 <p>This setting has no effect when used in the <code>uv pip</code> interface.</p>
 <p>May also be set with the <code>UV_PROJECT</code> environment variable.</p></dd><dt id="uv-auth-token--quiet"><a href="#uv-auth-token--quiet"><code>--quiet</code></a>, <code>-q</code></dt><dd><p>Use quiet output.</p>
 <p>Repeating this option, e.g., <code>-qq</code>, will enable a silent mode in which uv will write no output to stdout.</p>
-</dd><dt id="uv-auth-token--system-certs"><a href="#uv-auth-token--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-auth-token--username"><a href="#uv-auth-token--username"><code>--username</code></a>, <code>-u</code> <i>username</i></dt><dd><p>The username to lookup</p>
+</dd><dt id="uv-auth-token--system-certs"><a href="#uv-auth-token--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-auth-token--tls-ca-store"><a href="#uv-auth-token--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-auth-token--username"><a href="#uv-auth-token--username"><code>--username</code></a>, <code>-u</code> <i>username</i></dt><dd><p>The username to lookup</p>
 </dd><dt id="uv-auth-token--verbose"><a href="#uv-auth-token--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
@@ -309,10 +333,18 @@ uv auth dir [OPTIONS]
 <p>This setting has no effect when used in the <code>uv pip</code> interface.</p>
 <p>May also be set with the <code>UV_PROJECT</code> environment variable.</p></dd><dt id="uv-auth-dir--quiet"><a href="#uv-auth-dir--quiet"><code>--quiet</code></a>, <code>-q</code></dt><dd><p>Use quiet output.</p>
 <p>Repeating this option, e.g., <code>-qq</code>, will enable a silent mode in which uv will write no output to stdout.</p>
-</dd><dt id="uv-auth-dir--system-certs"><a href="#uv-auth-dir--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-auth-dir--verbose"><a href="#uv-auth-dir--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</dd><dt id="uv-auth-dir--system-certs"><a href="#uv-auth-dir--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-auth-dir--tls-ca-store"><a href="#uv-auth-dir--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-auth-dir--verbose"><a href="#uv-auth-dir--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
 
@@ -457,6 +489,7 @@ uv run [OPTIONS] [COMMAND]
 </dd><dt id="uv-run--no-binary"><a href="#uv-run--no-binary"><code>--no-binary</code></a></dt><dd><p>Don't install pre-built wheels.</p>
 <p>The given packages will be built and installed from source. The resolver will still use pre-built wheels to extract package metadata, if available.</p>
 <p>May also be set with the <code>UV_NO_BINARY</code> environment variable.</p></dd><dt id="uv-run--no-binary-package"><a href="#uv-run--no-binary-package"><code>--no-binary-package</code></a> <i>no-binary-package</i></dt><dd><p>Don't install pre-built wheels for a specific package [env: <code>UV_NO_BINARY_PACKAGE</code>=]</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-run--no-build"><a href="#uv-run--no-build"><code>--no-build</code></a></dt><dd><p>Don't build source distributions.</p>
 <p>When enabled, uv will reuse cached wheels from previously built source distributions, but operations that require building a source distribution will exit with an error. First-party packages, such as projects in the workspace, will still be built. uv will also still build editable requirements, and their build backends may run arbitrary Python code.</p>
 <p>May also be set with the <code>UV_NO_BUILD</code> environment variable.</p></dd><dt id="uv-run--no-build-isolation"><a href="#uv-run--no-build-isolation"><code>--no-build-isolation</code></a></dt><dd><p>Disable isolation when building source distributions.</p>
@@ -465,6 +498,7 @@ uv run [OPTIONS] [COMMAND]
 <p>Assumes that the packages' build dependencies specified by PEP 518 are already installed.</p>
 </dd><dt id="uv-run--no-build-package"><a href="#uv-run--no-build-package"><code>--no-build-package</code></a> <i>no-build-package</i></dt><dd><p>Don't build source distributions for a specific package [env: <code>UV_NO_BUILD_PACKAGE</code>=]</p>
 <p>First-party packages, such as projects in the workspace, will still be built.</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-run--no-cache"><a href="#uv-run--no-cache"><code>--no-cache</code></a>, <code>--no-cache-dir</code>, <code>-n</code></dt><dd><p>Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation</p>
 <p>May also be set with the <code>UV_NO_CACHE</code> environment variable.</p></dd><dt id="uv-run--no-config"><a href="#uv-run--no-config"><code>--no-config</code></a></dt><dd><p>Avoid discovering configuration files (<code>pyproject.toml</code>, <code>uv.toml</code>).</p>
 <p>Normally, configuration files are discovered in the current directory, parent directories, or user configuration directories.</p>
@@ -600,10 +634,18 @@ used.</p>
 <li><code>lowest-direct</code>:  Resolve the lowest compatible version of any direct dependencies, and the highest compatible version of any transitive dependencies</li>
 </ul></dd><dt id="uv-run--script"><a href="#uv-run--script"><code>--script</code></a>, <code>-s</code></dt><dd><p>Run the given path as a Python script.</p>
 <p>Using <code>--script</code> will attempt to parse the path as a PEP 723 script, irrespective of its extension.</p>
-</dd><dt id="uv-run--system-certs"><a href="#uv-run--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-run--upgrade"><a href="#uv-run--upgrade"><code>--upgrade</code></a>, <code>-U</code></dt><dd><p>Allow package upgrades, ignoring pinned versions in any existing output file. Implies <code>--refresh</code></p>
+</dd><dt id="uv-run--system-certs"><a href="#uv-run--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-run--tls-ca-store"><a href="#uv-run--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-run--upgrade"><a href="#uv-run--upgrade"><code>--upgrade</code></a>, <code>-U</code></dt><dd><p>Allow package upgrades, ignoring pinned versions in any existing output file. Implies <code>--refresh</code></p>
 </dd><dt id="uv-run--upgrade-group"><a href="#uv-run--upgrade-group"><code>--upgrade-group</code></a> <i>upgrade-group</i></dt><dd><p>Allow upgrades for all packages in a dependency group, ignoring pinned versions in any existing output file</p>
 </dd><dt id="uv-run--upgrade-package"><a href="#uv-run--upgrade-package"><code>--upgrade-package</code></a>, <code>-P</code> <i>upgrade-package</i></dt><dd><p>Allow upgrades for a specific package, ignoring pinned versions in any existing output file. Implies <code>--refresh-package</code></p>
 </dd><dt id="uv-run--verbose"><a href="#uv-run--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
@@ -732,10 +774,18 @@ uv init [OPTIONS] [PATH]
 <p>A script is a standalone file with embedded metadata enumerating its dependencies, along with any Python version requirements, as defined in the PEP 723 specification.</p>
 <p>PEP 723 scripts can be executed directly with <code>uv run</code>.</p>
 <p>By default, adds a requirement on the system Python version; use <code>--python</code> to specify an alternative Python version requirement.</p>
-</dd><dt id="uv-init--system-certs"><a href="#uv-init--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-init--vcs"><a href="#uv-init--vcs"><code>--vcs</code></a> <i>vcs</i></dt><dd><p>Initialize a version control system for the project.</p>
+</dd><dt id="uv-init--system-certs"><a href="#uv-init--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-init--tls-ca-store"><a href="#uv-init--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-init--vcs"><a href="#uv-init--vcs"><code>--vcs</code></a> <i>vcs</i></dt><dd><p>Initialize a version control system for the project.</p>
 <p>By default, uv will initialize a Git repository (<code>git</code>). Use <code>--vcs none</code> to explicitly avoid initializing a version control system.</p>
 <p>Possible values:</p>
 <ul>
@@ -889,6 +939,7 @@ uv add [OPTIONS] <PACKAGES|--requirements <REQUIREMENTS>>
 </dd><dt id="uv-add--no-binary"><a href="#uv-add--no-binary"><code>--no-binary</code></a></dt><dd><p>Don't install pre-built wheels.</p>
 <p>The given packages will be built and installed from source. The resolver will still use pre-built wheels to extract package metadata, if available.</p>
 <p>May also be set with the <code>UV_NO_BINARY</code> environment variable.</p></dd><dt id="uv-add--no-binary-package"><a href="#uv-add--no-binary-package"><code>--no-binary-package</code></a> <i>no-binary-package</i></dt><dd><p>Don't install pre-built wheels for a specific package [env: <code>UV_NO_BINARY_PACKAGE</code>=]</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-add--no-build"><a href="#uv-add--no-build"><code>--no-build</code></a></dt><dd><p>Don't build source distributions.</p>
 <p>When enabled, uv will reuse cached wheels from previously built source distributions, but operations that require building a source distribution will exit with an error. First-party packages, such as projects in the workspace, will still be built. uv will also still build editable requirements, and their build backends may run arbitrary Python code.</p>
 <p>May also be set with the <code>UV_NO_BUILD</code> environment variable.</p></dd><dt id="uv-add--no-build-isolation"><a href="#uv-add--no-build-isolation"><code>--no-build-isolation</code></a></dt><dd><p>Disable isolation when building source distributions.</p>
@@ -897,6 +948,7 @@ uv add [OPTIONS] <PACKAGES|--requirements <REQUIREMENTS>>
 <p>Assumes that the packages' build dependencies specified by PEP 518 are already installed.</p>
 </dd><dt id="uv-add--no-build-package"><a href="#uv-add--no-build-package"><code>--no-build-package</code></a> <i>no-build-package</i></dt><dd><p>Don't build source distributions for a specific package [env: <code>UV_NO_BUILD_PACKAGE</code>=]</p>
 <p>First-party packages, such as projects in the workspace, will still be built.</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-add--no-cache"><a href="#uv-add--no-cache"><code>--no-cache</code></a>, <code>--no-cache-dir</code>, <code>-n</code></dt><dd><p>Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation</p>
 <p>May also be set with the <code>UV_NO_CACHE</code> environment variable.</p></dd><dt id="uv-add--no-config"><a href="#uv-add--no-config"><code>--no-config</code></a></dt><dd><p>Avoid discovering configuration files (<code>pyproject.toml</code>, <code>uv.toml</code>).</p>
 <p>Normally, configuration files are discovered in the current directory, parent directories, or user configuration directories.</p>
@@ -974,11 +1026,19 @@ uv add [OPTIONS] <PACKAGES|--requirements <REQUIREMENTS>>
 </ul></dd><dt id="uv-add--rev"><a href="#uv-add--rev"><code>--rev</code></a> <i>rev</i></dt><dd><p>Commit to use when adding a dependency from Git</p>
 </dd><dt id="uv-add--script"><a href="#uv-add--script"><code>--script</code></a> <i>script</i></dt><dd><p>Add the dependency to the specified Python script, rather than to a project.</p>
 <p>If provided, uv will add the dependency to the script's inline metadata table, in adherence with PEP 723. If no such inline metadata table is present, a new one will be created and added to the script. When executed via <code>uv run</code>, uv will create a temporary environment for the script with all inline dependencies installed.</p>
-</dd><dt id="uv-add--system-certs"><a href="#uv-add--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
+</dd><dt id="uv-add--system-certs"><a href="#uv-add--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
 </dd><dt id="uv-add--tag"><a href="#uv-add--tag"><code>--tag</code></a> <i>tag</i></dt><dd><p>Tag to use when adding a dependency from Git</p>
-</dd><dt id="uv-add--upgrade"><a href="#uv-add--upgrade"><code>--upgrade</code></a>, <code>-U</code></dt><dd><p>Allow package upgrades, ignoring pinned versions in any existing output file. Implies <code>--refresh</code></p>
+</dd><dt id="uv-add--tls-ca-store"><a href="#uv-add--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-add--upgrade"><a href="#uv-add--upgrade"><code>--upgrade</code></a>, <code>-U</code></dt><dd><p>Allow package upgrades, ignoring pinned versions in any existing output file. Implies <code>--refresh</code></p>
 </dd><dt id="uv-add--upgrade-group"><a href="#uv-add--upgrade-group"><code>--upgrade-group</code></a> <i>upgrade-group</i></dt><dd><p>Allow upgrades for all packages in a dependency group, ignoring pinned versions in any existing output file</p>
 </dd><dt id="uv-add--upgrade-package"><a href="#uv-add--upgrade-package"><code>--upgrade-package</code></a>, <code>-P</code> <i>upgrade-package</i></dt><dd><p>Allow upgrades for a specific package, ignoring pinned versions in any existing output file. Implies <code>--refresh-package</code></p>
 </dd><dt id="uv-add--verbose"><a href="#uv-add--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
@@ -1112,6 +1172,7 @@ uv remove [OPTIONS] <PACKAGES>...
 </dd><dt id="uv-remove--no-binary"><a href="#uv-remove--no-binary"><code>--no-binary</code></a></dt><dd><p>Don't install pre-built wheels.</p>
 <p>The given packages will be built and installed from source. The resolver will still use pre-built wheels to extract package metadata, if available.</p>
 <p>May also be set with the <code>UV_NO_BINARY</code> environment variable.</p></dd><dt id="uv-remove--no-binary-package"><a href="#uv-remove--no-binary-package"><code>--no-binary-package</code></a> <i>no-binary-package</i></dt><dd><p>Don't install pre-built wheels for a specific package [env: <code>UV_NO_BINARY_PACKAGE</code>=]</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-remove--no-build"><a href="#uv-remove--no-build"><code>--no-build</code></a></dt><dd><p>Don't build source distributions.</p>
 <p>When enabled, uv will reuse cached wheels from previously built source distributions, but operations that require building a source distribution will exit with an error. First-party packages, such as projects in the workspace, will still be built. uv will also still build editable requirements, and their build backends may run arbitrary Python code.</p>
 <p>May also be set with the <code>UV_NO_BUILD</code> environment variable.</p></dd><dt id="uv-remove--no-build-isolation"><a href="#uv-remove--no-build-isolation"><code>--no-build-isolation</code></a></dt><dd><p>Disable isolation when building source distributions.</p>
@@ -1120,6 +1181,7 @@ uv remove [OPTIONS] <PACKAGES>...
 <p>Assumes that the packages' build dependencies specified by PEP 518 are already installed.</p>
 </dd><dt id="uv-remove--no-build-package"><a href="#uv-remove--no-build-package"><code>--no-build-package</code></a> <i>no-build-package</i></dt><dd><p>Don't build source distributions for a specific package [env: <code>UV_NO_BUILD_PACKAGE</code>=]</p>
 <p>First-party packages, such as projects in the workspace, will still be built.</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-remove--no-cache"><a href="#uv-remove--no-cache"><code>--no-cache</code></a>, <code>--no-cache-dir</code>, <code>-n</code></dt><dd><p>Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation</p>
 <p>May also be set with the <code>UV_NO_CACHE</code> environment variable.</p></dd><dt id="uv-remove--no-config"><a href="#uv-remove--no-config"><code>--no-config</code></a></dt><dd><p>Avoid discovering configuration files (<code>pyproject.toml</code>, <code>uv.toml</code>).</p>
 <p>Normally, configuration files are discovered in the current directory, parent directories, or user configuration directories.</p>
@@ -1175,10 +1237,18 @@ uv remove [OPTIONS] <PACKAGES>...
 <li><code>lowest-direct</code>:  Resolve the lowest compatible version of any direct dependencies, and the highest compatible version of any transitive dependencies</li>
 </ul></dd><dt id="uv-remove--script"><a href="#uv-remove--script"><code>--script</code></a> <i>script</i></dt><dd><p>Remove the dependency from the specified Python script, rather than from a project.</p>
 <p>If provided, uv will remove the dependency from the script's inline metadata table, in adherence with PEP 723.</p>
-</dd><dt id="uv-remove--system-certs"><a href="#uv-remove--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-remove--upgrade"><a href="#uv-remove--upgrade"><code>--upgrade</code></a>, <code>-U</code></dt><dd><p>Allow package upgrades, ignoring pinned versions in any existing output file. Implies <code>--refresh</code></p>
+</dd><dt id="uv-remove--system-certs"><a href="#uv-remove--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-remove--tls-ca-store"><a href="#uv-remove--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-remove--upgrade"><a href="#uv-remove--upgrade"><code>--upgrade</code></a>, <code>-U</code></dt><dd><p>Allow package upgrades, ignoring pinned versions in any existing output file. Implies <code>--refresh</code></p>
 </dd><dt id="uv-remove--upgrade-group"><a href="#uv-remove--upgrade-group"><code>--upgrade-group</code></a> <i>upgrade-group</i></dt><dd><p>Allow upgrades for all packages in a dependency group, ignoring pinned versions in any existing output file</p>
 </dd><dt id="uv-remove--upgrade-package"><a href="#uv-remove--upgrade-package"><code>--upgrade-package</code></a>, <code>-P</code> <i>upgrade-package</i></dt><dd><p>Allow upgrades for a specific package, ignoring pinned versions in any existing output file. Implies <code>--refresh-package</code></p>
 </dd><dt id="uv-remove--verbose"><a href="#uv-remove--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
@@ -1311,6 +1381,7 @@ uv version [OPTIONS] [VALUE]
 </dd><dt id="uv-version--no-binary"><a href="#uv-version--no-binary"><code>--no-binary</code></a></dt><dd><p>Don't install pre-built wheels.</p>
 <p>The given packages will be built and installed from source. The resolver will still use pre-built wheels to extract package metadata, if available.</p>
 <p>May also be set with the <code>UV_NO_BINARY</code> environment variable.</p></dd><dt id="uv-version--no-binary-package"><a href="#uv-version--no-binary-package"><code>--no-binary-package</code></a> <i>no-binary-package</i></dt><dd><p>Don't install pre-built wheels for a specific package [env: <code>UV_NO_BINARY_PACKAGE</code>=]</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-version--no-build"><a href="#uv-version--no-build"><code>--no-build</code></a></dt><dd><p>Don't build source distributions.</p>
 <p>When enabled, uv will reuse cached wheels from previously built source distributions, but operations that require building a source distribution will exit with an error. First-party packages, such as projects in the workspace, will still be built. uv will also still build editable requirements, and their build backends may run arbitrary Python code.</p>
 <p>May also be set with the <code>UV_NO_BUILD</code> environment variable.</p></dd><dt id="uv-version--no-build-isolation"><a href="#uv-version--no-build-isolation"><code>--no-build-isolation</code></a></dt><dd><p>Disable isolation when building source distributions.</p>
@@ -1319,6 +1390,7 @@ uv version [OPTIONS] [VALUE]
 <p>Assumes that the packages' build dependencies specified by PEP 518 are already installed.</p>
 </dd><dt id="uv-version--no-build-package"><a href="#uv-version--no-build-package"><code>--no-build-package</code></a> <i>no-build-package</i></dt><dd><p>Don't build source distributions for a specific package [env: <code>UV_NO_BUILD_PACKAGE</code>=]</p>
 <p>First-party packages, such as projects in the workspace, will still be built.</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-version--no-cache"><a href="#uv-version--no-cache"><code>--no-cache</code></a>, <code>--no-cache-dir</code>, <code>-n</code></dt><dd><p>Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation</p>
 <p>May also be set with the <code>UV_NO_CACHE</code> environment variable.</p></dd><dt id="uv-version--no-config"><a href="#uv-version--no-config"><code>--no-config</code></a></dt><dd><p>Avoid discovering configuration files (<code>pyproject.toml</code>, <code>uv.toml</code>).</p>
 <p>Normally, configuration files are discovered in the current directory, parent directories, or user configuration directories.</p>
@@ -1378,10 +1450,18 @@ uv version [OPTIONS] [VALUE]
 <li><code>lowest-direct</code>:  Resolve the lowest compatible version of any direct dependencies, and the highest compatible version of any transitive dependencies</li>
 </ul></dd><dt id="uv-version--short"><a href="#uv-version--short"><code>--short</code></a></dt><dd><p>Only show the version</p>
 <p>By default, uv will show the project name before the version.</p>
-</dd><dt id="uv-version--system-certs"><a href="#uv-version--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-version--upgrade"><a href="#uv-version--upgrade"><code>--upgrade</code></a>, <code>-U</code></dt><dd><p>Allow package upgrades, ignoring pinned versions in any existing output file. Implies <code>--refresh</code></p>
+</dd><dt id="uv-version--system-certs"><a href="#uv-version--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-version--tls-ca-store"><a href="#uv-version--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-version--upgrade"><a href="#uv-version--upgrade"><code>--upgrade</code></a>, <code>-U</code></dt><dd><p>Allow package upgrades, ignoring pinned versions in any existing output file. Implies <code>--refresh</code></p>
 </dd><dt id="uv-version--upgrade-group"><a href="#uv-version--upgrade-group"><code>--upgrade-group</code></a> <i>upgrade-group</i></dt><dd><p>Allow upgrades for all packages in a dependency group, ignoring pinned versions in any existing output file</p>
 </dd><dt id="uv-version--upgrade-package"><a href="#uv-version--upgrade-package"><code>--upgrade-package</code></a>, <code>-P</code> <i>upgrade-package</i></dt><dd><p>Allow upgrades for a specific package, ignoring pinned versions in any existing output file. Implies <code>--refresh-package</code></p>
 </dd><dt id="uv-version--verbose"><a href="#uv-version--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
@@ -1526,6 +1606,7 @@ uv sync [OPTIONS]
 </dd><dt id="uv-sync--no-binary"><a href="#uv-sync--no-binary"><code>--no-binary</code></a></dt><dd><p>Don't install pre-built wheels.</p>
 <p>The given packages will be built and installed from source. The resolver will still use pre-built wheels to extract package metadata, if available.</p>
 <p>May also be set with the <code>UV_NO_BINARY</code> environment variable.</p></dd><dt id="uv-sync--no-binary-package"><a href="#uv-sync--no-binary-package"><code>--no-binary-package</code></a> <i>no-binary-package</i></dt><dd><p>Don't install pre-built wheels for a specific package [env: <code>UV_NO_BINARY_PACKAGE</code>=]</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-sync--no-build"><a href="#uv-sync--no-build"><code>--no-build</code></a></dt><dd><p>Don't build source distributions.</p>
 <p>When enabled, uv will reuse cached wheels from previously built source distributions, but operations that require building a source distribution will exit with an error. First-party packages, such as projects in the workspace, will still be built. uv will also still build editable requirements, and their build backends may run arbitrary Python code.</p>
 <p>May also be set with the <code>UV_NO_BUILD</code> environment variable.</p></dd><dt id="uv-sync--no-build-isolation"><a href="#uv-sync--no-build-isolation"><code>--no-build-isolation</code></a></dt><dd><p>Disable isolation when building source distributions.</p>
@@ -1534,6 +1615,7 @@ uv sync [OPTIONS]
 <p>Assumes that the packages' build dependencies specified by PEP 518 are already installed.</p>
 </dd><dt id="uv-sync--no-build-package"><a href="#uv-sync--no-build-package"><code>--no-build-package</code></a> <i>no-build-package</i></dt><dd><p>Don't build source distributions for a specific package [env: <code>UV_NO_BUILD_PACKAGE</code>=]</p>
 <p>First-party packages, such as projects in the workspace, will still be built.</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-sync--no-cache"><a href="#uv-sync--no-cache"><code>--no-cache</code></a>, <code>--no-cache-dir</code>, <code>-n</code></dt><dd><p>Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation</p>
 <p>May also be set with the <code>UV_NO_CACHE</code> environment variable.</p></dd><dt id="uv-sync--no-config"><a href="#uv-sync--no-config"><code>--no-config</code></a></dt><dd><p>Avoid discovering configuration files (<code>pyproject.toml</code>, <code>uv.toml</code>).</p>
 <p>Normally, configuration files are discovered in the current directory, parent directories, or user configuration directories.</p>
@@ -1685,10 +1767,18 @@ environment in the project.</p>
 <li><code>lowest-direct</code>:  Resolve the lowest compatible version of any direct dependencies, and the highest compatible version of any transitive dependencies</li>
 </ul></dd><dt id="uv-sync--script"><a href="#uv-sync--script"><code>--script</code></a> <i>script</i></dt><dd><p>Sync the environment for a Python script, rather than the current project.</p>
 <p>If provided, uv will sync the dependencies based on the script's inline metadata table, in adherence with PEP 723.</p>
-</dd><dt id="uv-sync--system-certs"><a href="#uv-sync--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-sync--upgrade"><a href="#uv-sync--upgrade"><code>--upgrade</code></a>, <code>-U</code></dt><dd><p>Allow package upgrades, ignoring pinned versions in any existing output file. Implies <code>--refresh</code></p>
+</dd><dt id="uv-sync--system-certs"><a href="#uv-sync--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-sync--tls-ca-store"><a href="#uv-sync--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-sync--upgrade"><a href="#uv-sync--upgrade"><code>--upgrade</code></a>, <code>-U</code></dt><dd><p>Allow package upgrades, ignoring pinned versions in any existing output file. Implies <code>--refresh</code></p>
 </dd><dt id="uv-sync--upgrade-group"><a href="#uv-sync--upgrade-group"><code>--upgrade-group</code></a> <i>upgrade-group</i></dt><dd><p>Allow upgrades for all packages in a dependency group, ignoring pinned versions in any existing output file</p>
 </dd><dt id="uv-sync--upgrade-package"><a href="#uv-sync--upgrade-package"><code>--upgrade-package</code></a>, <code>-P</code> <i>upgrade-package</i></dt><dd><p>Allow upgrades for a specific package, ignoring pinned versions in any existing output file. Implies <code>--refresh-package</code></p>
 </dd><dt id="uv-sync--verbose"><a href="#uv-sync--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
@@ -1803,6 +1893,7 @@ uv lock [OPTIONS]
 </dd><dt id="uv-lock--no-binary"><a href="#uv-lock--no-binary"><code>--no-binary</code></a></dt><dd><p>Don't install pre-built wheels.</p>
 <p>The given packages will be built and installed from source. The resolver will still use pre-built wheels to extract package metadata, if available.</p>
 <p>May also be set with the <code>UV_NO_BINARY</code> environment variable.</p></dd><dt id="uv-lock--no-binary-package"><a href="#uv-lock--no-binary-package"><code>--no-binary-package</code></a> <i>no-binary-package</i></dt><dd><p>Don't install pre-built wheels for a specific package [env: <code>UV_NO_BINARY_PACKAGE</code>=]</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-lock--no-build"><a href="#uv-lock--no-build"><code>--no-build</code></a></dt><dd><p>Don't build source distributions.</p>
 <p>When enabled, uv will reuse cached wheels from previously built source distributions, but operations that require building a source distribution will exit with an error. First-party packages, such as projects in the workspace, will still be built. uv will also still build editable requirements, and their build backends may run arbitrary Python code.</p>
 <p>May also be set with the <code>UV_NO_BUILD</code> environment variable.</p></dd><dt id="uv-lock--no-build-isolation"><a href="#uv-lock--no-build-isolation"><code>--no-build-isolation</code></a></dt><dd><p>Disable isolation when building source distributions.</p>
@@ -1811,6 +1902,7 @@ uv lock [OPTIONS]
 <p>Assumes that the packages' build dependencies specified by PEP 518 are already installed.</p>
 </dd><dt id="uv-lock--no-build-package"><a href="#uv-lock--no-build-package"><code>--no-build-package</code></a> <i>no-build-package</i></dt><dd><p>Don't build source distributions for a specific package [env: <code>UV_NO_BUILD_PACKAGE</code>=]</p>
 <p>First-party packages, such as projects in the workspace, will still be built.</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-lock--no-cache"><a href="#uv-lock--no-cache"><code>--no-cache</code></a>, <code>--no-cache-dir</code>, <code>-n</code></dt><dd><p>Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation</p>
 <p>May also be set with the <code>UV_NO_CACHE</code> environment variable.</p></dd><dt id="uv-lock--no-config"><a href="#uv-lock--no-config"><code>--no-config</code></a></dt><dd><p>Avoid discovering configuration files (<code>pyproject.toml</code>, <code>uv.toml</code>).</p>
 <p>Normally, configuration files are discovered in the current directory, parent directories, or user configuration directories.</p>
@@ -1865,10 +1957,18 @@ metadata when there are not wheels.</p>
 <li><code>lowest-direct</code>:  Resolve the lowest compatible version of any direct dependencies, and the highest compatible version of any transitive dependencies</li>
 </ul></dd><dt id="uv-lock--script"><a href="#uv-lock--script"><code>--script</code></a> <i>script</i></dt><dd><p>Lock the specified Python script, rather than the current project.</p>
 <p>If provided, uv will lock the script (based on its inline metadata table, in adherence with PEP 723) to a <code>.lock</code> file adjacent to the script itself.</p>
-</dd><dt id="uv-lock--system-certs"><a href="#uv-lock--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-lock--upgrade"><a href="#uv-lock--upgrade"><code>--upgrade</code></a>, <code>-U</code></dt><dd><p>Allow package upgrades, ignoring pinned versions in any existing output file. Implies <code>--refresh</code></p>
+</dd><dt id="uv-lock--system-certs"><a href="#uv-lock--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-lock--tls-ca-store"><a href="#uv-lock--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-lock--upgrade"><a href="#uv-lock--upgrade"><code>--upgrade</code></a>, <code>-U</code></dt><dd><p>Allow package upgrades, ignoring pinned versions in any existing output file. Implies <code>--refresh</code></p>
 </dd><dt id="uv-lock--upgrade-group"><a href="#uv-lock--upgrade-group"><code>--upgrade-group</code></a> <i>upgrade-group</i></dt><dd><p>Allow upgrades for all packages in a dependency group, ignoring pinned versions in any existing output file</p>
 </dd><dt id="uv-lock--upgrade-package"><a href="#uv-lock--upgrade-package"><code>--upgrade-package</code></a>, <code>-P</code> <i>upgrade-package</i></dt><dd><p>Allow upgrades for a specific package, ignoring pinned versions in any existing output file. Implies <code>--refresh-package</code></p>
 </dd><dt id="uv-lock--verbose"><a href="#uv-lock--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
@@ -2005,6 +2105,7 @@ uv export [OPTIONS]
 </dd><dt id="uv-export--no-binary"><a href="#uv-export--no-binary"><code>--no-binary</code></a></dt><dd><p>Don't install pre-built wheels.</p>
 <p>The given packages will be built and installed from source. The resolver will still use pre-built wheels to extract package metadata, if available.</p>
 <p>May also be set with the <code>UV_NO_BINARY</code> environment variable.</p></dd><dt id="uv-export--no-binary-package"><a href="#uv-export--no-binary-package"><code>--no-binary-package</code></a> <i>no-binary-package</i></dt><dd><p>Don't install pre-built wheels for a specific package [env: <code>UV_NO_BINARY_PACKAGE</code>=]</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-export--no-build"><a href="#uv-export--no-build"><code>--no-build</code></a></dt><dd><p>Don't build source distributions.</p>
 <p>When enabled, uv will reuse cached wheels from previously built source distributions, but operations that require building a source distribution will exit with an error. First-party packages, such as projects in the workspace, will still be built. uv will also still build editable requirements, and their build backends may run arbitrary Python code.</p>
 <p>May also be set with the <code>UV_NO_BUILD</code> environment variable.</p></dd><dt id="uv-export--no-build-isolation"><a href="#uv-export--no-build-isolation"><code>--no-build-isolation</code></a></dt><dd><p>Disable isolation when building source distributions.</p>
@@ -2013,6 +2114,7 @@ uv export [OPTIONS]
 <p>Assumes that the packages' build dependencies specified by PEP 518 are already installed.</p>
 </dd><dt id="uv-export--no-build-package"><a href="#uv-export--no-build-package"><code>--no-build-package</code></a> <i>no-build-package</i></dt><dd><p>Don't build source distributions for a specific package [env: <code>UV_NO_BUILD_PACKAGE</code>=]</p>
 <p>First-party packages, such as projects in the workspace, will still be built.</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-export--no-cache"><a href="#uv-export--no-cache"><code>--no-cache</code></a>, <code>--no-cache-dir</code>, <code>-n</code></dt><dd><p>Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation</p>
 <p>May also be set with the <code>UV_NO_CACHE</code> environment variable.</p></dd><dt id="uv-export--no-config"><a href="#uv-export--no-config"><code>--no-config</code></a></dt><dd><p>Avoid discovering configuration files (<code>pyproject.toml</code>, <code>uv.toml</code>).</p>
 <p>Normally, configuration files are discovered in the current directory, parent directories, or user configuration directories.</p>
@@ -2104,10 +2206,18 @@ metadata when there are not wheels.</p>
 <li><code>lowest-direct</code>:  Resolve the lowest compatible version of any direct dependencies, and the highest compatible version of any transitive dependencies</li>
 </ul></dd><dt id="uv-export--script"><a href="#uv-export--script"><code>--script</code></a> <i>script</i></dt><dd><p>Export the dependencies for the specified PEP 723 Python script, rather than the current project.</p>
 <p>If provided, uv will resolve the dependencies based on its inline metadata table, in adherence with PEP 723.</p>
-</dd><dt id="uv-export--system-certs"><a href="#uv-export--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-export--upgrade"><a href="#uv-export--upgrade"><code>--upgrade</code></a>, <code>-U</code></dt><dd><p>Allow package upgrades, ignoring pinned versions in any existing output file. Implies <code>--refresh</code></p>
+</dd><dt id="uv-export--system-certs"><a href="#uv-export--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-export--tls-ca-store"><a href="#uv-export--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-export--upgrade"><a href="#uv-export--upgrade"><code>--upgrade</code></a>, <code>-U</code></dt><dd><p>Allow package upgrades, ignoring pinned versions in any existing output file. Implies <code>--refresh</code></p>
 </dd><dt id="uv-export--upgrade-group"><a href="#uv-export--upgrade-group"><code>--upgrade-group</code></a> <i>upgrade-group</i></dt><dd><p>Allow upgrades for all packages in a dependency group, ignoring pinned versions in any existing output file</p>
 </dd><dt id="uv-export--upgrade-package"><a href="#uv-export--upgrade-package"><code>--upgrade-package</code></a>, <code>-P</code> <i>upgrade-package</i></dt><dd><p>Allow upgrades for a specific package, ignoring pinned versions in any existing output file. Implies <code>--refresh-package</code></p>
 </dd><dt id="uv-export--verbose"><a href="#uv-export--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
@@ -2226,6 +2336,7 @@ uv tree [OPTIONS]
 </dd><dt id="uv-tree--no-binary"><a href="#uv-tree--no-binary"><code>--no-binary</code></a></dt><dd><p>Don't install pre-built wheels.</p>
 <p>The given packages will be built and installed from source. The resolver will still use pre-built wheels to extract package metadata, if available.</p>
 <p>May also be set with the <code>UV_NO_BINARY</code> environment variable.</p></dd><dt id="uv-tree--no-binary-package"><a href="#uv-tree--no-binary-package"><code>--no-binary-package</code></a> <i>no-binary-package</i></dt><dd><p>Don't install pre-built wheels for a specific package [env: <code>UV_NO_BINARY_PACKAGE</code>=]</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-tree--no-build"><a href="#uv-tree--no-build"><code>--no-build</code></a></dt><dd><p>Don't build source distributions.</p>
 <p>When enabled, uv will reuse cached wheels from previously built source distributions, but operations that require building a source distribution will exit with an error. First-party packages, such as projects in the workspace, will still be built. uv will also still build editable requirements, and their build backends may run arbitrary Python code.</p>
 <p>May also be set with the <code>UV_NO_BUILD</code> environment variable.</p></dd><dt id="uv-tree--no-build-isolation"><a href="#uv-tree--no-build-isolation"><code>--no-build-isolation</code></a></dt><dd><p>Disable isolation when building source distributions.</p>
@@ -2234,6 +2345,7 @@ uv tree [OPTIONS]
 <p>Assumes that the packages' build dependencies specified by PEP 518 are already installed.</p>
 </dd><dt id="uv-tree--no-build-package"><a href="#uv-tree--no-build-package"><code>--no-build-package</code></a> <i>no-build-package</i></dt><dd><p>Don't build source distributions for a specific package [env: <code>UV_NO_BUILD_PACKAGE</code>=]</p>
 <p>First-party packages, such as projects in the workspace, will still be built.</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-tree--no-cache"><a href="#uv-tree--no-cache"><code>--no-cache</code></a>, <code>--no-cache-dir</code>, <code>-n</code></dt><dd><p>Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation</p>
 <p>May also be set with the <code>UV_NO_CACHE</code> environment variable.</p></dd><dt id="uv-tree--no-config"><a href="#uv-tree--no-config"><code>--no-config</code></a></dt><dd><p>Avoid discovering configuration files (<code>pyproject.toml</code>, <code>uv.toml</code>).</p>
 <p>Normally, configuration files are discovered in the current directory, parent directories, or user configuration directories.</p>
@@ -2359,10 +2471,18 @@ interpreter. Use <code>--universal</code> to display the tree for all platforms,
 </ul></dd><dt id="uv-tree--script"><a href="#uv-tree--script"><code>--script</code></a> <i>script</i></dt><dd><p>Show the dependency tree the specified PEP 723 Python script, rather than the current project.</p>
 <p>If provided, uv will resolve the dependencies based on its inline metadata table, in adherence with PEP 723.</p>
 </dd><dt id="uv-tree--show-sizes"><a href="#uv-tree--show-sizes"><code>--show-sizes</code></a></dt><dd><p>Show compressed wheel sizes for packages in the tree</p>
-</dd><dt id="uv-tree--system-certs"><a href="#uv-tree--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-tree--universal"><a href="#uv-tree--universal"><code>--universal</code></a></dt><dd><p>Show a platform-independent dependency tree.</p>
+</dd><dt id="uv-tree--system-certs"><a href="#uv-tree--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-tree--tls-ca-store"><a href="#uv-tree--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-tree--universal"><a href="#uv-tree--universal"><code>--universal</code></a></dt><dd><p>Show a platform-independent dependency tree.</p>
 <p>Shows resolved package versions for all Python versions and platforms, rather than filtering to those that are relevant for the current environment.</p>
 <p>Multiple versions may be shown for a each package.</p>
 </dd><dt id="uv-tree--upgrade"><a href="#uv-tree--upgrade"><code>--upgrade</code></a>, <code>-U</code></dt><dd><p>Allow package upgrades, ignoring pinned versions in any existing output file. Implies <code>--refresh</code></p>
@@ -2443,10 +2563,18 @@ uv format [OPTIONS] [-- <EXTRA_ARGS>...]
 <p>This setting has no effect when used in the <code>uv pip</code> interface.</p>
 <p>May also be set with the <code>UV_PROJECT</code> environment variable.</p></dd><dt id="uv-format--quiet"><a href="#uv-format--quiet"><code>--quiet</code></a>, <code>-q</code></dt><dd><p>Use quiet output.</p>
 <p>Repeating this option, e.g., <code>-qq</code>, will enable a silent mode in which uv will write no output to stdout.</p>
-</dd><dt id="uv-format--system-certs"><a href="#uv-format--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-format--verbose"><a href="#uv-format--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</dd><dt id="uv-format--system-certs"><a href="#uv-format--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-format--tls-ca-store"><a href="#uv-format--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-format--verbose"><a href="#uv-format--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd><dt id="uv-format--version"><a href="#uv-format--version"><code>--version</code></a> <i>version</i></dt><dd><p>The version of Ruff to use for formatting.</p>
 <p>Accepts either a version (e.g., <code>0.8.2</code>) which will be treated as an exact pin, a version specifier (e.g., <code>&gt;=0.8.0</code>), or <code>latest</code> to use the latest available version.</p>
@@ -2577,6 +2705,7 @@ uv check [OPTIONS]
 </dd><dt id="uv-check--no-binary"><a href="#uv-check--no-binary"><code>--no-binary</code></a></dt><dd><p>Don't install pre-built wheels.</p>
 <p>The given packages will be built and installed from source. The resolver will still use pre-built wheels to extract package metadata, if available.</p>
 <p>May also be set with the <code>UV_NO_BINARY</code> environment variable.</p></dd><dt id="uv-check--no-binary-package"><a href="#uv-check--no-binary-package"><code>--no-binary-package</code></a> <i>no-binary-package</i></dt><dd><p>Don't install pre-built wheels for a specific package [env: <code>UV_NO_BINARY_PACKAGE</code>=]</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-check--no-build"><a href="#uv-check--no-build"><code>--no-build</code></a></dt><dd><p>Don't build source distributions.</p>
 <p>When enabled, uv will reuse cached wheels from previously built source distributions, but operations that require building a source distribution will exit with an error. First-party packages, such as projects in the workspace, will still be built. uv will also still build editable requirements, and their build backends may run arbitrary Python code.</p>
 <p>May also be set with the <code>UV_NO_BUILD</code> environment variable.</p></dd><dt id="uv-check--no-build-isolation"><a href="#uv-check--no-build-isolation"><code>--no-build-isolation</code></a></dt><dd><p>Disable isolation when building source distributions.</p>
@@ -2585,6 +2714,7 @@ uv check [OPTIONS]
 <p>Assumes that the packages' build dependencies specified by PEP 518 are already installed.</p>
 </dd><dt id="uv-check--no-build-package"><a href="#uv-check--no-build-package"><code>--no-build-package</code></a> <i>no-build-package</i></dt><dd><p>Don't build source distributions for a specific package [env: <code>UV_NO_BUILD_PACKAGE</code>=]</p>
 <p>First-party packages, such as projects in the workspace, will still be built.</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-check--no-cache"><a href="#uv-check--no-cache"><code>--no-cache</code></a>, <code>--no-cache-dir</code>, <code>-n</code></dt><dd><p>Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation</p>
 <p>May also be set with the <code>UV_NO_CACHE</code> environment variable.</p></dd><dt id="uv-check--no-config"><a href="#uv-check--no-config"><code>--no-config</code></a></dt><dd><p>Avoid discovering configuration files (<code>pyproject.toml</code>, <code>uv.toml</code>).</p>
 <p>Normally, configuration files are discovered in the current directory, parent directories, or user configuration directories.</p>
@@ -2661,10 +2791,18 @@ uv check [OPTIONS]
 <li><code>lowest-direct</code>:  Resolve the lowest compatible version of any direct dependencies, and the highest compatible version of any transitive dependencies</li>
 </ul></dd><dt id="uv-check--script"><a href="#uv-check--script"><code>--script</code></a> <i>script</i></dt><dd><p>Run checks for the specified PEP 723 Python script, rather than the current project.</p>
 <p>If provided, uv will use the dependencies based on the script's inline metadata table, in adherence with PEP 723.</p>
-</dd><dt id="uv-check--system-certs"><a href="#uv-check--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-check--ty-version"><a href="#uv-check--ty-version"><code>--ty-version</code></a> <i>ty-version</i></dt><dd><p>The version of ty to use for type checking.</p>
+</dd><dt id="uv-check--system-certs"><a href="#uv-check--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-check--tls-ca-store"><a href="#uv-check--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-check--ty-version"><a href="#uv-check--ty-version"><code>--ty-version</code></a> <i>ty-version</i></dt><dd><p>The version of ty to use for type checking.</p>
 <p>Accepts either a version (e.g., <code>0.0.1</code>) which will be treated as an exact pin, a version specifier (e.g., <code>&gt;=0.0.1</code>), or <code>latest</code> to use the latest available version.</p>
 <p>By default, uv uses the exact version resolved in <code>uv.lock</code> when <code>ty</code> is a project dependency or a dependency in the project's <code>dev</code> group. Otherwise, uv uses the latest available version of ty that satisfies <code>&gt;=0,&lt;2</code>.</p>
 </dd><dt id="uv-check--upgrade"><a href="#uv-check--upgrade"><code>--upgrade</code></a>, <code>-U</code></dt><dd><p>Allow package upgrades, ignoring pinned versions in any existing output file. Implies <code>--refresh</code></p>
@@ -2787,6 +2925,7 @@ uv audit [OPTIONS]
 </dd><dt id="uv-audit--no-binary"><a href="#uv-audit--no-binary"><code>--no-binary</code></a></dt><dd><p>Don't install pre-built wheels.</p>
 <p>The given packages will be built and installed from source. The resolver will still use pre-built wheels to extract package metadata, if available.</p>
 <p>May also be set with the <code>UV_NO_BINARY</code> environment variable.</p></dd><dt id="uv-audit--no-binary-package"><a href="#uv-audit--no-binary-package"><code>--no-binary-package</code></a> <i>no-binary-package</i></dt><dd><p>Don't install pre-built wheels for a specific package [env: <code>UV_NO_BINARY_PACKAGE</code>=]</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-audit--no-build"><a href="#uv-audit--no-build"><code>--no-build</code></a></dt><dd><p>Don't build source distributions.</p>
 <p>When enabled, uv will reuse cached wheels from previously built source distributions, but operations that require building a source distribution will exit with an error. First-party packages, such as projects in the workspace, will still be built. uv will also still build editable requirements, and their build backends may run arbitrary Python code.</p>
 <p>May also be set with the <code>UV_NO_BUILD</code> environment variable.</p></dd><dt id="uv-audit--no-build-isolation"><a href="#uv-audit--no-build-isolation"><code>--no-build-isolation</code></a></dt><dd><p>Disable isolation when building source distributions.</p>
@@ -2795,6 +2934,7 @@ uv audit [OPTIONS]
 <p>Assumes that the packages' build dependencies specified by PEP 518 are already installed.</p>
 </dd><dt id="uv-audit--no-build-package"><a href="#uv-audit--no-build-package"><code>--no-build-package</code></a> <i>no-build-package</i></dt><dd><p>Don't build source distributions for a specific package [env: <code>UV_NO_BUILD_PACKAGE</code>=]</p>
 <p>First-party packages, such as projects in the workspace, will still be built.</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-audit--no-cache"><a href="#uv-audit--no-cache"><code>--no-cache</code></a>, <code>--no-cache-dir</code>, <code>-n</code></dt><dd><p>Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation</p>
 <p>May also be set with the <code>UV_NO_CACHE</code> environment variable.</p></dd><dt id="uv-audit--no-config"><a href="#uv-audit--no-config"><code>--no-config</code></a></dt><dd><p>Avoid discovering configuration files (<code>pyproject.toml</code>, <code>uv.toml</code>).</p>
 <p>Normally, configuration files are discovered in the current directory, parent directories, or user configuration directories.</p>
@@ -2926,10 +3066,18 @@ uv audit [OPTIONS]
 </ul></dd><dt id="uv-audit--service-url"><a href="#uv-audit--service-url"><code>--service-url</code></a> <i>service-url</i></dt><dd><p>The URL to vulnerability service API endpoint.</p>
 <p>If not provided, the default URL for the selected service will be used.</p>
 <p>The service needs to use the OSV protocol, unless a different format was requested by <code>--service-format</code>.</p>
-</dd><dt id="uv-audit--system-certs"><a href="#uv-audit--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-audit--upgrade"><a href="#uv-audit--upgrade"><code>--upgrade</code></a>, <code>-U</code></dt><dd><p>Allow package upgrades, ignoring pinned versions in any existing output file. Implies <code>--refresh</code></p>
+</dd><dt id="uv-audit--system-certs"><a href="#uv-audit--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-audit--tls-ca-store"><a href="#uv-audit--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-audit--upgrade"><a href="#uv-audit--upgrade"><code>--upgrade</code></a>, <code>-U</code></dt><dd><p>Allow package upgrades, ignoring pinned versions in any existing output file. Implies <code>--refresh</code></p>
 </dd><dt id="uv-audit--upgrade-group"><a href="#uv-audit--upgrade-group"><code>--upgrade-group</code></a> <i>upgrade-group</i></dt><dd><p>Allow upgrades for all packages in a dependency group, ignoring pinned versions in any existing output file</p>
 </dd><dt id="uv-audit--upgrade-package"><a href="#uv-audit--upgrade-package"><code>--upgrade-package</code></a>, <code>-P</code> <i>upgrade-package</i></dt><dd><p>Allow upgrades for a specific package, ignoring pinned versions in any existing output file. Implies <code>--refresh-package</code></p>
 </dd><dt id="uv-audit--verbose"><a href="#uv-audit--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
@@ -3082,6 +3230,7 @@ uv tool run [OPTIONS] [COMMAND]
 </dd><dt id="uv-tool-run--no-binary"><a href="#uv-tool-run--no-binary"><code>--no-binary</code></a></dt><dd><p>Don't install pre-built wheels.</p>
 <p>The given packages will be built and installed from source. The resolver will still use pre-built wheels to extract package metadata, if available.</p>
 <p>May also be set with the <code>UV_NO_BINARY</code> environment variable.</p></dd><dt id="uv-tool-run--no-binary-package"><a href="#uv-tool-run--no-binary-package"><code>--no-binary-package</code></a> <i>no-binary-package</i></dt><dd><p>Don't install pre-built wheels for a specific package [env: <code>UV_NO_BINARY_PACKAGE</code>=]</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-tool-run--no-build"><a href="#uv-tool-run--no-build"><code>--no-build</code></a></dt><dd><p>Don't build source distributions.</p>
 <p>When enabled, uv will reuse cached wheels from previously built source distributions, but operations that require building a source distribution will exit with an error. First-party packages, such as projects in the workspace, will still be built. uv will also still build editable requirements, and their build backends may run arbitrary Python code.</p>
 <p>May also be set with the <code>UV_NO_BUILD</code> environment variable.</p></dd><dt id="uv-tool-run--no-build-isolation"><a href="#uv-tool-run--no-build-isolation"><code>--no-build-isolation</code></a></dt><dd><p>Disable isolation when building source distributions.</p>
@@ -3090,6 +3239,7 @@ uv tool run [OPTIONS] [COMMAND]
 <p>Assumes that the packages' build dependencies specified by PEP 518 are already installed.</p>
 </dd><dt id="uv-tool-run--no-build-package"><a href="#uv-tool-run--no-build-package"><code>--no-build-package</code></a> <i>no-build-package</i></dt><dd><p>Don't build source distributions for a specific package [env: <code>UV_NO_BUILD_PACKAGE</code>=]</p>
 <p>First-party packages, such as projects in the workspace, will still be built.</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-tool-run--no-cache"><a href="#uv-tool-run--no-cache"><code>--no-cache</code></a>, <code>--no-cache-dir</code>, <code>-n</code></dt><dd><p>Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation</p>
 <p>May also be set with the <code>UV_NO_CACHE</code> environment variable.</p></dd><dt id="uv-tool-run--no-config"><a href="#uv-tool-run--no-config"><code>--no-config</code></a></dt><dd><p>Avoid discovering configuration files (<code>pyproject.toml</code>, <code>uv.toml</code>).</p>
 <p>Normally, configuration files are discovered in the current directory, parent directories, or user configuration directories.</p>
@@ -3199,10 +3349,18 @@ uv tool run [OPTIONS] [COMMAND]
 <li><code>highest</code>:  Resolve the highest compatible version of each package</li>
 <li><code>lowest</code>:  Resolve the lowest compatible version of each package</li>
 <li><code>lowest-direct</code>:  Resolve the lowest compatible version of any direct dependencies, and the highest compatible version of any transitive dependencies</li>
-</ul></dd><dt id="uv-tool-run--system-certs"><a href="#uv-tool-run--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-tool-run--torch-backend"><a href="#uv-tool-run--torch-backend"><code>--torch-backend</code></a> <i>torch-backend</i></dt><dd><p>The backend to use when fetching packages in the PyTorch ecosystem (e.g., <code>cpu</code>, <code>cu126</code>, or <code>auto</code>)</p>
+</ul></dd><dt id="uv-tool-run--system-certs"><a href="#uv-tool-run--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-tool-run--tls-ca-store"><a href="#uv-tool-run--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-tool-run--torch-backend"><a href="#uv-tool-run--torch-backend"><code>--torch-backend</code></a> <i>torch-backend</i></dt><dd><p>The backend to use when fetching packages in the PyTorch ecosystem (e.g., <code>cpu</code>, <code>cu126</code>, or <code>auto</code>)</p>
 <p>When set, uv will ignore the configured index URLs for packages in the PyTorch ecosystem, and will instead use the defined backend.</p>
 <p>For example, when set to <code>cpu</code>, uv will use the CPU-only PyTorch index; when set to <code>cu126</code>, uv will use the PyTorch index for CUDA 12.6.</p>
 <p>The <code>auto</code> mode will attempt to detect the appropriate PyTorch index based on the currently installed CUDA drivers.</p>
@@ -3390,6 +3548,7 @@ uv tool install [OPTIONS] <PACKAGE>
 </dd><dt id="uv-tool-install--no-binary"><a href="#uv-tool-install--no-binary"><code>--no-binary</code></a></dt><dd><p>Don't install pre-built wheels.</p>
 <p>The given packages will be built and installed from source. The resolver will still use pre-built wheels to extract package metadata, if available.</p>
 <p>May also be set with the <code>UV_NO_BINARY</code> environment variable.</p></dd><dt id="uv-tool-install--no-binary-package"><a href="#uv-tool-install--no-binary-package"><code>--no-binary-package</code></a> <i>no-binary-package</i></dt><dd><p>Don't install pre-built wheels for a specific package [env: <code>UV_NO_BINARY_PACKAGE</code>=]</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-tool-install--no-build"><a href="#uv-tool-install--no-build"><code>--no-build</code></a></dt><dd><p>Don't build source distributions.</p>
 <p>When enabled, uv will reuse cached wheels from previously built source distributions, but operations that require building a source distribution will exit with an error. First-party packages, such as projects in the workspace, will still be built. uv will also still build editable requirements, and their build backends may run arbitrary Python code.</p>
 <p>May also be set with the <code>UV_NO_BUILD</code> environment variable.</p></dd><dt id="uv-tool-install--no-build-isolation"><a href="#uv-tool-install--no-build-isolation"><code>--no-build-isolation</code></a></dt><dd><p>Disable isolation when building source distributions.</p>
@@ -3398,6 +3557,7 @@ uv tool install [OPTIONS] <PACKAGE>
 <p>Assumes that the packages' build dependencies specified by PEP 518 are already installed.</p>
 </dd><dt id="uv-tool-install--no-build-package"><a href="#uv-tool-install--no-build-package"><code>--no-build-package</code></a> <i>no-build-package</i></dt><dd><p>Don't build source distributions for a specific package [env: <code>UV_NO_BUILD_PACKAGE</code>=]</p>
 <p>First-party packages, such as projects in the workspace, will still be built.</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-tool-install--no-cache"><a href="#uv-tool-install--no-cache"><code>--no-cache</code></a>, <code>--no-cache-dir</code>, <code>-n</code></dt><dd><p>Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation</p>
 <p>May also be set with the <code>UV_NO_CACHE</code> environment variable.</p></dd><dt id="uv-tool-install--no-config"><a href="#uv-tool-install--no-config"><code>--no-config</code></a></dt><dd><p>Avoid discovering configuration files (<code>pyproject.toml</code>, <code>uv.toml</code>).</p>
 <p>Normally, configuration files are discovered in the current directory, parent directories, or user configuration directories.</p>
@@ -3506,10 +3666,18 @@ uv tool install [OPTIONS] <PACKAGE>
 <li><code>highest</code>:  Resolve the highest compatible version of each package</li>
 <li><code>lowest</code>:  Resolve the lowest compatible version of each package</li>
 <li><code>lowest-direct</code>:  Resolve the lowest compatible version of any direct dependencies, and the highest compatible version of any transitive dependencies</li>
-</ul></dd><dt id="uv-tool-install--system-certs"><a href="#uv-tool-install--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-tool-install--torch-backend"><a href="#uv-tool-install--torch-backend"><code>--torch-backend</code></a> <i>torch-backend</i></dt><dd><p>The backend to use when fetching packages in the PyTorch ecosystem (e.g., <code>cpu</code>, <code>cu126</code>, or <code>auto</code>)</p>
+</ul></dd><dt id="uv-tool-install--system-certs"><a href="#uv-tool-install--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-tool-install--tls-ca-store"><a href="#uv-tool-install--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-tool-install--torch-backend"><a href="#uv-tool-install--torch-backend"><code>--torch-backend</code></a> <i>torch-backend</i></dt><dd><p>The backend to use when fetching packages in the PyTorch ecosystem (e.g., <code>cpu</code>, <code>cu126</code>, or <code>auto</code>)</p>
 <p>When set, uv will ignore the configured index URLs for packages in the PyTorch ecosystem, and will instead use the defined backend.</p>
 <p>For example, when set to <code>cpu</code>, uv will use the CPU-only PyTorch index; when set to <code>cu126</code>, uv will use the PyTorch index for CUDA 12.6.</p>
 <p>The <code>auto</code> mode will attempt to detect the appropriate PyTorch index based on the currently installed CUDA drivers.</p>
@@ -3687,6 +3855,7 @@ uv tool upgrade [OPTIONS] <NAME>...
 </dd><dt id="uv-tool-upgrade--no-binary"><a href="#uv-tool-upgrade--no-binary"><code>--no-binary</code></a></dt><dd><p>Don't install pre-built wheels.</p>
 <p>The given packages will be built and installed from source. The resolver will still use pre-built wheels to extract package metadata, if available.</p>
 <p>May also be set with the <code>UV_NO_BINARY</code> environment variable.</p></dd><dt id="uv-tool-upgrade--no-binary-package"><a href="#uv-tool-upgrade--no-binary-package"><code>--no-binary-package</code></a> <i>no-binary-package</i></dt><dd><p>Don't install pre-built wheels for a specific package [env: <code>UV_NO_BINARY_PACKAGE</code>=]</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-tool-upgrade--no-build"><a href="#uv-tool-upgrade--no-build"><code>--no-build</code></a></dt><dd><p>Don't build source distributions.</p>
 <p>When enabled, uv will reuse cached wheels from previously built source distributions, but operations that require building a source distribution will exit with an error. First-party packages, such as projects in the workspace, will still be built. uv will also still build editable requirements, and their build backends may run arbitrary Python code.</p>
 <p>May also be set with the <code>UV_NO_BUILD</code> environment variable.</p></dd><dt id="uv-tool-upgrade--no-build-isolation"><a href="#uv-tool-upgrade--no-build-isolation"><code>--no-build-isolation</code></a></dt><dd><p>Disable isolation when building source distributions.</p>
@@ -3695,6 +3864,7 @@ uv tool upgrade [OPTIONS] <NAME>...
 <p>Assumes that the packages' build dependencies specified by PEP 518 are already installed.</p>
 </dd><dt id="uv-tool-upgrade--no-build-package"><a href="#uv-tool-upgrade--no-build-package"><code>--no-build-package</code></a> <i>no-build-package</i></dt><dd><p>Don't build source distributions for a specific package [env: <code>UV_NO_BUILD_PACKAGE</code>=]</p>
 <p>First-party packages, such as projects in the workspace, will still be built.</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-tool-upgrade--no-cache"><a href="#uv-tool-upgrade--no-cache"><code>--no-cache</code></a>, <code>--no-cache-dir</code>, <code>-n</code></dt><dd><p>Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation</p>
 <p>May also be set with the <code>UV_NO_CACHE</code> environment variable.</p></dd><dt id="uv-tool-upgrade--no-config"><a href="#uv-tool-upgrade--no-config"><code>--no-config</code></a></dt><dd><p>Avoid discovering configuration files (<code>pyproject.toml</code>, <code>uv.toml</code>).</p>
 <p>Normally, configuration files are discovered in the current directory, parent directories, or user configuration directories.</p>
@@ -3799,10 +3969,18 @@ Use with <code>--all</code> to apply to all tools.</p>
 <li><code>highest</code>:  Resolve the highest compatible version of each package</li>
 <li><code>lowest</code>:  Resolve the lowest compatible version of each package</li>
 <li><code>lowest-direct</code>:  Resolve the lowest compatible version of any direct dependencies, and the highest compatible version of any transitive dependencies</li>
-</ul></dd><dt id="uv-tool-upgrade--system-certs"><a href="#uv-tool-upgrade--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-tool-upgrade--verbose"><a href="#uv-tool-upgrade--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</ul></dd><dt id="uv-tool-upgrade--system-certs"><a href="#uv-tool-upgrade--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-tool-upgrade--tls-ca-store"><a href="#uv-tool-upgrade--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-tool-upgrade--verbose"><a href="#uv-tool-upgrade--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
 
@@ -3872,10 +4050,18 @@ uv tool list [OPTIONS]
 </dd><dt id="uv-tool-list--show-python"><a href="#uv-tool-list--show-python"><code>--show-python</code></a></dt><dd><p>Whether to display the Python version associated with each tool</p>
 </dd><dt id="uv-tool-list--show-version-specifiers"><a href="#uv-tool-list--show-version-specifiers"><code>--show-version-specifiers</code></a></dt><dd><p>Whether to display the version specifier(s) used to install each tool</p>
 </dd><dt id="uv-tool-list--show-with"><a href="#uv-tool-list--show-with"><code>--show-with</code></a></dt><dd><p>Whether to display the additional requirements installed with each tool</p>
-</dd><dt id="uv-tool-list--system-certs"><a href="#uv-tool-list--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-tool-list--verbose"><a href="#uv-tool-list--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</dd><dt id="uv-tool-list--system-certs"><a href="#uv-tool-list--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-tool-list--tls-ca-store"><a href="#uv-tool-list--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-tool-list--verbose"><a href="#uv-tool-list--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
 
@@ -3959,10 +4145,18 @@ uv tool audit [OPTIONS] <NAME>...
 </ul></dd><dt id="uv-tool-audit--service-url"><a href="#uv-tool-audit--service-url"><code>--service-url</code></a> <i>service-url</i></dt><dd><p>The URL to vulnerability service API endpoint.</p>
 <p>If not provided, the default URL for the selected service will be used.</p>
 <p>The service needs to use the OSV protocol, unless a different format was requested by <code>--service-format</code>.</p>
-</dd><dt id="uv-tool-audit--system-certs"><a href="#uv-tool-audit--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-tool-audit--verbose"><a href="#uv-tool-audit--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</dd><dt id="uv-tool-audit--system-certs"><a href="#uv-tool-audit--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-tool-audit--tls-ca-store"><a href="#uv-tool-audit--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-tool-audit--verbose"><a href="#uv-tool-audit--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
 
@@ -4023,10 +4217,18 @@ uv tool uninstall [OPTIONS] <NAME>...
 <p>This setting has no effect when used in the <code>uv pip</code> interface.</p>
 <p>May also be set with the <code>UV_PROJECT</code> environment variable.</p></dd><dt id="uv-tool-uninstall--quiet"><a href="#uv-tool-uninstall--quiet"><code>--quiet</code></a>, <code>-q</code></dt><dd><p>Use quiet output.</p>
 <p>Repeating this option, e.g., <code>-qq</code>, will enable a silent mode in which uv will write no output to stdout.</p>
-</dd><dt id="uv-tool-uninstall--system-certs"><a href="#uv-tool-uninstall--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-tool-uninstall--verbose"><a href="#uv-tool-uninstall--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</dd><dt id="uv-tool-uninstall--system-certs"><a href="#uv-tool-uninstall--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-tool-uninstall--tls-ca-store"><a href="#uv-tool-uninstall--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-tool-uninstall--verbose"><a href="#uv-tool-uninstall--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
 
@@ -4087,10 +4289,18 @@ uv tool update-shell [OPTIONS]
 <p>This setting has no effect when used in the <code>uv pip</code> interface.</p>
 <p>May also be set with the <code>UV_PROJECT</code> environment variable.</p></dd><dt id="uv-tool-update-shell--quiet"><a href="#uv-tool-update-shell--quiet"><code>--quiet</code></a>, <code>-q</code></dt><dd><p>Use quiet output.</p>
 <p>Repeating this option, e.g., <code>-qq</code>, will enable a silent mode in which uv will write no output to stdout.</p>
-</dd><dt id="uv-tool-update-shell--system-certs"><a href="#uv-tool-update-shell--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-tool-update-shell--verbose"><a href="#uv-tool-update-shell--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</dd><dt id="uv-tool-update-shell--system-certs"><a href="#uv-tool-update-shell--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-tool-update-shell--tls-ca-store"><a href="#uv-tool-update-shell--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-tool-update-shell--verbose"><a href="#uv-tool-update-shell--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
 
@@ -4164,10 +4374,18 @@ from the following environment variables, in order of preference:</p>
 <p>This setting has no effect when used in the <code>uv pip</code> interface.</p>
 <p>May also be set with the <code>UV_PROJECT</code> environment variable.</p></dd><dt id="uv-tool-dir--quiet"><a href="#uv-tool-dir--quiet"><code>--quiet</code></a>, <code>-q</code></dt><dd><p>Use quiet output.</p>
 <p>Repeating this option, e.g., <code>-qq</code>, will enable a silent mode in which uv will write no output to stdout.</p>
-</dd><dt id="uv-tool-dir--system-certs"><a href="#uv-tool-dir--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-tool-dir--verbose"><a href="#uv-tool-dir--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</dd><dt id="uv-tool-dir--system-certs"><a href="#uv-tool-dir--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-tool-dir--tls-ca-store"><a href="#uv-tool-dir--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-tool-dir--verbose"><a href="#uv-tool-dir--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
 
@@ -4318,10 +4536,18 @@ uv python list [OPTIONS] [REQUEST]
 <p>Repeating this option, e.g., <code>-qq</code>, will enable a silent mode in which uv will write no output to stdout.</p>
 </dd><dt id="uv-python-list--show-urls"><a href="#uv-python-list--show-urls"><code>--show-urls</code></a></dt><dd><p>Show the URLs of available Python downloads.</p>
 <p>By default, these display as <code>&lt;download available&gt;</code>.</p>
-</dd><dt id="uv-python-list--system-certs"><a href="#uv-python-list--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-python-list--verbose"><a href="#uv-python-list--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</dd><dt id="uv-python-list--system-certs"><a href="#uv-python-list--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-python-list--tls-ca-store"><a href="#uv-python-list--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-python-list--verbose"><a href="#uv-python-list--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
 
@@ -4426,10 +4652,18 @@ uv python install [OPTIONS] [TARGETS]...
 </dd><dt id="uv-python-install--reinstall"><a href="#uv-python-install--reinstall"><code>--reinstall</code></a>, <code>-r</code></dt><dd><p>Reinstall the requested Python version, if it's already installed.</p>
 <p>If a minor version is requested, all matching installed patch versions are reinstalled.</p>
 <p>By default, uv will exit successfully if the version is already installed.</p>
-</dd><dt id="uv-python-install--system-certs"><a href="#uv-python-install--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-python-install--upgrade"><a href="#uv-python-install--upgrade"><code>--upgrade</code></a>, <code>-U</code></dt><dd><p>Upgrade existing Python installations to the latest patch version.</p>
+</dd><dt id="uv-python-install--system-certs"><a href="#uv-python-install--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-python-install--tls-ca-store"><a href="#uv-python-install--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-python-install--upgrade"><a href="#uv-python-install--upgrade"><code>--upgrade</code></a>, <code>-U</code></dt><dd><p>Upgrade existing Python installations to the latest patch version.</p>
 <p>By default, uv will not upgrade already-installed Python versions to newer patch releases. With <code>--upgrade</code>, uv will upgrade to the latest available patch version for the specified minor version(s).</p>
 <p>If the requested versions are not yet installed, uv will install them.</p>
 <p>This option is only supported for minor version requests, e.g., <code>3.12</code>; uv will exit with an error if a patch version, e.g., <code>3.12.2</code>, is requested.</p>
@@ -4527,10 +4761,18 @@ uv python upgrade [OPTIONS] [TARGETS]...
 <p>Repeating this option, e.g., <code>-qq</code>, will enable a silent mode in which uv will write no output to stdout.</p>
 </dd><dt id="uv-python-upgrade--reinstall"><a href="#uv-python-upgrade--reinstall"><code>--reinstall</code></a>, <code>-r</code></dt><dd><p>Reinstall the latest Python patch, if it's already installed.</p>
 <p>By default, uv will exit successfully if the latest patch is already installed.</p>
-</dd><dt id="uv-python-upgrade--system-certs"><a href="#uv-python-upgrade--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-python-upgrade--verbose"><a href="#uv-python-upgrade--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</dd><dt id="uv-python-upgrade--system-certs"><a href="#uv-python-upgrade--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-python-upgrade--tls-ca-store"><a href="#uv-python-upgrade--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-python-upgrade--verbose"><a href="#uv-python-upgrade--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
 
@@ -4602,13 +4844,21 @@ uv python find [OPTIONS] [REQUEST]
 <p>When enabled, the output path will be canonicalized, resolving any symlinks.</p>
 </dd><dt id="uv-python-find--script"><a href="#uv-python-find--script"><code>--script</code></a> <i>script</i></dt><dd><p>Find the environment for a Python script, rather than the current project</p>
 </dd><dt id="uv-python-find--show-version"><a href="#uv-python-find--show-version"><code>--show-version</code></a></dt><dd><p>Show the Python version that would be used instead of the path to the interpreter</p>
-</dd><dt id="uv-python-find--system"><a href="#uv-python-find--system"><code>--system</code></a></dt><dd><p>Only find system Python interpreters.</p>
+</dd><dt id="uv-python-find--system"><a href="#uv-python-find--system"><code>--system</code></a></dt><dd><p>Only find system Python interpreters [env: UV_PIP_SYSTEM_PYTHON=]</p>
 <p>By default, uv will report the first Python interpreter it would use, including those in an active virtual environment or a virtual environment in the current working directory or any parent directory.</p>
 <p>The <code>--system</code> option instructs uv to skip virtual environment Python interpreters and restrict its search to the system path.</p>
-<p>May also be set with the <code>UV_SYSTEM_PYTHON</code> environment variable.</p></dd><dt id="uv-python-find--system-certs"><a href="#uv-python-find--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-python-find--verbose"><a href="#uv-python-find--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</dd><dt id="uv-python-find--system-certs"><a href="#uv-python-find--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-python-find--tls-ca-store"><a href="#uv-python-find--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-python-find--verbose"><a href="#uv-python-find--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
 
@@ -4687,10 +4937,18 @@ uv python pin [OPTIONS] [REQUEST]
 <p>Ensures that the exact same interpreter is used.</p>
 <p>This option is usually not safe to use when committing the <code>.python-version</code> file to version control.</p>
 </dd><dt id="uv-python-pin--rm"><a href="#uv-python-pin--rm"><code>--rm</code></a></dt><dd><p>Remove the Python version pin</p>
-</dd><dt id="uv-python-pin--system-certs"><a href="#uv-python-pin--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-python-pin--verbose"><a href="#uv-python-pin--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</dd><dt id="uv-python-pin--system-certs"><a href="#uv-python-pin--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-python-pin--tls-ca-store"><a href="#uv-python-pin--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-python-pin--verbose"><a href="#uv-python-pin--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
 
@@ -4760,10 +5018,18 @@ from the following environment variables, in order of preference:</p>
 <p>This setting has no effect when used in the <code>uv pip</code> interface.</p>
 <p>May also be set with the <code>UV_PROJECT</code> environment variable.</p></dd><dt id="uv-python-dir--quiet"><a href="#uv-python-dir--quiet"><code>--quiet</code></a>, <code>-q</code></dt><dd><p>Use quiet output.</p>
 <p>Repeating this option, e.g., <code>-qq</code>, will enable a silent mode in which uv will write no output to stdout.</p>
-</dd><dt id="uv-python-dir--system-certs"><a href="#uv-python-dir--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-python-dir--verbose"><a href="#uv-python-dir--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</dd><dt id="uv-python-dir--system-certs"><a href="#uv-python-dir--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-python-dir--tls-ca-store"><a href="#uv-python-dir--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-python-dir--verbose"><a href="#uv-python-dir--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
 
@@ -4826,10 +5092,18 @@ uv python uninstall [OPTIONS] <TARGETS>...
 <p>This setting has no effect when used in the <code>uv pip</code> interface.</p>
 <p>May also be set with the <code>UV_PROJECT</code> environment variable.</p></dd><dt id="uv-python-uninstall--quiet"><a href="#uv-python-uninstall--quiet"><code>--quiet</code></a>, <code>-q</code></dt><dd><p>Use quiet output.</p>
 <p>Repeating this option, e.g., <code>-qq</code>, will enable a silent mode in which uv will write no output to stdout.</p>
-</dd><dt id="uv-python-uninstall--system-certs"><a href="#uv-python-uninstall--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-python-uninstall--verbose"><a href="#uv-python-uninstall--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</dd><dt id="uv-python-uninstall--system-certs"><a href="#uv-python-uninstall--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-python-uninstall--tls-ca-store"><a href="#uv-python-uninstall--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-python-uninstall--verbose"><a href="#uv-python-uninstall--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
 
@@ -4890,10 +5164,18 @@ uv python update-shell [OPTIONS]
 <p>This setting has no effect when used in the <code>uv pip</code> interface.</p>
 <p>May also be set with the <code>UV_PROJECT</code> environment variable.</p></dd><dt id="uv-python-update-shell--quiet"><a href="#uv-python-update-shell--quiet"><code>--quiet</code></a>, <code>-q</code></dt><dd><p>Use quiet output.</p>
 <p>Repeating this option, e.g., <code>-qq</code>, will enable a silent mode in which uv will write no output to stdout.</p>
-</dd><dt id="uv-python-update-shell--system-certs"><a href="#uv-python-update-shell--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-python-update-shell--verbose"><a href="#uv-python-update-shell--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</dd><dt id="uv-python-update-shell--system-certs"><a href="#uv-python-update-shell--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-python-update-shell--tls-ca-store"><a href="#uv-python-update-shell--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-python-update-shell--verbose"><a href="#uv-python-update-shell--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
 
@@ -5090,7 +5372,7 @@ uv pip compile [OPTIONS] <SRC_FILE|--group <GROUP>>
 <p>When disabled, uv will only use locally cached data and locally available files.</p>
 </dd><dt id="uv-pip-compile--only-binary"><a href="#uv-pip-compile--only-binary"><code>--only-binary</code></a> <i>only-binary</i></dt><dd><p>Only use pre-built wheels; don't build source distributions.</p>
 <p>When enabled, uv will reuse cached wheels from previously built source distributions, but operations that require building a source distribution for the given packages will exit with an error. uv may still build editable requirements, and their build backends may run arbitrary Python code.</p>
-<p>Multiple packages may be provided. Disable binaries for all packages with <code>:all:</code>. Clear previously specified packages with <code>:none:</code>.</p>
+<p>Multiple packages may be provided. Require wheels for all packages with <code>:all:</code>. Clear previously specified packages with <code>:none:</code>.</p>
 </dd><dt id="uv-pip-compile--output-file"><a href="#uv-pip-compile--output-file"><code>--output-file</code></a>, <code>-o</code> <i>output-file</i></dt><dd><p>Write the compiled requirements to the given <code>requirements.txt</code> or <code>pylock.toml</code> file.</p>
 <p>If the file already exists, the existing versions will be preferred when resolving dependencies, unless <code>--upgrade</code> is also specified.</p>
 </dd><dt id="uv-pip-compile--overrides"><a href="#uv-pip-compile--overrides"><code>--overrides</code></a>, <code>--override</code> <i>overrides</i></dt><dd><p>Override versions using the given requirements files [env: <code>UV_OVERRIDE</code>=]</p>
@@ -5194,12 +5476,20 @@ by <code>--python-version</code>.</p>
 <li><code>highest</code>:  Resolve the highest compatible version of each package</li>
 <li><code>lowest</code>:  Resolve the lowest compatible version of each package</li>
 <li><code>lowest-direct</code>:  Resolve the lowest compatible version of any direct dependencies, and the highest compatible version of any transitive dependencies</li>
-</ul></dd><dt id="uv-pip-compile--system"><a href="#uv-pip-compile--system"><code>--system</code></a></dt><dd><p>Install packages into the system Python environment.</p>
+</ul></dd><dt id="uv-pip-compile--system"><a href="#uv-pip-compile--system"><code>--system</code></a></dt><dd><p>Install packages into the system Python environment [env: UV_PIP_SYSTEM_PYTHON=]</p>
 <p>By default, uv uses the virtual environment in the current working directory or any parent directory, falling back to searching for a Python executable in <code>PATH</code>. The <code>--system</code> option instructs uv to avoid using a virtual environment Python and restrict its search to the system path.</p>
-<p>May also be set with the <code>UV_SYSTEM_PYTHON</code> environment variable.</p></dd><dt id="uv-pip-compile--system-certs"><a href="#uv-pip-compile--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-pip-compile--torch-backend"><a href="#uv-pip-compile--torch-backend"><code>--torch-backend</code></a> <i>torch-backend</i></dt><dd><p>The backend to use when fetching packages in the PyTorch ecosystem (e.g., <code>cpu</code>, <code>cu126</code>, or <code>auto</code>).</p>
+</dd><dt id="uv-pip-compile--system-certs"><a href="#uv-pip-compile--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-pip-compile--tls-ca-store"><a href="#uv-pip-compile--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-pip-compile--torch-backend"><a href="#uv-pip-compile--torch-backend"><code>--torch-backend</code></a> <i>torch-backend</i></dt><dd><p>The backend to use when fetching packages in the PyTorch ecosystem (e.g., <code>cpu</code>, <code>cu126</code>, or <code>auto</code>).</p>
 <p>When set, uv will ignore the configured index URLs for packages in the PyTorch ecosystem, and will instead use the defined backend.</p>
 <p>For example, when set to <code>cpu</code>, uv will use the CPU-only PyTorch index; when set to <code>cu126</code>, uv will use the PyTorch index for CUDA 12.6.</p>
 <p>The <code>auto</code> mode will attempt to detect the appropriate PyTorch index based on the currently installed CUDA drivers.</p>
@@ -5260,7 +5550,6 @@ by <code>--python-version</code>.</p>
 <p>In universal mode, the current Python version (or user-provided <code>--python-version</code>) will be treated as a lower bound. For example, <code>--universal --python-version 3.7</code> would produce a universal resolution for Python 3.7 and later.</p>
 <p>Implies <code>--no-strip-markers</code>.</p>
 </dd><dt id="uv-pip-compile--upgrade"><a href="#uv-pip-compile--upgrade"><code>--upgrade</code></a>, <code>-U</code></dt><dd><p>Allow package upgrades, ignoring pinned versions in any existing output file. Implies <code>--refresh</code></p>
-</dd><dt id="uv-pip-compile--upgrade-group"><a href="#uv-pip-compile--upgrade-group"><code>--upgrade-group</code></a> <i>upgrade-group</i></dt><dd><p>Allow upgrades for all packages in a dependency group, ignoring pinned versions in any existing output file</p>
 </dd><dt id="uv-pip-compile--upgrade-package"><a href="#uv-pip-compile--upgrade-package"><code>--upgrade-package</code></a>, <code>-P</code> <i>upgrade-package</i></dt><dd><p>Allow upgrades for a specific package, ignoring pinned versions in any existing output file. Implies <code>--refresh-package</code></p>
 </dd><dt id="uv-pip-compile--verbose"><a href="#uv-pip-compile--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
@@ -5410,7 +5699,7 @@ uv pip sync [OPTIONS] <SRC_FILE>...
 <p>When disabled, uv will only use locally cached data and locally available files.</p>
 </dd><dt id="uv-pip-sync--only-binary"><a href="#uv-pip-sync--only-binary"><code>--only-binary</code></a> <i>only-binary</i></dt><dd><p>Only use pre-built wheels; don't build source distributions.</p>
 <p>When enabled, uv will reuse cached wheels from previously built source distributions, but operations that require building a source distribution for the given packages will exit with an error. uv may still build editable requirements, and their build backends may run arbitrary Python code.</p>
-<p>Multiple packages may be provided. Disable binaries for all packages with <code>:all:</code>. Clear previously specified packages with <code>:none:</code>.</p>
+<p>Multiple packages may be provided. Require wheels for all packages with <code>:all:</code>. Clear previously specified packages with <code>:none:</code>.</p>
 </dd><dt id="uv-pip-sync--output-format"><a href="#uv-pip-sync--output-format"><code>--output-format</code></a> <i>output-format</i></dt><dd><p>Select the output format.</p>
 <p>JSON output is written to stdout; diagnostic messages are written to stderr. The JSON schema is experimental and may change without warning.</p>
 <p>[default: text]</p><p>Possible values:</p>
@@ -5505,15 +5794,23 @@ be used with caution, as it can modify the system Python installation.</p>
 <li>Git dependencies are not supported. - Editable installations are not supported. - Local dependencies are not supported, unless they point to a specific wheel (<code>.whl</code>) or source archive (<code>.zip</code>, <code>.tar.gz</code>), as opposed to a directory.</li>
 </ul>
 <p>May also be set with the <code>UV_REQUIRE_HASHES</code> environment variable.</p></dd><dt id="uv-pip-sync--strict"><a href="#uv-pip-sync--strict"><code>--strict</code></a></dt><dd><p>Validate the Python environment after completing the installation, to detect packages with missing dependencies or other issues</p>
-</dd><dt id="uv-pip-sync--system"><a href="#uv-pip-sync--system"><code>--system</code></a></dt><dd><p>Install packages into the system Python environment.</p>
+</dd><dt id="uv-pip-sync--system"><a href="#uv-pip-sync--system"><code>--system</code></a></dt><dd><p>Install packages into the system Python environment [env: UV_PIP_SYSTEM_PYTHON=]</p>
 <p>By default, uv installs into the virtual environment in the current working directory or any parent directory. The <code>--system</code> option instructs uv to instead use the first Python found in the system <code>PATH</code>.</p>
 <p>WARNING: <code>--system</code> is intended for use in continuous integration (CI) environments and should be used with caution, as it can modify the system Python installation.</p>
-<p>May also be set with the <code>UV_SYSTEM_PYTHON</code> environment variable.</p></dd><dt id="uv-pip-sync--system-certs"><a href="#uv-pip-sync--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
+</dd><dt id="uv-pip-sync--system-certs"><a href="#uv-pip-sync--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
 </dd><dt id="uv-pip-sync--target"><a href="#uv-pip-sync--target"><code>--target</code></a>, <code>-t</code> <i>target</i></dt><dd><p>Install packages into the specified directory, rather than into the virtual or system Python environment. The packages will be installed at the top-level of the directory.</p>
 <p>Unlike other install operations, this command does not require discovery of an existing Python environment and only searches for a Python interpreter to use for package resolution. If a suitable Python interpreter cannot be found, uv will install one. To disable this, add <code>--no-python-downloads</code>.</p>
-</dd><dt id="uv-pip-sync--torch-backend"><a href="#uv-pip-sync--torch-backend"><code>--torch-backend</code></a> <i>torch-backend</i></dt><dd><p>The backend to use when fetching packages in the PyTorch ecosystem (e.g., <code>cpu</code>, <code>cu126</code>, or <code>auto</code>).</p>
+</dd><dt id="uv-pip-sync--tls-ca-store"><a href="#uv-pip-sync--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-pip-sync--torch-backend"><a href="#uv-pip-sync--torch-backend"><code>--torch-backend</code></a> <i>torch-backend</i></dt><dd><p>The backend to use when fetching packages in the PyTorch ecosystem (e.g., <code>cpu</code>, <code>cu126</code>, or <code>auto</code>).</p>
 <p>When set, uv will ignore the configured index URLs for packages in the PyTorch ecosystem, and will instead use the defined backend.</p>
 <p>For example, when set to <code>cpu</code>, uv will use the CPU-only PyTorch index; when set to <code>cu126</code>, uv will use the PyTorch index for CUDA 12.6.</p>
 <p>The <code>auto</code> mode will attempt to detect the appropriate PyTorch index based on the currently installed CUDA drivers.</p>
@@ -5730,7 +6027,7 @@ uv pip install [OPTIONS] <PACKAGE|--requirements <REQUIREMENTS>|--editable <EDIT
 <p>When disabled, uv will only use locally cached data and locally available files.</p>
 </dd><dt id="uv-pip-install--only-binary"><a href="#uv-pip-install--only-binary"><code>--only-binary</code></a> <i>only-binary</i></dt><dd><p>Only use pre-built wheels; don't build source distributions.</p>
 <p>When enabled, uv will reuse cached wheels from previously built source distributions, but operations that require building a source distribution for the given packages will exit with an error. uv may still build editable requirements, and their build backends may run arbitrary Python code.</p>
-<p>Multiple packages may be provided. Disable binaries for all packages with <code>:all:</code>. Clear previously specified packages with <code>:none:</code>.</p>
+<p>Multiple packages may be provided. Require wheels for all packages with <code>:all:</code>. Clear previously specified packages with <code>:none:</code>.</p>
 </dd><dt id="uv-pip-install--output-format"><a href="#uv-pip-install--output-format"><code>--output-format</code></a> <i>output-format</i></dt><dd><p>Select the output format.</p>
 <p>JSON output is written to stdout; diagnostic messages are written to stderr. The JSON schema is experimental and may change without warning.</p>
 <p>[default: text]</p><p>Possible values:</p>
@@ -5851,15 +6148,23 @@ should be used with caution, as it can modify the system Python installation.</p
 <li><code>lowest</code>:  Resolve the lowest compatible version of each package</li>
 <li><code>lowest-direct</code>:  Resolve the lowest compatible version of any direct dependencies, and the highest compatible version of any transitive dependencies</li>
 </ul></dd><dt id="uv-pip-install--strict"><a href="#uv-pip-install--strict"><code>--strict</code></a></dt><dd><p>Validate the Python environment after completing the installation, to detect packages with missing dependencies or other issues</p>
-</dd><dt id="uv-pip-install--system"><a href="#uv-pip-install--system"><code>--system</code></a></dt><dd><p>Install packages into the system Python environment.</p>
+</dd><dt id="uv-pip-install--system"><a href="#uv-pip-install--system"><code>--system</code></a></dt><dd><p>Install packages into the system Python environment [env: UV_PIP_SYSTEM_PYTHON=]</p>
 <p>By default, uv installs into the virtual environment in the current working directory or any parent directory. The <code>--system</code> option instructs uv to instead use the first Python found in the system <code>PATH</code>.</p>
 <p>WARNING: <code>--system</code> is intended for use in continuous integration (CI) environments and should be used with caution, as it can modify the system Python installation.</p>
-<p>May also be set with the <code>UV_SYSTEM_PYTHON</code> environment variable.</p></dd><dt id="uv-pip-install--system-certs"><a href="#uv-pip-install--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
+</dd><dt id="uv-pip-install--system-certs"><a href="#uv-pip-install--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
 </dd><dt id="uv-pip-install--target"><a href="#uv-pip-install--target"><code>--target</code></a>, <code>-t</code> <i>target</i></dt><dd><p>Install packages into the specified directory, rather than into the virtual or system Python environment. The packages will be installed at the top-level of the directory.</p>
 <p>Unlike other install operations, this command does not require discovery of an existing Python environment and only searches for a Python interpreter to use for package resolution. If a suitable Python interpreter cannot be found, uv will install one. To disable this, add <code>--no-python-downloads</code>.</p>
-</dd><dt id="uv-pip-install--torch-backend"><a href="#uv-pip-install--torch-backend"><code>--torch-backend</code></a> <i>torch-backend</i></dt><dd><p>The backend to use when fetching packages in the PyTorch ecosystem (e.g., <code>cpu</code>, <code>cu126</code>, or <code>auto</code>)</p>
+</dd><dt id="uv-pip-install--tls-ca-store"><a href="#uv-pip-install--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-pip-install--torch-backend"><a href="#uv-pip-install--torch-backend"><code>--torch-backend</code></a> <i>torch-backend</i></dt><dd><p>The backend to use when fetching packages in the PyTorch ecosystem (e.g., <code>cpu</code>, <code>cu126</code>, or <code>auto</code>)</p>
 <p>When set, uv will ignore the configured index URLs for packages in the PyTorch ecosystem, and will instead use the defined backend.</p>
 <p>For example, when set to <code>cpu</code>, uv will use the CPU-only PyTorch index; when set to <code>cu126</code>, uv will use the PyTorch index for CUDA 12.6.</p>
 <p>The <code>auto</code> mode will attempt to detect the appropriate PyTorch index based on the currently installed CUDA drivers.</p>
@@ -5917,7 +6222,6 @@ should be used with caution, as it can modify the system Python installation.</p
 <li><code>rocm4.0.1</code>:  Use the PyTorch index for ROCm 4.0.1</li>
 <li><code>xpu</code>:  Use the PyTorch index for Intel XPU</li>
 </ul></dd><dt id="uv-pip-install--upgrade"><a href="#uv-pip-install--upgrade"><code>--upgrade</code></a>, <code>-U</code></dt><dd><p>Allow package upgrades, ignoring pinned versions in any existing output file. Implies <code>--refresh</code></p>
-</dd><dt id="uv-pip-install--upgrade-group"><a href="#uv-pip-install--upgrade-group"><code>--upgrade-group</code></a> <i>upgrade-group</i></dt><dd><p>Allow upgrades for all packages in a dependency group, ignoring pinned versions in any existing output file</p>
 </dd><dt id="uv-pip-install--upgrade-package"><a href="#uv-pip-install--upgrade-package"><code>--upgrade-package</code></a>, <code>-P</code> <i>upgrade-package</i></dt><dd><p>Allow upgrades for a specific package, ignoring pinned versions in any existing output file. Implies <code>--refresh-package</code></p>
 </dd><dt id="uv-pip-install--user"><a href="#uv-pip-install--user"><code>--user</code></a></dt><dt id="uv-pip-install--verbose"><a href="#uv-pip-install--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
@@ -5999,14 +6303,22 @@ should be used with caution, as it can modify the system Python installation.</p
 <p>Repeating this option, e.g., <code>-qq</code>, will enable a silent mode in which uv will write no output to stdout.</p>
 </dd><dt id="uv-pip-uninstall--requirements"><a href="#uv-pip-uninstall--requirements"><code>--requirements</code></a>, <code>--requirement</code>, <code>-r</code> <i>requirements</i></dt><dd><p>Uninstall the packages listed in the given files.</p>
 <p>The following formats are supported: <code>requirements.txt</code>, <code>.py</code> files with inline metadata, <code>pylock.toml</code>, <code>pyproject.toml</code>, <code>setup.py</code>, and <code>setup.cfg</code>.</p>
-</dd><dt id="uv-pip-uninstall--system"><a href="#uv-pip-uninstall--system"><code>--system</code></a></dt><dd><p>Use the system Python to uninstall packages.</p>
+</dd><dt id="uv-pip-uninstall--system"><a href="#uv-pip-uninstall--system"><code>--system</code></a></dt><dd><p>Use the system Python to uninstall packages [env: UV_PIP_SYSTEM_PYTHON=]</p>
 <p>By default, uv uninstalls from the virtual environment in the current working directory or any parent directory. The <code>--system</code> option instructs uv to instead use the first Python found in the system <code>PATH</code>.</p>
 <p>WARNING: <code>--system</code> is intended for use in continuous integration (CI) environments and should be used with caution, as it can modify the system Python installation.</p>
-<p>May also be set with the <code>UV_SYSTEM_PYTHON</code> environment variable.</p></dd><dt id="uv-pip-uninstall--system-certs"><a href="#uv-pip-uninstall--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
+</dd><dt id="uv-pip-uninstall--system-certs"><a href="#uv-pip-uninstall--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
 </dd><dt id="uv-pip-uninstall--target"><a href="#uv-pip-uninstall--target"><code>--target</code></a>, <code>-t</code> <i>target</i></dt><dd><p>Uninstall packages from the specified <code>--target</code> directory</p>
-</dd><dt id="uv-pip-uninstall--verbose"><a href="#uv-pip-uninstall--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</dd><dt id="uv-pip-uninstall--tls-ca-store"><a href="#uv-pip-uninstall--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-pip-uninstall--verbose"><a href="#uv-pip-uninstall--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
 
@@ -6072,14 +6384,22 @@ Python environment if no virtual environment is found.</p>
 <p>May also be set with the <code>UV_PYTHON</code> environment variable.</p></dd><dt id="uv-pip-freeze--quiet"><a href="#uv-pip-freeze--quiet"><code>--quiet</code></a>, <code>-q</code></dt><dd><p>Use quiet output.</p>
 <p>Repeating this option, e.g., <code>-qq</code>, will enable a silent mode in which uv will write no output to stdout.</p>
 </dd><dt id="uv-pip-freeze--strict"><a href="#uv-pip-freeze--strict"><code>--strict</code></a></dt><dd><p>Validate the Python environment, to detect packages with missing dependencies and other issues</p>
-</dd><dt id="uv-pip-freeze--system"><a href="#uv-pip-freeze--system"><code>--system</code></a></dt><dd><p>List packages in the system Python environment.</p>
+</dd><dt id="uv-pip-freeze--system"><a href="#uv-pip-freeze--system"><code>--system</code></a></dt><dd><p>List packages in the system Python environment [env: UV_PIP_SYSTEM_PYTHON=]</p>
 <p>Disables discovery of virtual environments.</p>
 <p>See <a href="#uv-python">uv python</a> for details on Python discovery.</p>
-<p>May also be set with the <code>UV_SYSTEM_PYTHON</code> environment variable.</p></dd><dt id="uv-pip-freeze--system-certs"><a href="#uv-pip-freeze--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
+</dd><dt id="uv-pip-freeze--system-certs"><a href="#uv-pip-freeze--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
 </dd><dt id="uv-pip-freeze--target"><a href="#uv-pip-freeze--target"><code>--target</code></a>, <code>-t</code> <i>target</i></dt><dd><p>List packages from the specified <code>--target</code> directory</p>
-</dd><dt id="uv-pip-freeze--verbose"><a href="#uv-pip-freeze--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</dd><dt id="uv-pip-freeze--tls-ca-store"><a href="#uv-pip-freeze--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-pip-freeze--verbose"><a href="#uv-pip-freeze--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
 
@@ -6195,14 +6515,22 @@ Python environment if no virtual environment is found.</p>
 <p>May also be set with the <code>UV_PYTHON</code> environment variable.</p></dd><dt id="uv-pip-list--quiet"><a href="#uv-pip-list--quiet"><code>--quiet</code></a>, <code>-q</code></dt><dd><p>Use quiet output.</p>
 <p>Repeating this option, e.g., <code>-qq</code>, will enable a silent mode in which uv will write no output to stdout.</p>
 </dd><dt id="uv-pip-list--strict"><a href="#uv-pip-list--strict"><code>--strict</code></a></dt><dd><p>Validate the Python environment, to detect packages with missing dependencies and other issues</p>
-</dd><dt id="uv-pip-list--system"><a href="#uv-pip-list--system"><code>--system</code></a></dt><dd><p>List packages in the system Python environment.</p>
+</dd><dt id="uv-pip-list--system"><a href="#uv-pip-list--system"><code>--system</code></a></dt><dd><p>List packages in the system Python environment [env: UV_PIP_SYSTEM_PYTHON=]</p>
 <p>Disables discovery of virtual environments.</p>
 <p>See <a href="#uv-python">uv python</a> for details on Python discovery.</p>
-<p>May also be set with the <code>UV_SYSTEM_PYTHON</code> environment variable.</p></dd><dt id="uv-pip-list--system-certs"><a href="#uv-pip-list--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
+</dd><dt id="uv-pip-list--system-certs"><a href="#uv-pip-list--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
 </dd><dt id="uv-pip-list--target"><a href="#uv-pip-list--target"><code>--target</code></a>, <code>-t</code> <i>target</i></dt><dd><p>List packages from the specified <code>--target</code> directory</p>
-</dd><dt id="uv-pip-list--verbose"><a href="#uv-pip-list--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</dd><dt id="uv-pip-list--tls-ca-store"><a href="#uv-pip-list--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-pip-list--verbose"><a href="#uv-pip-list--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
 
@@ -6271,14 +6599,22 @@ system Python environment if no virtual environment is found.</p>
 <p>May also be set with the <code>UV_PYTHON</code> environment variable.</p></dd><dt id="uv-pip-show--quiet"><a href="#uv-pip-show--quiet"><code>--quiet</code></a>, <code>-q</code></dt><dd><p>Use quiet output.</p>
 <p>Repeating this option, e.g., <code>-qq</code>, will enable a silent mode in which uv will write no output to stdout.</p>
 </dd><dt id="uv-pip-show--strict"><a href="#uv-pip-show--strict"><code>--strict</code></a></dt><dd><p>Validate the Python environment, to detect packages with missing dependencies and other issues</p>
-</dd><dt id="uv-pip-show--system"><a href="#uv-pip-show--system"><code>--system</code></a></dt><dd><p>Show a package in the system Python environment.</p>
+</dd><dt id="uv-pip-show--system"><a href="#uv-pip-show--system"><code>--system</code></a></dt><dd><p>Show a package in the system Python environment [env: UV_PIP_SYSTEM_PYTHON=]</p>
 <p>Disables discovery of virtual environments.</p>
 <p>See <a href="#uv-python">uv python</a> for details on Python discovery.</p>
-<p>May also be set with the <code>UV_SYSTEM_PYTHON</code> environment variable.</p></dd><dt id="uv-pip-show--system-certs"><a href="#uv-pip-show--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
+</dd><dt id="uv-pip-show--system-certs"><a href="#uv-pip-show--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
 </dd><dt id="uv-pip-show--target"><a href="#uv-pip-show--target"><code>--target</code></a>, <code>-t</code> <i>target</i></dt><dd><p>Show a package from the specified <code>--target</code> directory</p>
-</dd><dt id="uv-pip-show--verbose"><a href="#uv-pip-show--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</dd><dt id="uv-pip-show--tls-ca-store"><a href="#uv-pip-show--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-pip-show--verbose"><a href="#uv-pip-show--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
 
@@ -6390,13 +6726,21 @@ Python environment if no virtual environment is found.</p>
 </dd><dt id="uv-pip-tree--show-sizes"><a href="#uv-pip-tree--show-sizes"><code>--show-sizes</code></a></dt><dd><p>Show compressed wheel sizes for packages in the tree</p>
 </dd><dt id="uv-pip-tree--show-version-specifiers"><a href="#uv-pip-tree--show-version-specifiers"><code>--show-version-specifiers</code></a></dt><dd><p>Show the version constraint(s) imposed on each package</p>
 </dd><dt id="uv-pip-tree--strict"><a href="#uv-pip-tree--strict"><code>--strict</code></a></dt><dd><p>Validate the Python environment, to detect packages with missing dependencies and other issues</p>
-</dd><dt id="uv-pip-tree--system"><a href="#uv-pip-tree--system"><code>--system</code></a></dt><dd><p>List packages in the system Python environment.</p>
+</dd><dt id="uv-pip-tree--system"><a href="#uv-pip-tree--system"><code>--system</code></a></dt><dd><p>List packages in the system Python environment [env: UV_PIP_SYSTEM_PYTHON=]</p>
 <p>Disables discovery of virtual environments.</p>
 <p>See <a href="#uv-python">uv python</a> for details on Python discovery.</p>
-<p>May also be set with the <code>UV_SYSTEM_PYTHON</code> environment variable.</p></dd><dt id="uv-pip-tree--system-certs"><a href="#uv-pip-tree--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-pip-tree--verbose"><a href="#uv-pip-tree--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</dd><dt id="uv-pip-tree--system-certs"><a href="#uv-pip-tree--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-pip-tree--tls-ca-store"><a href="#uv-pip-tree--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-pip-tree--verbose"><a href="#uv-pip-tree--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
 
@@ -6514,13 +6858,21 @@ Python environment if no virtual environment is found.</p>
 <p>By default, the installed packages are checked against the version of the current interpreter.</p>
 </dd><dt id="uv-pip-check--quiet"><a href="#uv-pip-check--quiet"><code>--quiet</code></a>, <code>-q</code></dt><dd><p>Use quiet output.</p>
 <p>Repeating this option, e.g., <code>-qq</code>, will enable a silent mode in which uv will write no output to stdout.</p>
-</dd><dt id="uv-pip-check--system"><a href="#uv-pip-check--system"><code>--system</code></a></dt><dd><p>Check packages in the system Python environment.</p>
+</dd><dt id="uv-pip-check--system"><a href="#uv-pip-check--system"><code>--system</code></a></dt><dd><p>Check packages in the system Python environment [env: UV_PIP_SYSTEM_PYTHON=]</p>
 <p>Disables discovery of virtual environments.</p>
 <p>See <a href="#uv-python">uv python</a> for details on Python discovery.</p>
-<p>May also be set with the <code>UV_SYSTEM_PYTHON</code> environment variable.</p></dd><dt id="uv-pip-check--system-certs"><a href="#uv-pip-check--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-pip-check--verbose"><a href="#uv-pip-check--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</dd><dt id="uv-pip-check--system-certs"><a href="#uv-pip-check--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-pip-check--tls-ca-store"><a href="#uv-pip-check--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-pip-check--verbose"><a href="#uv-pip-check--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
 
@@ -6669,12 +7021,20 @@ environments.</p>
 <p>As a result of making the environment relocatable (by way of writing relative, rather than absolute paths), the entrypoints and scripts themselves will <em>not</em> be relocatable. In other words, copying those entrypoints and scripts to a location outside the environment will not work, as they reference paths relative to the environment itself.</p>
 </dd><dt id="uv-venv--seed"><a href="#uv-venv--seed"><code>--seed</code></a></dt><dd><p>Install seed packages (one or more of: <code>pip</code>, <code>setuptools</code>, and <code>wheel</code>) into the virtual environment [env: UV_VENV_SEED=]</p>
 <p>Note that <code>setuptools</code> and <code>wheel</code> are not included in Python 3.12+ environments.</p>
-</dd><dt id="uv-venv--system-certs"><a href="#uv-venv--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
+</dd><dt id="uv-venv--system-certs"><a href="#uv-venv--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
 </dd><dt id="uv-venv--system-site-packages"><a href="#uv-venv--system-site-packages"><code>--system-site-packages</code></a></dt><dd><p>Give the virtual environment access to the system site packages directory.</p>
 <p>Unlike <code>pip</code>, when a virtual environment is created with <code>--system-site-packages</code>, uv will <em>not</em> take system site packages into account when running commands like <code>uv pip list</code> or <code>uv pip install</code>. The <code>--system-site-packages</code> flag will provide the virtual environment with access to the system site packages directory at runtime, but will not affect the behavior of uv commands.</p>
-</dd><dt id="uv-venv--verbose"><a href="#uv-venv--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</dd><dt id="uv-venv--tls-ca-store"><a href="#uv-venv--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-venv--verbose"><a href="#uv-venv--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
 
@@ -6797,6 +7157,7 @@ uv build [OPTIONS] [SRC]
 </dd><dt id="uv-build--no-binary"><a href="#uv-build--no-binary"><code>--no-binary</code></a></dt><dd><p>Don't install pre-built wheels.</p>
 <p>The given packages will be built and installed from source. The resolver will still use pre-built wheels to extract package metadata, if available.</p>
 <p>May also be set with the <code>UV_NO_BINARY</code> environment variable.</p></dd><dt id="uv-build--no-binary-package"><a href="#uv-build--no-binary-package"><code>--no-binary-package</code></a> <i>no-binary-package</i></dt><dd><p>Don't install pre-built wheels for a specific package [env: <code>UV_NO_BINARY_PACKAGE</code>=]</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-build--no-build"><a href="#uv-build--no-build"><code>--no-build</code></a></dt><dd><p>Don't build source distributions.</p>
 <p>When enabled, uv will reuse cached wheels from previously built source distributions, but operations that require building a source distribution will exit with an error. First-party packages, such as projects in the workspace, will still be built. uv will also still build editable requirements, and their build backends may run arbitrary Python code.</p>
 <p>May also be set with the <code>UV_NO_BUILD</code> environment variable.</p></dd><dt id="uv-build--no-build-isolation"><a href="#uv-build--no-build-isolation"><code>--no-build-isolation</code></a></dt><dd><p>Disable isolation when building source distributions.</p>
@@ -6806,6 +7167,7 @@ uv build [OPTIONS] [SRC]
 </dd><dt id="uv-build--no-build-logs"><a href="#uv-build--no-build-logs"><code>--no-build-logs</code></a></dt><dd><p>Hide logs from the build backend</p>
 </dd><dt id="uv-build--no-build-package"><a href="#uv-build--no-build-package"><code>--no-build-package</code></a> <i>no-build-package</i></dt><dd><p>Don't build source distributions for a specific package [env: <code>UV_NO_BUILD_PACKAGE</code>=]</p>
 <p>First-party packages, such as projects in the workspace, will still be built.</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-build--no-cache"><a href="#uv-build--no-cache"><code>--no-cache</code></a>, <code>--no-cache-dir</code>, <code>-n</code></dt><dd><p>Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation</p>
 <p>May also be set with the <code>UV_NO_CACHE</code> environment variable.</p></dd><dt id="uv-build--no-config"><a href="#uv-build--no-config"><code>--no-config</code></a></dt><dd><p>Avoid discovering configuration files (<code>pyproject.toml</code>, <code>uv.toml</code>).</p>
 <p>Normally, configuration files are discovered in the current directory, parent directories, or user configuration directories.</p>
@@ -6875,10 +7237,18 @@ the platform.</p>
 <li><code>lowest</code>:  Resolve the lowest compatible version of each package</li>
 <li><code>lowest-direct</code>:  Resolve the lowest compatible version of any direct dependencies, and the highest compatible version of any transitive dependencies</li>
 </ul></dd><dt id="uv-build--sdist"><a href="#uv-build--sdist"><code>--sdist</code></a></dt><dd><p>Build a source distribution (&quot;sdist&quot;) from the given directory</p>
-</dd><dt id="uv-build--system-certs"><a href="#uv-build--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-build--upgrade"><a href="#uv-build--upgrade"><code>--upgrade</code></a>, <code>-U</code></dt><dd><p>Allow package upgrades, ignoring pinned versions in any existing output file. Implies <code>--refresh</code></p>
+</dd><dt id="uv-build--system-certs"><a href="#uv-build--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-build--tls-ca-store"><a href="#uv-build--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-build--upgrade"><a href="#uv-build--upgrade"><code>--upgrade</code></a>, <code>-U</code></dt><dd><p>Allow package upgrades, ignoring pinned versions in any existing output file. Implies <code>--refresh</code></p>
 </dd><dt id="uv-build--upgrade-group"><a href="#uv-build--upgrade-group"><code>--upgrade-group</code></a> <i>upgrade-group</i></dt><dd><p>Allow upgrades for all packages in a dependency group, ignoring pinned versions in any existing output file</p>
 </dd><dt id="uv-build--upgrade-package"><a href="#uv-build--upgrade-package"><code>--upgrade-package</code></a>, <code>-P</code> <i>upgrade-package</i></dt><dd><p>Allow upgrades for a specific package, ignoring pinned versions in any existing output file. Implies <code>--refresh-package</code></p>
 </dd><dt id="uv-build--verbose"><a href="#uv-build--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
@@ -6972,10 +7342,18 @@ uv publish --publish-url https://upload.pypi.org/legacy/ --check-url https://pyp
 <p>Defaults to PyPI's publish URL (<a href="https://upload.pypi.org/legacy/">https://upload.pypi.org/legacy/</a>).</p>
 <p>May also be set with the <code>UV_PUBLISH_URL</code> environment variable.</p></dd><dt id="uv-publish--quiet"><a href="#uv-publish--quiet"><code>--quiet</code></a>, <code>-q</code></dt><dd><p>Use quiet output.</p>
 <p>Repeating this option, e.g., <code>-qq</code>, will enable a silent mode in which uv will write no output to stdout.</p>
-</dd><dt id="uv-publish--system-certs"><a href="#uv-publish--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-publish--token"><a href="#uv-publish--token"><code>--token</code></a>, <code>-t</code> <i>token</i></dt><dd><p>The token for the upload.</p>
+</dd><dt id="uv-publish--system-certs"><a href="#uv-publish--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-publish--tls-ca-store"><a href="#uv-publish--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-publish--token"><a href="#uv-publish--token"><code>--token</code></a>, <code>-t</code> <i>token</i></dt><dd><p>The token for the upload.</p>
 <p>Using a token is equivalent to passing <code>__token__</code> as <code>--username</code> and the token as <code>--password</code> password.</p>
 <p>May also be set with the <code>UV_PUBLISH_TOKEN</code> environment variable.</p></dd><dt id="uv-publish--trusted-publishing"><a href="#uv-publish--trusted-publishing"><code>--trusted-publishing</code></a> <i>trusted-publishing</i></dt><dd><p>Configure trusted publishing.</p>
 <p>By default, uv checks for trusted publishing when running in a supported environment, but ignores it if it isn't configured.</p>
@@ -7113,6 +7491,7 @@ uv workspace metadata [OPTIONS]
 </dd><dt id="uv-workspace-metadata--no-binary"><a href="#uv-workspace-metadata--no-binary"><code>--no-binary</code></a></dt><dd><p>Don't install pre-built wheels.</p>
 <p>The given packages will be built and installed from source. The resolver will still use pre-built wheels to extract package metadata, if available.</p>
 <p>May also be set with the <code>UV_NO_BINARY</code> environment variable.</p></dd><dt id="uv-workspace-metadata--no-binary-package"><a href="#uv-workspace-metadata--no-binary-package"><code>--no-binary-package</code></a> <i>no-binary-package</i></dt><dd><p>Don't install pre-built wheels for a specific package [env: <code>UV_NO_BINARY_PACKAGE</code>=]</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-workspace-metadata--no-build"><a href="#uv-workspace-metadata--no-build"><code>--no-build</code></a></dt><dd><p>Don't build source distributions.</p>
 <p>When enabled, uv will reuse cached wheels from previously built source distributions, but operations that require building a source distribution will exit with an error. First-party packages, such as projects in the workspace, will still be built. uv will also still build editable requirements, and their build backends may run arbitrary Python code.</p>
 <p>May also be set with the <code>UV_NO_BUILD</code> environment variable.</p></dd><dt id="uv-workspace-metadata--no-build-isolation"><a href="#uv-workspace-metadata--no-build-isolation"><code>--no-build-isolation</code></a></dt><dd><p>Disable isolation when building source distributions.</p>
@@ -7121,6 +7500,7 @@ uv workspace metadata [OPTIONS]
 <p>Assumes that the packages' build dependencies specified by PEP 518 are already installed.</p>
 </dd><dt id="uv-workspace-metadata--no-build-package"><a href="#uv-workspace-metadata--no-build-package"><code>--no-build-package</code></a> <i>no-build-package</i></dt><dd><p>Don't build source distributions for a specific package [env: <code>UV_NO_BUILD_PACKAGE</code>=]</p>
 <p>First-party packages, such as projects in the workspace, will still be built.</p>
+<p>Package names extend the lists from the environment and configuration. Use <code>:none:</code> to clear those lists and any package names given earlier on the command line.</p>
 </dd><dt id="uv-workspace-metadata--no-cache"><a href="#uv-workspace-metadata--no-cache"><code>--no-cache</code></a>, <code>--no-cache-dir</code>, <code>-n</code></dt><dd><p>Avoid reading from or writing to the cache, instead using a temporary directory for the duration of the operation</p>
 <p>May also be set with the <code>UV_NO_CACHE</code> environment variable.</p></dd><dt id="uv-workspace-metadata--no-config"><a href="#uv-workspace-metadata--no-config"><code>--no-config</code></a></dt><dd><p>Avoid discovering configuration files (<code>pyproject.toml</code>, <code>uv.toml</code>).</p>
 <p>Normally, configuration files are discovered in the current directory, parent directories, or user configuration directories.</p>
@@ -7180,10 +7560,18 @@ metadata when there are not wheels.</p>
 </dd><dt id="uv-workspace-metadata--sync"><a href="#uv-workspace-metadata--sync"><code>--sync</code></a></dt><dd><p>Sync the environment to include module ownership metadata in the output.</p>
 <p>This adds a mapping from importable module names to references to the package nodes that provide them. By default, the environment is synced in inexact mode.</p>
 <p>This also allows creating or updating the lockfile, unless <code>--locked</code> or <code>--frozen</code> is provided. For scripts, the lockfile is only updated if it already exists.</p>
-</dd><dt id="uv-workspace-metadata--system-certs"><a href="#uv-workspace-metadata--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-workspace-metadata--upgrade"><a href="#uv-workspace-metadata--upgrade"><code>--upgrade</code></a>, <code>-U</code></dt><dd><p>Allow package upgrades, ignoring pinned versions in any existing output file. Implies <code>--refresh</code></p>
+</dd><dt id="uv-workspace-metadata--system-certs"><a href="#uv-workspace-metadata--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-workspace-metadata--tls-ca-store"><a href="#uv-workspace-metadata--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-workspace-metadata--upgrade"><a href="#uv-workspace-metadata--upgrade"><code>--upgrade</code></a>, <code>-U</code></dt><dd><p>Allow package upgrades, ignoring pinned versions in any existing output file. Implies <code>--refresh</code></p>
 </dd><dt id="uv-workspace-metadata--upgrade-group"><a href="#uv-workspace-metadata--upgrade-group"><code>--upgrade-group</code></a> <i>upgrade-group</i></dt><dd><p>Allow upgrades for all packages in a dependency group, ignoring pinned versions in any existing output file</p>
 </dd><dt id="uv-workspace-metadata--upgrade-package"><a href="#uv-workspace-metadata--upgrade-package"><code>--upgrade-package</code></a>, <code>-P</code> <i>upgrade-package</i></dt><dd><p>Allow upgrades for a specific package, ignoring pinned versions in any existing output file. Implies <code>--refresh-package</code></p>
 </dd><dt id="uv-workspace-metadata--verbose"><a href="#uv-workspace-metadata--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
@@ -7246,10 +7634,18 @@ uv workspace dir [OPTIONS]
 <p>This setting has no effect when used in the <code>uv pip</code> interface.</p>
 <p>May also be set with the <code>UV_PROJECT</code> environment variable.</p></dd><dt id="uv-workspace-dir--quiet"><a href="#uv-workspace-dir--quiet"><code>--quiet</code></a>, <code>-q</code></dt><dd><p>Use quiet output.</p>
 <p>Repeating this option, e.g., <code>-qq</code>, will enable a silent mode in which uv will write no output to stdout.</p>
-</dd><dt id="uv-workspace-dir--system-certs"><a href="#uv-workspace-dir--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-workspace-dir--verbose"><a href="#uv-workspace-dir--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</dd><dt id="uv-workspace-dir--system-certs"><a href="#uv-workspace-dir--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-workspace-dir--tls-ca-store"><a href="#uv-workspace-dir--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-workspace-dir--verbose"><a href="#uv-workspace-dir--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
 
@@ -7308,10 +7704,18 @@ uv workspace list [OPTIONS]
 <p>May also be set with the <code>UV_PROJECT</code> environment variable.</p></dd><dt id="uv-workspace-list--quiet"><a href="#uv-workspace-list--quiet"><code>--quiet</code></a>, <code>-q</code></dt><dd><p>Use quiet output.</p>
 <p>Repeating this option, e.g., <code>-qq</code>, will enable a silent mode in which uv will write no output to stdout.</p>
 </dd><dt id="uv-workspace-list--scripts"><a href="#uv-workspace-list--scripts"><code>--scripts</code></a></dt><dd><p>List all standalone scripts with inline metadata in the workspace</p>
-</dd><dt id="uv-workspace-list--system-certs"><a href="#uv-workspace-list--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-workspace-list--verbose"><a href="#uv-workspace-list--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</dd><dt id="uv-workspace-list--system-certs"><a href="#uv-workspace-list--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-workspace-list--tls-ca-store"><a href="#uv-workspace-list--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-workspace-list--verbose"><a href="#uv-workspace-list--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
 
@@ -7369,8 +7773,8 @@ uv cache clean [OPTIONS] [PACKAGE]...
 <p>May also be set with the <code>UV_CONFIG_FILE</code> environment variable.</p></dd><dt id="uv-cache-clean--directory"><a href="#uv-cache-clean--directory"><code>--directory</code></a> <i>directory</i></dt><dd><p>Change to the given directory prior to running the command.</p>
 <p>Relative paths are resolved with the given directory as the base.</p>
 <p>See <code>--project</code> to only change the project root directory.</p>
-<p>May also be set with the <code>UV_WORKING_DIR</code> environment variable.</p></dd><dt id="uv-cache-clean--force"><a href="#uv-cache-clean--force"><code>--force</code></a></dt><dd><p>Force removal of the cache, ignoring in-use checks.</p>
-<p>By default, <code>uv cache clean</code> will block until no process is reading the cache. When <code>--force</code> is used, <code>uv cache clean</code> will proceed without taking a lock.</p>
+<p>May also be set with the <code>UV_WORKING_DIR</code> environment variable.</p></dd><dt id="uv-cache-clean--force"><a href="#uv-cache-clean--force"><code>--force</code></a></dt><dd><p>Proceed without waiting for the cache lock or checking <code>CACHEDIR.TAG</code>.</p>
+<p>By default, <code>uv cache clean</code> waits for other processes to finish using the cache and requires a valid <code>CACHEDIR.TAG</code> file before removing contents from a nonempty directory.</p>
 </dd><dt id="uv-cache-clean--help"><a href="#uv-cache-clean--help"><code>--help</code></a>, <code>-h</code></dt><dd><p>Display the concise help for this command</p>
 </dd><dt id="uv-cache-clean--managed-python"><a href="#uv-cache-clean--managed-python"><code>--managed-python</code></a></dt><dd><p>Require use of uv-managed Python versions [env: UV_MANAGED_PYTHON=]</p>
 <p>By default, uv prefers using Python versions it manages. However, it will use system Python versions if a uv-managed Python is not installed. This option disables use of system Python versions.</p>
@@ -7391,10 +7795,18 @@ uv cache clean [OPTIONS] [PACKAGE]...
 <p>This setting has no effect when used in the <code>uv pip</code> interface.</p>
 <p>May also be set with the <code>UV_PROJECT</code> environment variable.</p></dd><dt id="uv-cache-clean--quiet"><a href="#uv-cache-clean--quiet"><code>--quiet</code></a>, <code>-q</code></dt><dd><p>Use quiet output.</p>
 <p>Repeating this option, e.g., <code>-qq</code>, will enable a silent mode in which uv will write no output to stdout.</p>
-</dd><dt id="uv-cache-clean--system-certs"><a href="#uv-cache-clean--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-cache-clean--verbose"><a href="#uv-cache-clean--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</dd><dt id="uv-cache-clean--system-certs"><a href="#uv-cache-clean--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-cache-clean--tls-ca-store"><a href="#uv-cache-clean--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-cache-clean--verbose"><a href="#uv-cache-clean--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
 
@@ -7432,8 +7844,8 @@ uv cache prune [OPTIONS]
 <p>May also be set with the <code>UV_CONFIG_FILE</code> environment variable.</p></dd><dt id="uv-cache-prune--directory"><a href="#uv-cache-prune--directory"><code>--directory</code></a> <i>directory</i></dt><dd><p>Change to the given directory prior to running the command.</p>
 <p>Relative paths are resolved with the given directory as the base.</p>
 <p>See <code>--project</code> to only change the project root directory.</p>
-<p>May also be set with the <code>UV_WORKING_DIR</code> environment variable.</p></dd><dt id="uv-cache-prune--force"><a href="#uv-cache-prune--force"><code>--force</code></a></dt><dd><p>Force removal of the cache, ignoring in-use checks.</p>
-<p>By default, <code>uv cache prune</code> will block until no process is reading the cache. When <code>--force</code> is used, <code>uv cache prune</code> will proceed without taking a lock.</p>
+<p>May also be set with the <code>UV_WORKING_DIR</code> environment variable.</p></dd><dt id="uv-cache-prune--force"><a href="#uv-cache-prune--force"><code>--force</code></a></dt><dd><p>Proceed without waiting for the cache lock or checking <code>CACHEDIR.TAG</code>.</p>
+<p>By default, <code>uv cache prune</code> waits for other processes to finish using the cache and requires a valid <code>CACHEDIR.TAG</code> file before removing contents from a nonempty directory.</p>
 </dd><dt id="uv-cache-prune--help"><a href="#uv-cache-prune--help"><code>--help</code></a>, <code>-h</code></dt><dd><p>Display the concise help for this command</p>
 </dd><dt id="uv-cache-prune--managed-python"><a href="#uv-cache-prune--managed-python"><code>--managed-python</code></a></dt><dd><p>Require use of uv-managed Python versions [env: UV_MANAGED_PYTHON=]</p>
 <p>By default, uv prefers using Python versions it manages. However, it will use system Python versions if a uv-managed Python is not installed. This option disables use of system Python versions.</p>
@@ -7454,10 +7866,18 @@ uv cache prune [OPTIONS]
 <p>This setting has no effect when used in the <code>uv pip</code> interface.</p>
 <p>May also be set with the <code>UV_PROJECT</code> environment variable.</p></dd><dt id="uv-cache-prune--quiet"><a href="#uv-cache-prune--quiet"><code>--quiet</code></a>, <code>-q</code></dt><dd><p>Use quiet output.</p>
 <p>Repeating this option, e.g., <code>-qq</code>, will enable a silent mode in which uv will write no output to stdout.</p>
-</dd><dt id="uv-cache-prune--system-certs"><a href="#uv-cache-prune--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-cache-prune--verbose"><a href="#uv-cache-prune--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</dd><dt id="uv-cache-prune--system-certs"><a href="#uv-cache-prune--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-cache-prune--tls-ca-store"><a href="#uv-cache-prune--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-cache-prune--verbose"><a href="#uv-cache-prune--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
 
@@ -7520,10 +7940,18 @@ uv cache dir [OPTIONS]
 <p>This setting has no effect when used in the <code>uv pip</code> interface.</p>
 <p>May also be set with the <code>UV_PROJECT</code> environment variable.</p></dd><dt id="uv-cache-dir--quiet"><a href="#uv-cache-dir--quiet"><code>--quiet</code></a>, <code>-q</code></dt><dd><p>Use quiet output.</p>
 <p>Repeating this option, e.g., <code>-qq</code>, will enable a silent mode in which uv will write no output to stdout.</p>
-</dd><dt id="uv-cache-dir--system-certs"><a href="#uv-cache-dir--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-cache-dir--verbose"><a href="#uv-cache-dir--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</dd><dt id="uv-cache-dir--system-certs"><a href="#uv-cache-dir--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-cache-dir--tls-ca-store"><a href="#uv-cache-dir--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-cache-dir--verbose"><a href="#uv-cache-dir--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
 
@@ -7587,10 +8015,18 @@ uv cache size [OPTIONS]
 <p>This setting has no effect when used in the <code>uv pip</code> interface.</p>
 <p>May also be set with the <code>UV_PROJECT</code> environment variable.</p></dd><dt id="uv-cache-size--quiet"><a href="#uv-cache-size--quiet"><code>--quiet</code></a>, <code>-q</code></dt><dd><p>Use quiet output.</p>
 <p>Repeating this option, e.g., <code>-qq</code>, will enable a silent mode in which uv will write no output to stdout.</p>
-</dd><dt id="uv-cache-size--system-certs"><a href="#uv-cache-size--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-cache-size--verbose"><a href="#uv-cache-size--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</dd><dt id="uv-cache-size--system-certs"><a href="#uv-cache-size--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-cache-size--tls-ca-store"><a href="#uv-cache-size--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-cache-size--verbose"><a href="#uv-cache-size--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
 
@@ -7667,10 +8103,18 @@ uv self update [OPTIONS] [TARGET_VERSION]
 <p>This setting has no effect when used in the <code>uv pip</code> interface.</p>
 <p>May also be set with the <code>UV_PROJECT</code> environment variable.</p></dd><dt id="uv-self-update--quiet"><a href="#uv-self-update--quiet"><code>--quiet</code></a>, <code>-q</code></dt><dd><p>Use quiet output.</p>
 <p>Repeating this option, e.g., <code>-qq</code>, will enable a silent mode in which uv will write no output to stdout.</p>
-</dd><dt id="uv-self-update--system-certs"><a href="#uv-self-update--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-self-update--token"><a href="#uv-self-update--token"><code>--token</code></a> <i>token</i></dt><dd><p>A GitHub token for authentication. A token is not required but can be used to reduce the chance of encountering rate limits</p>
+</dd><dt id="uv-self-update--system-certs"><a href="#uv-self-update--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-self-update--tls-ca-store"><a href="#uv-self-update--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-self-update--token"><a href="#uv-self-update--token"><code>--token</code></a> <i>token</i></dt><dd><p>A GitHub token for authentication. A token is not required but can be used to reduce the chance of encountering rate limits</p>
 <p>May also be set with the <code>UV_GITHUB_TOKEN</code> environment variable.</p></dd><dt id="uv-self-update--verbose"><a href="#uv-self-update--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
@@ -7727,10 +8171,18 @@ uv self version [OPTIONS]
 <p>May also be set with the <code>UV_PROJECT</code> environment variable.</p></dd><dt id="uv-self-version--quiet"><a href="#uv-self-version--quiet"><code>--quiet</code></a>, <code>-q</code></dt><dd><p>Use quiet output.</p>
 <p>Repeating this option, e.g., <code>-qq</code>, will enable a silent mode in which uv will write no output to stdout.</p>
 </dd><dt id="uv-self-version--short"><a href="#uv-self-version--short"><code>--short</code></a></dt><dd><p>Only print the version</p>
-</dd><dt id="uv-self-version--system-certs"><a href="#uv-self-version--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-self-version--verbose"><a href="#uv-self-version--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</dd><dt id="uv-self-version--system-certs"><a href="#uv-self-version--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-self-version--tls-ca-store"><a href="#uv-self-version--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-self-version--verbose"><a href="#uv-self-version--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
 
@@ -7767,10 +8219,18 @@ uv generate-shell-completion [OPTIONS] <SHELL>
 <p>Other command-line arguments (such as relative paths) will be resolved relative to the current working directory.</p>
 <p>See <code>--directory</code> to change the working directory entirely.</p>
 <p>This setting has no effect when used in the <code>uv pip</code> interface.</p>
-<p>May also be set with the <code>UV_PROJECT</code> environment variable.</p></dd><dt id="uv-generate-shell-completion--system-certs"><a href="#uv-generate-shell-completion--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd></dl>
+<p>May also be set with the <code>UV_PROJECT</code> environment variable.</p></dd><dt id="uv-generate-shell-completion--system-certs"><a href="#uv-generate-shell-completion--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-generate-shell-completion--tls-ca-store"><a href="#uv-generate-shell-completion--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd></dl>
 
 ## uv help
 
@@ -7828,10 +8288,18 @@ uv help [OPTIONS] [COMMAND]...
 <p>This setting has no effect when used in the <code>uv pip</code> interface.</p>
 <p>May also be set with the <code>UV_PROJECT</code> environment variable.</p></dd><dt id="uv-help--quiet"><a href="#uv-help--quiet"><code>--quiet</code></a>, <code>-q</code></dt><dd><p>Use quiet output.</p>
 <p>Repeating this option, e.g., <code>-qq</code>, will enable a silent mode in which uv will write no output to stdout.</p>
-</dd><dt id="uv-help--system-certs"><a href="#uv-help--system-certs"><code>--system-certs</code></a></dt><dd><p>Whether to load TLS certificates from the platform's native certificate store [env: UV_SYSTEM_CERTS=]</p>
-<p>By default, uv uses bundled Mozilla root certificates, which improves portability and performance (especially on macOS).</p>
-<p>However, in some cases, you may want to use the platform's native certificate store, especially if you're relying on a corporate trust root (e.g., for a mandatory proxy) that's included in your system's certificate store.</p>
-</dd><dt id="uv-help--verbose"><a href="#uv-help--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
+</dd><dt id="uv-help--system-certs"><a href="#uv-help--system-certs"><code>--system-certs</code></a></dt><dd><p>Load TLS certificates from the system store [env: UV_SYSTEM_CERTS=]</p>
+<p>Equivalent to <code>--tls-ca-store system</code>. Use <code>--tls-ca-store bundled</code> for the Mozilla root certificates included with uv.</p>
+</dd><dt id="uv-help--tls-ca-store"><a href="#uv-help--tls-ca-store"><code>--tls-ca-store</code></a> <i>store</i></dt><dd><p>Choose CA stores for TLS [env: UV_TLS_CA_STORE=]</p>
+<p>Use <code>system</code> to trust root certificates in the system store, such as those installed by your organization for a corporate proxy. This is the default on macOS and Windows.</p>
+<p>On Linux, uv uses bundled Mozilla root certificates (<code>bundled</code>) by default. These let uv verify HTTPS connections even in minimal containers without a system CA store. A future release will prefer the system store on Linux. To try the new default, enable the <code>system-certs-default</code> preview feature.</p>
+<p>To trust both stores, separate them with a comma (<code>--tls-ca-store system,bundled</code>). Use this combination with caution, as it can restore trust in roots removed from the system store.</p>
+<p>This option replaces the list in <code>UV_TLS_CA_STORE</code> and takes precedence over <code>UV_SYSTEM_CERTS</code>. Custom CA certificates specified with <code>SSL_CERT_FILE</code> or <code>SSL_CERT_DIR</code> override the selected stores.</p>
+<p>Possible values:</p>
+<ul>
+<li><code>system</code>:  The operating system's certificate store</li>
+<li><code>bundled</code>:  Mozilla roots bundled with uv</li>
+</ul></dd><dt id="uv-help--verbose"><a href="#uv-help--verbose"><code>--verbose</code></a>, <code>-v</code></dt><dd><p>Use verbose output.</p>
 <p>You can configure fine-grained logging using the <code>RUST_LOG</code> environment variable. (<a href="https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives">https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives</a>)</p>
 </dd></dl>
 

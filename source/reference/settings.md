@@ -1245,6 +1245,9 @@ Durations do not respect semantics of the local time zone and are always resolve
 number of seconds assuming that a day is 24 hours (e.g., DST transitions are ignored).
 Calendar units such as months and years are not allowed.
 
+uv warns about dates and datetimes without a UTC offset. Enabling the
+`local-date-exclude-newer` preview feature turns this warning into an error.
+
 Set to `false` to disable `exclude-newer`.
 
 **Default value**: `None`
@@ -1279,6 +1282,9 @@ timestamp (e.g., `2006-12-02T02:07:43Z`), a "friendly" duration (e.g., `24 hours
 Durations do not respect semantics of the local time zone and are always resolved to a fixed
 number of seconds assuming that a day is 24 hours (e.g., DST transitions are ignored).
 Calendar units such as months and years are not allowed.
+
+uv warns about dates and datetimes without a UTC offset. Enabling the
+`local-date-exclude-newer` preview feature turns this warning into an error.
 
 Set a package to `false` to exempt it from the global [`exclude-newer`](#exclude-newer)
 constraint entirely.
@@ -1697,31 +1703,6 @@ symlinks with caution.
     ```toml
     link-mode = "copy"
     ```
-
----
-
-### [`native-tls`](#native-tls) {: #native-tls }
-
-!!! warning "Deprecated"
-    This option has been deprecated. use `system-certs` instead
-
-Whether to load TLS certificates from the platform's native certificate store.
-
-By default, uv uses bundled Mozilla root certificates. When enabled, this loads
-certificates from the platform's native certificate store instead.
-
-(Deprecated: use `system-certs` instead.)
-
-**Default value**: `false`
-
-**Type**: `bool`
-
-**Example usage**:
-
-```toml title="uv.toml"
-
-native-tls = true
-```
 
 ---
 
@@ -2482,10 +2463,10 @@ By default, uv will use the latest compatible version of each package (`highest`
 
 Whether to load TLS certificates from the platform's native certificate store.
 
-By default, uv uses bundled Mozilla root certificates. When enabled, this loads
-certificates from the platform's native certificate store instead.
+Enabling this setting selects the same roots as setting [`tls-ca-store`](#tls-ca-store)
+to `"system"`. When disabled, uv uses the bundled Mozilla roots (`"bundled"`).
 
-**Default value**: `false`
+**Default value**: `true (macOS and Windows) or false (Linux)`
 
 **Type**: `bool`
 
@@ -2494,6 +2475,36 @@ certificates from the platform's native certificate store instead.
 ```toml title="uv.toml"
 
 system-certs = true
+```
+
+---
+
+### [`tls-ca-store`](#tls-ca-store) {: #tls-ca-store }
+
+The certificate authority (CA) stores to trust when verifying TLS certificates.
+
+Use `"system"` for the operating system's certificate store or `"bundled"` for
+the Mozilla roots bundled with uv. To trust both, specify a list. Including
+`"bundled"` can restore trust in roots removed from the system store.
+
+On macOS and Windows, uv uses the system store by default. On Linux, uv uses bundled
+Mozilla roots by default. A future release will prefer the system store on Linux.
+To try the new default, enable the `system-certs-default` preview feature.
+
+Within a single file, uv prefers `tls-ca-store` over [`system-certs`](#system-certs).
+Across files, the highest-priority file that sets either option determines the
+selection. For example, `system-certs = true` in the project's `uv.toml` overrides
+`tls-ca-store = "bundled"` in the user's `uv.toml`.
+
+**Default value**: `"system" (macOS and Windows) or "bundled" (Linux)`
+
+**Type**: `str | list[str]`
+
+**Example usage**:
+
+```toml title="uv.toml"
+
+tls-ca-store = ["system", "bundled"]
 ```
 
 ---
@@ -3162,6 +3173,9 @@ Durations do not respect semantics of the local time zone and are always resolve
 number of seconds assuming that a day is 24 hours (e.g., DST transitions are ignored).
 Calendar units such as months and years are not allowed.
 
+uv warns about dates and datetimes without a UTC offset. Enabling the
+`local-date-exclude-newer` preview feature turns this warning into an error.
+
 Set to `false` to disable `exclude-newer`.
 
 **Default value**: `None`
@@ -3197,6 +3211,9 @@ timestamp (e.g., `2006-12-02T02:07:43Z`), a "friendly" duration (e.g., `24 hours
 Durations do not respect semantics of the local time zone and are always resolved to a fixed
 number of seconds assuming that a day is 24 hours (e.g., DST transitions are ignored).
 Calendar units such as months and years are not allowed.
+
+uv warns about dates and datetimes without a UTC offset. Enabling the
+`local-date-exclude-newer` preview feature turns this warning into an error.
 
 Set a package to `false` to exempt it from the global [`exclude-newer`](#exclude-newer)
 constraint entirely.
@@ -4009,7 +4026,7 @@ operations that require building a source distribution for the given packages wi
 with an error. uv may still build editable requirements, and their build backends may run
 arbitrary Python code.
 
-Multiple packages may be provided. Disable binaries for all packages with `:all:`.
+Multiple packages may be provided. Require wheels for all packages with `:all:`.
 Clear previously specified packages with `:none:`.
 
 **Default value**: `[]`

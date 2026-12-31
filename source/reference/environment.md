@@ -329,20 +329,14 @@ Defaults to `~/.local/bin`.
 ### `UV_ISOLATED`
 <small class="added-in">added in `0.8.14`</small>
 
-Equivalent to the `--isolated` command-line argument. If set, uv will avoid discovering
-a `pyproject.toml` or `uv.toml` file.
+Use an isolated virtual environment for commands that support `--isolated`, such as
+`uv run`, `uv check`, and `uv tool run`.
 
 ### `UV_KEYRING_PROVIDER`
 <small class="added-in">added in `0.1.19`</small>
 
 Equivalent to the `--keyring-provider` command-line argument. If set, uv
 will use this value as the keyring provider.
-
-### `UV_LEGACY_TAR_BACKEND`
-<small class="added-in">added in `0.13.0`</small>
-
-Use the legacy backend to read and write tar archives.
-Set to a true value (e.g., `1`) to enable this compatibility fallback.
 
 ### `UV_LIBC`
 <small class="added-in">added in `0.7.22`</small>
@@ -396,14 +390,6 @@ Defaults to the OSV API endpoint (`https://api.osv.dev/`).
 <small class="added-in">added in `0.6.8`</small>
 
 Require use of uv-managed Python versions.
-
-### `UV_NATIVE_TLS`
-<small class="added-in">added in `0.1.19`</small>
-
-Equivalent to the `--native-tls` command-line argument. If set to `true`, uv will
-load TLS certificates from the platform's native certificate store instead of the
-bundled Mozilla root certificates.
-(Deprecated: use `UV_SYSTEM_CERTS` instead.)
 
 ### `UV_NO_BINARY`
 <small class="added-in">added in `0.5.30`</small>
@@ -583,6 +569,17 @@ Equivalent to the `--offline` command-line argument. If set, uv will disable net
 
 Equivalent to the `--overrides` command-line argument. If set, uv will use this file
 as the overrides file. Uses space-separated list of files.
+
+### `UV_PIP_SYSTEM_PYTHON`
+<small class="added-in">added in `0.14.0`</small>
+
+Equivalent to the `--system` command-line argument. If set to `true`, uv will
+skip virtual environments when looking for a Python interpreter in `uv pip` and
+`uv python find`.
+
+WARNING: `UV_PIP_SYSTEM_PYTHON=true` is intended for use in continuous integration (CI)
+or containerized environments and should be used with caution, as modifying the system
+Python can lead to unexpected behavior.
 
 ### `UV_PRERELEASE`
 <small class="added-in">added in `0.1.16`</small>
@@ -883,19 +880,30 @@ the fact that Windows' real main thread is only 1MB. That thread has size
 ### `UV_SYSTEM_CERTS`
 <small class="added-in">added in `0.11.0`</small>
 
-Equivalent to the `--system-certs` command-line argument. If set to `true`, uv will
-load TLS certificates from the platform's native certificate store instead of the
-bundled Mozilla root certificates.
+Equivalent to the `--system-certs` command-line argument. Set to `1` to use the system
+certificate store or `0` to use the bundled Mozilla roots.
 
 ### `UV_SYSTEM_PYTHON`
 <small class="added-in">added in `0.1.18`</small>
 
-Equivalent to the `--system` command-line argument. If set to `true`, uv will
-use the first Python interpreter found in the system `PATH`.
+Deprecated alias for `UV_PIP_SYSTEM_PYTHON`. Only used when `UV_PIP_SYSTEM_PYTHON` is unset.
 
-WARNING: `UV_SYSTEM_PYTHON=true` is intended for use in continuous integration (CI)
-or containerized environments and should be used with caution, as modifying the system
-Python can lead to unexpected behavior.
+### `UV_TLS_CA_STORE`
+<small class="added-in">added in `0.13.17`</small>
+
+Equivalent to the `--tls-ca-store` command-line argument. Set to `system` to use the
+system store or `bundled` to use the bundled Mozilla roots. Both `webpki` and `mozilla`
+are aliases for `bundled`.
+
+On macOS and Windows, uv uses the system store by default. On Linux, uv uses bundled
+Mozilla roots by default. A future release will prefer the system store on Linux.
+To try the new default, enable the `system-certs-default` preview feature.
+
+To trust both stores, set `UV_TLS_CA_STORE=system,bundled`. Use this combination with
+caution, as it can restore trust in roots removed from the system store.
+
+This variable takes precedence over `UV_SYSTEM_CERTS`. Custom CA certificates specified
+with `SSL_CERT_FILE` or `SSL_CERT_DIR` override the selected stores.
 
 ### `UV_TOOL_BIN_DIR`
 <small class="added-in">added in `0.3.0`</small>
@@ -1269,8 +1277,9 @@ ignores dangling symlinks.
 
 Only PEM-encoded files are supported, i.e., DER-encoded files are not supported.
 
-When set, this overrides the default certificate source (bundled Mozilla roots or system
-certificates). Only the certificates in this directory will be trusted.
+A non-empty value overrides the default certificate source (bundled Mozilla roots or
+system certificates). If `SSL_CERT_FILE` is also set, uv trusts certificates from both
+the file and the directories.
 
 ### `SSL_CERT_FILE`
 <small class="added-in">added in `0.1.14`</small>
@@ -1280,8 +1289,9 @@ Path to a CA certificate bundle file for TLS connections.
 Requires a PEM-encoded certificate file (e.g., `certs.pem`, `ca-bundle.crt`). DER-encoded
 files are not supported.
 
-When set, this overrides the default certificate source (bundled Mozilla roots or system
-certificates). Only the certificates in this file will be trusted.
+A non-empty value overrides the default certificate source (bundled Mozilla roots or
+system certificates). If `SSL_CERT_DIR` is also set, uv trusts certificates from both
+the file and the directories.
 
 ### `SSL_CLIENT_CERT`
 <small class="added-in">added in `0.2.11`</small>
