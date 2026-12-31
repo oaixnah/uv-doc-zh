@@ -122,7 +122,7 @@ gh workflow run sync-upstream.yml --ref main -f ref=0.13.15 -f translate=true
    - 可选翻译（`translate=true`）：`uv run scripts/translate.py --execute`；
    - `check_translation.py --changed-from origin/main` 与 `mkdocs build --strict`；
    - 上传报告 artifact；`dry_run` 时跳过 PR；
-   - 否则由 `peter-evans/create-pull-request` 创建**草稿 PR**：分支 `auto/upstream-<run_id>`，**base 为 `main`**，只包含 `source/`、`docs/`、`mkdocs.yml`、状态文件等。
+   - 否则由 `peter-evans/create-pull-request` 创建**草稿 PR**：分支 `auto/upstream-<run_id>`，**base 为 `main`**，只包含入库的 `source/`、`docs/`、`mkdocs.yml`、`.upstream/state.json`、`.translate/state.json`（不含未入库的 `.translate/memory.json`）。`add-paths` 只能列仓库中已存在的路径，列出不存在的路径会让整次 `git add` 失败。
 
 自动同步 PR 不会自动合并，也不会自动打 tag。合并同步 PR 后，再按第 5 节翻译或直接进入发布（如本批次无内容变更）。
 
@@ -310,7 +310,7 @@ uv run scripts/check_translation.py --build --json .translate/check.json
 | `.claude/agents/uv-doc-translator.md` | 交互式翻译 agent | 供人工单页翻译使用，不参与自动流程 |
 | `tests/` | pytest 用例 | 解析、映射、URL、块级翻译、CLI 条目翻译、报告 |
 
-不列入版本控制的产物：`.upstream/generated/`、`.upstream/sync-report.json`、`.translate/check-*.json`、`site/`、根目录 `sitemap.xml`。
+不列入版本控制的产物：`.upstream/generated/`、`.upstream/sync-report.json`、`.translate/check-*.json`、`.translate/memory.json`、`site/`、根目录 `sitemap.xml`。
 
 **`sync-map.yml` 关键约定**
 
@@ -322,7 +322,7 @@ uv run scripts/check_translation.py --build --json .translate/check.json
 - `snippets`：`concepts/preview.md` 的 `--8<-- "docs/reference/.preview-features.md"` 在同步时展开。
 - `link_rewrites`：拆分页之间的链接自动改写；`contributing` 指向上游 CONTRIBUTING。
 
-**`.translate/memory.json`**：由 `translate.py` 写出，但当前**尚未用于复用**（只记录源块，不读取缓存），可视为占位文件。
+**`.translate/memory.json`**：由 `translate.py --execute` 写出，但当前**尚未用于复用**（只记录源块，不读取缓存），可视为占位文件；不入库，由 `.gitignore` 忽略，也不列入同步 PR 的 `add-paths`。
 
 ## 8. 翻译规则与结构约定
 
@@ -434,13 +434,15 @@ gh run watch <run-id> --exit-status
 | QA 报 `cli-entry-count` | 用条目级逻辑补齐/移除选项；必要时直接调用 `translate_cli_dl`，不要整表重译 |
 | 自动同步没有在周一运行 | 定时工作流从**默认分支**（`main`）运行；确认 `main` 上有 `.github/workflows/sync-upstream.yml` 且仓库 Actions 未禁用 |
 | 自动同步 PR 目标分支不是 `main` | PR base 固定为 `main`；检查 `sync-upstream.yml` 的 `base` 配置 |
+| `Create draft PR` 报 `fatal: pathspec '...' did not match any files` | `add-paths` 里有仓库中不存在的路径，整次 `git add` 失败；删除该路径或改为已入库的路径/目录 |
+| `Create draft PR` 报 `GitHub Actions is not permitted to create or approve pull requests` | 打开仓库 Settings → Actions → General → Workflow permissions 的 "Allow GitHub Actions to create and approve pull requests"，或执行 `gh api -X PUT repos/<owner>/<repo>/actions/permissions/workflow -f default_workflow_permissions=read -f can_approve_pull_request_reviews=true` |
 | 发布时没有找到上一 tag | 首次发布会回退 `--all` 全量推送；之后确保 tag 形如 `0.13.15` |
 | Google 推送部分失败 / 跳过 | 默认每日配额 200；检查 `--max-google` 与日志中的失败 URL；`--strict` 可将失败变为非零退出 |
 | Bing 推送失败 | 检查 `BING_NOW_API_KEY` 及 `https://uv.oaix.tech/<key>.txt` 是否存在 |
 
 ## 12. 已知限制与注意事项
 
-- `.translate/memory.json` 仅写出、未用于复用，翻译成本主要依靠块级/条目级 diff 控制。
+- `.translate/memory.json` 仅写出、不入库、未用于复用（`.gitignore` 已忽略，避免弄脏工作区影响发布前的工作区检查），翻译成本主要依靠块级/条目级 diff 控制。
 - CI 翻译（`translate=true`）目前不传 `--bare`，依赖 `ANTHROPIC_API_KEY` 环境变量；本地翻译默认使用 Claude Code 登录。
 - `reference/benchmarks.md` 是人工重写页（`manual`），不会自动翻译。
 - `reference/contributing.md` 被排除，相关链接重写到上游 CONTRIBUTING。

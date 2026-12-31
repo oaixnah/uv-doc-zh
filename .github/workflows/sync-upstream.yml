@@ -127,13 +127,14 @@ jobs:
           title: "docs(sync): 同步上游文档 ${{ needs.resolve.outputs.ref }}"
           draft: true
           delete-branch: true
+          # create-pull-request 对 add-paths 只执行一次 git add，任一不存在的路径都会让整次暂存失败；
+          # 这里只能列仓库中已存在且入库的路径/目录（.translate/memory.json 仅翻译时生成、不入库，故不列入）。
           add-paths: |
             source
             docs
             mkdocs.yml
             .upstream/state.json
             .translate/state.json
-            .translate/memory.json
           body: |
             自动同步上游 `astral-sh/uv@${{ needs.resolve.outputs.ref }}`。
 
