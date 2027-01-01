@@ -166,6 +166,7 @@ cython_debug/
 .upstream/generated/
 .upstream/sync-report.json
 .translate/check-*.json
+.translate/memory.json
 /sitemap.xml
 .DS_Store
 uv-oaix-tech-*.json
